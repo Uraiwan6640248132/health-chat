@@ -1,12 +1,14 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
     Bell,
     MessageCircleMore,
     CalendarCheck,
     AlertTriangle,
     ChevronRight,
+    ChevronLeft,
     Clock,
     Sparkles,
+    Share,
 } from 'lucide-react';
 import '../css/Home.css';
 
@@ -16,19 +18,202 @@ const articles = [
         title: 'วิธีดูแลตัวเองเมื่อเป็นไข้หวัด',
         subtitle: 'ดูแลตัวเองง่ายๆ เมื่อมีไข้',
         readTime: 'อ่าน 3 นาที',
-        // แทนที่ URL ด้านล่างด้วยไฟล์รูปภาพของคุณ (เช่น import img1 from '../assets/cold.png')
-        image: 'https://placehold.co/300x200/e9d5ff/6b21a8?text=Cold+Care',
+        date: '12 ต.ค. 2026',
+        image: 'https://placehold.co/600x400/e9d5ff/6b21a8?text=Cold+Care',
+        author: {
+            name: 'พญ.นภัสสร แก้วดี',
+            role: 'เจ้าหน้าที่ทางการแพทย์',
+            avatar: 'https://placehold.co/100x100/a7f3d0/065f46?text=Dr',
+        },
+        sections: [
+            {
+                heading: '1. พักผ่อนให้เพียงพอและดื่มน้ำอุ่น',
+                body: 'นอนหลับพักผ่อนอย่างน้อย 7-8 ชม. เพื่อให้ร่างกายฟื้นฟู และจิบน้ำอุ่นบ่อยๆ เพื่อช่วยบรรเทาอาการและลดการระคายเคืองคอ',
+            },
+            {
+                heading: '2. เช็ดตัวลดไข้และดูแลอาการเบื้องต้น',
+                body: 'ใช้ผ้าชุบน้ำอุ่นเช็ดตัวเมื่อมีไข้ เช็ดสวนทิศทางรูขุมขน และกลั้วคอด้วยน้ำเกลืออุ่นเพื่อลดอาการระคายเคืองและอาการคัดจมูก',
+            },
+            {
+                heading: '3. ข้อควรระวังในการใช้ยาลดไข้เบื้องต้น',
+                body: 'ทานยาลดไข้พาราเซตามอล (พาราเซตามอล 500 มก. ทุก 4-6 ชม.) เมื่อมีไข้ ไม่ควรใช้ยาเกินปริมาณที่เหมาะสม ไม่ควรใช้ยาแทนแพทย์โดยไม่ได้รับอนุประสงค์',
+            },
+        ],
+        warningHeading: 'สัญญาณอันตรายที่ควรรีบพบแพทย์',
+        warningBody:
+            'หากมีไข้สูงเกิน 3 วัน หายใจหอบเหนื่อย แน่นหน้าอก หรืออาการไม่ดีขึ้นควรรีบไปพบแพทย์ทันที',
+        aiButtonText: 'ปรึกษาอาการไข้หวัดกับ AI',
     },
     {
         id: 2,
         title: 'เทคนิคจัดตารางทานยา',
         subtitle: 'กินยาตรงเวลา ไม่ลืมอีกต่อไป',
         readTime: 'อ่าน 4 นาที',
-        image: 'https://placehold.co/300x200/e0e7ff/4338ca?text=Medicine+Schedule',
+        date: '15 ต.ค. 2026',
+        image: 'https://placehold.co/600x400/e0e7ff/4338ca?text=Medicine+Schedule',
+        author: {
+            name: 'ภก.ธนกร ใจดี',
+            role: 'เภสัชกร',
+            avatar: 'https://placehold.co/100x100/bfdbfe/1e3a8a?text=Ph',
+        },
+        sections: [
+            {
+                heading: '1. แยกประเภทและจัดกล่องยาตามมื้อ',
+                body: 'ใช้กล่องใส่ยาแบ่งช่อง เช้า-กลางวัน-เย็น-ก่อนนอน เพื่อช่วยให้หยิบทานได้ง่ายและตรวจสอบได้ว่าทานไปแล้วหรือยัง',
+            },
+            {
+                heading: '2. ตั้งแจ้งเตือนในมือถือให้เป็นเวลาเดิม',
+                body: 'ตั้งนาฬิกาปลุกหรือแอปแจ้งเตือนให้ตรงกับมื้ออาหารในทุกๆ วัน เพื่อให้ร่างกายรับยาในปริมาณที่สม่ำเสมอ',
+            },
+            {
+                heading: '3. อ่านฉลากยาก่อนทานทุกครั้ง',
+                body: 'ตรวจสอบชื่อยา ขนาด และข้อควรระวัง เช่น ยาก่อนอาหารควรทานก่อนอาหาร 30 นาที และยาหลังอาหารควรทานทันทีหลังมื้ออาหาร',
+            },
+        ],
+        warningHeading: 'ข้อควรระวังสำคัญ',
+        warningBody:
+            'หากลืมทานยาไม่ควรทานเพิ่มเป็น 2 เท่าในมื้อถัดไป ควรปรึกษาแพทย์หรือเภสัชกรหากมีข้อสงสัย',
+        aiButtonText: 'ปรึกษาเรื่องการจัดตารางยากับ AI',
     },
 ];
 
 export default function Home({ onNavigate }) {
+    const [showAllNews, setShowAllNews] = useState(false);
+    const [selectedArticle, setSelectedArticle] = useState(null);
+
+    const handleShare = (article) => {
+        if (navigator.share) {
+            navigator.share({ title: article.title, text: article.subtitle });
+        } else {
+            alert(`คัดลอกลิงก์บทความ: ${article.title}`);
+        }
+    };
+
+    // 1. หน้ารายละเอียดบทความ (เมื่อกดที่รูปภาพหรือชื่อบทความ)
+    if (selectedArticle) {
+        return (
+            <div className="home-container detail-view">
+                <header className="detail-header">
+                    <button
+                        type="button"
+                        className="back-btn"
+                        onClick={() => setSelectedArticle(null)}
+                    >
+                        <ChevronLeft size={20} />
+                        <span>ย้อนกลับ</span>
+                    </button>
+                    <h1 className="detail-header-title">ข่าวสารสุขภาพที่น่ารู้</h1>
+                    <button
+                        type="button"
+                        className="share-btn"
+                        onClick={() => handleShare(selectedArticle)}
+                        aria-label="แชร์บทความ"
+                    >
+                        <Share size={20} color="#6b21a8" />
+                    </button>
+                </header>
+
+                <main className="main-content detail-content">
+                    <div className="detail-hero-img">
+                        <img src={selectedArticle.image} alt={selectedArticle.title} />
+                    </div>
+
+                    <div className="detail-meta">
+                        <Clock size={14} />
+                        <span>
+                            {selectedArticle.readTime} • {selectedArticle.date}
+                        </span>
+                    </div>
+
+                    <h2 className="detail-title">{selectedArticle.title}</h2>
+
+                    <div className="author-box">
+                        <img
+                            src={selectedArticle.author.avatar}
+                            alt={selectedArticle.author.name}
+                            className="author-avatar"
+                        />
+                        <div className="author-info">
+                            <span className="author-label">ตรวจสอบและเผยแพร่โดย</span>
+                            <p className="author-name">
+                                <strong>{selectedArticle.author.name}</strong>{' '}
+                                <span>• {selectedArticle.author.role}</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div className="detail-body-card">
+                        {selectedArticle.sections.map((sec, index) => (
+                            <div key={index} className="detail-section">
+                                <h3>{sec.heading}</h3>
+                                <p>{sec.body}</p>
+                            </div>
+                        ))}
+
+                        <div className="detail-warning">
+                            <h3>{selectedArticle.warningHeading}</h3>
+                            <p>{selectedArticle.warningBody}</p>
+                        </div>
+                    </div>
+
+                    <button
+                        type="button"
+                        className="detail-ai-btn"
+                        onClick={() => onNavigate && onNavigate('chat')}
+                    >
+                        <MessageCircleMore size={22} color="#ffffff" fill="#ffffff" />
+                        <span>{selectedArticle.aiButtonText}</span>
+                    </button>
+                </main>
+            </div>
+        );
+    }
+
+    // 2. หน้าดูข่าวทั้งหมด
+    if (showAllNews) {
+        return (
+            <div className="home-container all-news-view">
+                <header className="news-page-header">
+                    <button
+                        type="button"
+                        className="back-btn"
+                        onClick={() => setShowAllNews(false)}
+                    >
+                        <ChevronLeft size={20} />
+                        <span>ย้อนกลับ</span>
+                    </button>
+                    <h1 className="news-page-title">ข่าวสารสุขภาพที่น่ารู้</h1>
+                </header>
+
+                <main className="main-content">
+                    <div className="articles-grid">
+                        {articles.map((article) => (
+                            <article
+                                key={article.id}
+                                className="article-card clickable"
+                                onClick={() => setSelectedArticle(article)}
+                            >
+                                <div className="article-img-box">
+                                    <img src={article.image} alt={article.title} />
+                                </div>
+                                <div className="article-divider" />
+                                <div className="article-info">
+                                    <h3>{article.title}</h3>
+                                    <p>{article.subtitle}</p>
+                                    <div className="read-time">
+                                        <Clock size={12} />
+                                        <span>{article.readTime}</span>
+                                    </div>
+                                </div>
+                            </article>
+                        ))}
+                    </div>
+                </main>
+            </div>
+        );
+    }
+
+    // 3. หน้า Home ปกติ
     return (
         <div className="home-container">
             {/* Header */}
@@ -67,7 +252,6 @@ export default function Home({ onNavigate }) {
                     </div>
                     <div className="hero-mascot">
                         <div className="hello-bubble">Hello</div>
-                        {/* แทนที่ด้วยรูปมาสคอตปลาหมึกสีม่วงของคุณ */}
                         <img
                             src="https://placehold.co/150x150/d8b4fe/4c1d95?text=Octopus+AI"
                             alt="AI Mascot"
@@ -79,7 +263,7 @@ export default function Home({ onNavigate }) {
                 {/* Action Cards */}
                 <section className="action-grid">
                     <button
-                        className="action-card"
+                        className="action-card-ai"
                         onClick={() => onNavigate && onNavigate('chat')}
                     >
                         <div className="action-icon-wrap">
@@ -90,7 +274,7 @@ export default function Home({ onNavigate }) {
                     </button>
 
                     <button
-                        className="action-card"
+                        className="action-card-plan"
                         onClick={() => onNavigate && onNavigate('plan')}
                     >
                         <div className="action-icon-wrap">
@@ -116,14 +300,22 @@ export default function Home({ onNavigate }) {
                             <span className="title-bar" />
                             <h2>ข่าวสารสุขภาพที่น่ารู้</h2>
                         </div>
-                        <a href="#all-news" className="view-all">
+                        <button
+                            type="button"
+                            className="view-all-btn"
+                            onClick={() => setShowAllNews(true)}
+                        >
                             ดูทั้งหมด <ChevronRight size={16} />
-                        </a>
+                        </button>
                     </div>
 
                     <div className="articles-grid">
                         {articles.map((article) => (
-                            <article key={article.id} className="article-card">
+                            <article
+                                key={article.id}
+                                className="article-card clickable"
+                                onClick={() => setSelectedArticle(article)}
+                            >
                                 <div className="article-img-box">
                                     <img src={article.image} alt={article.title} />
                                 </div>
