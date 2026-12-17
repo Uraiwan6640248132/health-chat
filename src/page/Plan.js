@@ -1,94 +1,178 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import '../css/Plan.css';
 
-// ข้อมูลจำลองแผนสุขภาพประจำวัน
-const initialPlanData = [
-    {
-        id: 1,
-        time: '07:30',
-        iconType: 'food',
-        dotColor: 'green',
-        title: 'ข้าวต้มปลา (พลังงานต่ำ) + น้ำอุ่น',
-        completed: true,
-        showMeta: true,
-    },
-    {
-        id: 2,
-        time: '08:00',
-        iconType: 'med',
-        dotColor: 'blue',
-        title: 'วิตามินบีรวม 1 เม็ด',
-        completed: true,
-        showMeta: true,
-    },
-    {
-        id: 3,
-        time: '',
-        iconType: 'med',
-        dotColor: 'none',
-        title: 'ยาแก้ปวด/ลดไข้ (เมื่อมีอาการ)',
-        completed: false,
-        showMeta: false,
-    },
-    {
-        id: 4,
-        time: '12:00',
-        iconType: 'food',
-        dotColor: 'green',
-        title: 'สลัดอกไก่ย่าง น้ำสลัดงาญี่ปุ่น',
-        completed: false,
-        showMeta: true,
-    },
-    {
-        id: 5,
-        time: '17:30',
-        iconType: 'exercise',
-        dotColor: 'pink',
-        title: 'เดินเร็ว /จ๊อกกิ้งเบา ๆ 30 นาที',
-        completed: false,
-        showMeta: true,
-    },
-    {
-        id: 6,
-        time: '',
-        iconType: 'exercise',
-        dotColor: 'none',
-        title: 'ยืดเหยียดกล้ามเนื้อ 10 นาที',
-        completed: false,
-        showMeta: false,
-    },
-    {
-        id: 7,
-        time: '18:30',
-        iconType: 'food',
-        dotColor: 'green',
-        title: 'แกงจืดเต้าหู้หมูสับ + ข้าวกล้องครึ่งทัพพี',
-        completed: false,
-        showMeta: true,
-    },
+// ข้อมูลจำลองแผนสุขภาพประจำวัน (แยกตามวันที่ได้)
+const initialPlanByDate = {
+    '2026-10-02': [
+        {
+            id: 1,
+            time: '07:30',
+            iconType: 'food',
+            dotColor: 'green',
+            title: 'ข้าวต้มปลา (พลังงานต่ำ) + น้ำอุ่น',
+            completed: true,
+            showMeta: true,
+        },
+        {
+            id: 2,
+            time: '08:00',
+            iconType: 'med',
+            dotColor: 'blue',
+            title: 'วิตามินบีรวม 1 เม็ด',
+            completed: true,
+            showMeta: true,
+        },
+        {
+            id: 3,
+            time: '',
+            iconType: 'med',
+            dotColor: 'none',
+            title: 'ยาแก้ปวด/ลดไข้ (เมื่อมีอาการ)',
+            completed: false,
+            showMeta: false,
+        },
+        {
+            id: 4,
+            time: '12:00',
+            iconType: 'food',
+            dotColor: 'green',
+            title: 'สลัดอกไก่ย่าง น้ำสลัดงาญี่ปุ่น',
+            completed: false,
+            showMeta: true,
+        },
+        {
+            id: 5,
+            time: '17:30',
+            iconType: 'exercise',
+            dotColor: 'pink',
+            title: 'เดินเร็ว /จ๊อกกิ้งเบา ๆ 30 นาที',
+            completed: false,
+            showMeta: true,
+        },
+        {
+            id: 6,
+            time: '',
+            iconType: 'exercise',
+            dotColor: 'none',
+            title: 'ยืดเหยียดกล้ามเนื้อ 10 นาที',
+            completed: false,
+            showMeta: false,
+        },
+        {
+            id: 7,
+            time: '18:30',
+            iconType: 'food',
+            dotColor: 'green',
+            title: 'แกงจืดเต้าหู้หมูสับ + ข้าวกล้องครึ่งทัพพี',
+            completed: false,
+            showMeta: true,
+        },
+    ],
+    '2026-10-03': [
+        {
+            id: 8,
+            time: '08:00',
+            iconType: 'food',
+            dotColor: 'green',
+            title: 'ไข่ต้ม 2 ฟอง + ขนมปังโฮลวีต',
+            completed: false,
+            showMeta: true,
+        },
+        {
+            id: 9,
+            time: '17:00',
+            iconType: 'exercise',
+            dotColor: 'pink',
+            title: 'โยคะยืดเหยียด 30 นาที',
+            completed: false,
+            showMeta: true,
+        },
+    ],
+};
+
+const THAI_MONTHS = [
+    'มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน',
+    'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม',
 ];
+const DAY_LABELS = ['อา', 'จ', 'อ', 'พ', 'พฤ', 'ศ', 'ส'];
+
+function formatDateKey(year, month, day) {
+    return `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+}
+
+function formatThaiDate(dateObj) {
+    return `${dateObj.getDate()} ${THAI_MONTHS[dateObj.getMonth()]} ${dateObj.getFullYear() + 543}`;
+}
 
 function Plan({ onNavigate }) {
-    const [selectedDate, setSelectedDate] = useState('2 ตุลาคม 2569');
-    const [planItems, setPlanItems] = useState(initialPlanData);
+    const [viewDate, setViewDate] = useState(new Date(2026, 9, 1)); // ตุลาคม 2569
+    const [selectedDate, setSelectedDate] = useState(new Date(2026, 9, 2)); // 2 ตุลาคม 2569
+    const [isCalendarOpen, setIsCalendarOpen] = useState(false); // เปิด/ปิดปฏิทิน
+    const [planByDate, setPlanByDate] = useState(initialPlanByDate);
     const [isSynced, setIsSynced] = useState(false);
 
-    // สลับสถานะทำแล้ว / ยังไม่ทำ
-    const toggleComplete = (id) => {
-        setPlanItems((prev) =>
-            prev.map((item) =>
-                item.id === id ? { ...item, completed: !item.completed } : item
-            )
-        );
+    const pickerRef = useRef(null);
+
+    // ปิดปฏิทินเมื่อคลิกพื้นที่ด้านนอก
+    useEffect(() => {
+        const handleClickOutside = (e) => {
+            if (pickerRef.current && !pickerRef.current.contains(e.target)) {
+                setIsCalendarOpen(false);
+            }
+        };
+        document.addEventListener('mousedown', handleClickOutside);
+        return () => document.removeEventListener('mousedown', handleClickOutside);
+    }, []);
+
+    const selectedKey = formatDateKey(
+        selectedDate.getFullYear(),
+        selectedDate.getMonth(),
+        selectedDate.getDate()
+    );
+    const planItems = planByDate[selectedKey] || [];
+
+    // คำนวณวันทั้งหมดในเดือนที่กำลังแสดง
+    const year = viewDate.getFullYear();
+    const month = viewDate.getMonth();
+    const firstDayIndex = new Date(year, month, 1).getDay();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+    const calendarCells = [];
+    for (let i = 0; i < firstDayIndex; i++) {
+        calendarCells.push(null);
+    }
+    for (let d = 1; d <= daysInMonth; d++) {
+        calendarCells.push(d);
+    }
+
+    const handlePrevMonth = () => {
+        setViewDate(new Date(year, month - 1, 1));
     };
 
-    // จำลองการ Sync กับ Google Calendar
+    const handleNextMonth = () => {
+        setViewDate(new Date(year, month + 1, 1));
+    };
+
+    const handleSelectDay = (day) => {
+        if (!day) return;
+        setSelectedDate(new Date(year, month, day));
+        setIsCalendarOpen(false); // เลือกวันเสร็จแล้วปิดปฏิทินอัตโนมัติ
+    };
+
+    const toggleComplete = (id) => {
+        setPlanByDate((prev) => ({
+            ...prev,
+            [selectedKey]: (prev[selectedKey] || []).map((item) =>
+                item.id === id ? { ...item, completed: !item.completed } : item
+            ),
+        }));
+    };
+
     const handleSyncCalendar = () => {
         setIsSynced(true);
         setTimeout(() => setIsSynced(false), 3000);
     };
 
-    // ไอคอนแยกตามประเภทกิจกรรม
     const renderIcon = (type) => {
         if (type === 'food') {
             return (
@@ -123,7 +207,6 @@ function Plan({ onNavigate }) {
 
     return (
         <div className="plan-page">
-            {/* แสงฟุ้งตกแต่งพื้นหลัง */}
             <div className="plan-orb plan-orb-1"></div>
             <div className="plan-orb plan-orb-2"></div>
 
@@ -187,24 +270,83 @@ function Plan({ onNavigate }) {
                     </div>
                 </section>
 
-                {/* แถบเลือกวันที่ + ปุ่ม Sync Google Calendar */}
+                {/* แถบเลือกวันที่ (กดแล้วเด้งปฏิทินเต็มเดือน) + ปุ่ม Sync Google Calendar */}
                 <div className="plan-toolbar">
-                    <div className="date-picker-box">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                            <line x1="16" y1="2" x2="16" y2="6"></line>
-                            <line x1="8" y1="2" x2="8" y2="6"></line>
-                            <line x1="3" y1="10" x2="21" y2="10"></line>
-                        </svg>
-                        <select
-                            value={selectedDate}
-                            onChange={(e) => setSelectedDate(e.target.value)}
-                            aria-label="เลือกวันที่"
+                    <div className="date-picker-wrapper" ref={pickerRef}>
+                        <button
+                            type="button"
+                            className={`date-picker-trigger ${isCalendarOpen ? 'open' : ''}`}
+                            onClick={() => setIsCalendarOpen((prev) => !prev)}
                         >
-                            <option value="2 ตุลาคม 2569">2 ตุลาคม 2569</option>
-                            <option value="3 ตุลาคม 2569">3 ตุลาคม 2569</option>
-                            <option value="4 ตุลาคม 2569">4 ตุลาคม 2569</option>
-                        </select>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                <line x1="16" y1="2" x2="16" y2="6"></line>
+                                <line x1="8" y1="2" x2="8" y2="6"></line>
+                                <line x1="3" y1="10" x2="21" y2="10"></line>
+                            </svg>
+                            <span className="date-trigger-text">{formatThaiDate(selectedDate)}</span>
+                            <svg
+                                className={`chevron-icon ${isCalendarOpen ? 'rotated' : ''}`}
+                                width="16"
+                                height="16"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="#6b6482"
+                                strokeWidth="2.2"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                            >
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </button>
+
+                        {/* ปฏิทินเต็มเดือนที่จะเด้งออกมาเมื่อกด */}
+                        {isCalendarOpen && (
+                            <div className="calendar-popover">
+                                <div className="calendar-header">
+                                    <button type="button" className="cal-nav-btn" onClick={handlePrevMonth} aria-label="เดือนก่อนหน้า">
+                                        ‹
+                                    </button>
+                                    <h3 className="calendar-month-title">
+                                        {THAI_MONTHS[month]} {year + 543}
+                                    </h3>
+                                    <button type="button" className="cal-nav-btn" onClick={handleNextMonth} aria-label="เดือนถัดไป">
+                                        ›
+                                    </button>
+                                </div>
+
+                                <div className="calendar-weekdays">
+                                    {DAY_LABELS.map((label) => (
+                                        <div key={label} className="weekday-label">
+                                            {label}
+                                        </div>
+                                    ))}
+                                </div>
+
+                                <div className="calendar-days-grid">
+                                    {calendarCells.map((day, idx) => {
+                                        if (!day) {
+                                            return <div key={`empty-${idx}`} className="calendar-day empty"></div>;
+                                        }
+                                        const cellKey = formatDateKey(year, month, day);
+                                        const isSelected = cellKey === selectedKey;
+                                        const hasPlan = (planByDate[cellKey] || []).length > 0;
+
+                                        return (
+                                            <button
+                                                key={cellKey}
+                                                type="button"
+                                                className={`calendar-day ${isSelected ? 'selected' : ''} ${hasPlan ? 'has-plan' : ''}`}
+                                                onClick={() => handleSelectDay(day)}
+                                            >
+                                                <span>{day}</span>
+                                                {hasPlan && <span className="day-dot"></span>}
+                                            </button>
+                                        );
+                                    })}
+                                </div>
+                            </div>
+                        )}
                     </div>
 
                     <button
@@ -223,7 +365,9 @@ function Plan({ onNavigate }) {
                 </div>
 
                 {/* หัวข้อรายละเอียดแผน */}
-                <h2 className="plan-section-title">รายละเอียดแผนวันที่ {selectedDate}</h2>
+                <h2 className="plan-section-title">
+                    รายละเอียดแผนวันที่ {formatThaiDate(selectedDate)}
+                </h2>
 
                 {/* การ์ดไทม์ไลน์แผนสุขภาพ */}
                 <section className="plan-card">
@@ -231,49 +375,51 @@ function Plan({ onNavigate }) {
                         <h3>แผนสุขภาพวันนี้</h3>
                     </div>
 
-                    <div className="timeline-list">
-                        {planItems.map((item, index) => (
-                            <div
-                                key={item.id}
-                                className={`timeline-row ${item.completed ? 'is-completed' : ''}`}
-                                onClick={() => toggleComplete(item.id)}
-                            >
-                                {/* ไอคอนประเภท + เวลา */}
-                                <div className="timeline-left">
-                                    <div className="timeline-icon">
-                                        {item.showMeta ? renderIcon(item.iconType) : null}
-                                    </div>
-                                    <span className="timeline-time">{item.time}</span>
-                                </div>
-
-                                {/* เส้นไทม์ไลน์ + จุดสี */}
-                                <div className="timeline-track">
-                                    {index !== planItems.length - 1 && <div className="track-line"></div>}
-                                    {item.showMeta && (
-                                        <span className={`track-dot dot-${item.dotColor}`}></span>
-                                    )}
-                                </div>
-
-                                {/* รายละเอียดกิจกรรม */}
-                                <div className="timeline-content">
-                                    <span className="timeline-title">{item.title}</span>
-                                </div>
-
-                                {/* ปุ่มติ๊กถูก */}
-                                <button
-                                    type="button"
-                                    className={`check-circle ${item.completed ? 'checked' : ''}`}
-                                    aria-label="ทำเครื่องหมายว่าเสร็จแล้ว"
+                    {planItems.length === 0 ? (
+                        <div className="empty-plan">
+                            ยังไม่มีแผนดูแลสุขภาพในวันนี้
+                        </div>
+                    ) : (
+                        <div className="timeline-list">
+                            {planItems.map((item, index) => (
+                                <div
+                                    key={item.id}
+                                    className={`timeline-row ${item.completed ? 'is-completed' : ''}`}
+                                    onClick={() => toggleComplete(item.id)}
                                 >
-                                    {item.completed && (
-                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-                                            <polyline points="20 6 9 17 4 12"></polyline>
-                                        </svg>
-                                    )}
-                                </button>
-                            </div>
-                        ))}
-                    </div>
+                                    <div className="timeline-left">
+                                        <div className="timeline-icon">
+                                            {item.showMeta ? renderIcon(item.iconType) : null}
+                                        </div>
+                                        <span className="timeline-time">{item.time}</span>
+                                    </div>
+
+                                    <div className="timeline-track">
+                                        {index !== planItems.length - 1 && <div className="track-line"></div>}
+                                        {item.showMeta && (
+                                            <span className={`track-dot dot-${item.dotColor}`}></span>
+                                        )}
+                                    </div>
+
+                                    <div className="timeline-content">
+                                        <span className="timeline-title">{item.title}</span>
+                                    </div>
+
+                                    <button
+                                        type="button"
+                                        className={`check-circle ${item.completed ? 'checked' : ''}`}
+                                        aria-label="ทำเครื่องหมายว่าเสร็จแล้ว"
+                                    >
+                                        {item.completed && (
+                                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                                                <polyline points="20 6 9 17 4 12"></polyline>
+                                            </svg>
+                                        )}
+                                    </button>
+                                </div>
+                            ))}
+                        </div>
+                    )}
                 </section>
 
                 {/* ปุ่มให้ AI ช่วยปรับแผน */}
