@@ -1,13 +1,21 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
+import ChatPage from "./page/ChatPage";
+import Nav from "./components/Nav";
+import "./App.css";
 
-function App() {
+export default function App() {
+  const [activePage, setActivePage] = useState("chat");
+
+  const handleNavigate = (pageKey) => {
+    setActivePage(pageKey);
+  };
+
   return (
     <div className="App">
       <header className="App-header">
         <img src={logo} className="App-logo" alt="logo" />
         <p>
-          สวัสดี world!
+           สวัสดี world!
         </p>
         <a
           className="App-link"
@@ -21,5 +29,3 @@ function App() {
     </div>
   );
 }
-
-export default App;
