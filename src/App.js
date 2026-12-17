@@ -1,10 +1,12 @@
 import React, { useState } from "react";
 import ChatPage from "./page/ChatPage";
+import Home from "./page/Home";
 import Nav from "./components/Nav";
 import "./App.css";
 
 export default function App() {
-  const [activePage, setActivePage] = useState("chat");
+  // เปลี่ยนค่าเริ่มต้นเป็น "home" เพื่อให้เปิดแอปมาเจอหน้าหลักก่อน
+  const [activePage, setActivePage] = useState("home");
 
   const handleNavigate = (pageKey) => {
     setActivePage(pageKey);
@@ -15,20 +17,27 @@ export default function App() {
       <Nav activeNav={activePage} onNavigate={handleNavigate} />
 
       <div className="app-content">
+        {/* แสดงหน้า Home */}
+        {activePage === "home" && (
+          <Home onNavigate={handleNavigate} />
+        )}
+
+        {/* แสดงหน้า Chat */}
         {activePage === "chat" && (
           <ChatPage onNavigate={handleNavigate} />
         )}
 
-        {activePage !== "chat" && (
+        {/* แสดงหน้าอื่น ๆ ที่ยังไม่ได้สร้าง */}
+        {activePage !== "chat" && activePage !== "home" && (
           <section className="placeholder-page">
             <h2>หน้า: {activePage}</h2>
             <p>กำลังเตรียมสร้างหน้านี้เพิ่มเติมครับ</p>
             <button
               type="button"
               className="back-to-chat-btn"
-              onClick={() => handleNavigate("chat")}
+              onClick={() => handleNavigate("home")}
             >
-              กลับไปหน้าแชท
+              กลับไปหน้าหลัก
             </button>
           </section>
         )}
