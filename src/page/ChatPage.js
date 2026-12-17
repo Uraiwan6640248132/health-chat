@@ -1,87 +1,136 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import "../css/ChatPage.css";
+
+function Icon({ name, size = 20, className = "" }) {
+    const props = {
+        width: size,
+        height: size,
+        viewBox: "0 0 24 24",
+        fill: "none",
+        stroke: "currentColor",
+        strokeWidth: "2",
+        strokeLinecap: "round",
+        strokeLinejoin: "round",
+        className,
+        "aria-hidden": "true",
+    };
+
+    switch (name) {
+        case "heart":
+            return (
+                <svg {...props} fill="currentColor" stroke="none">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                </svg>
+            );
+        case "bell":
+            return (
+                <svg {...props}>
+                    <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                </svg>
+            );
+        case "user":
+            return (
+                <svg {...props}>
+                    <circle cx="12" cy="8" r="4" />
+                    <path d="M5 20a7 7 0 0 1 14 0" />
+                </svg>
+            );
+        case "sparkle":
+            return (
+                <svg {...props}>
+                    <path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z" />
+                </svg>
+            );
+        case "nutrition":
+            return (
+                <svg {...props}>
+                    <path d="M12 2a4 4 0 0 0-4 4v2h8V6a4 4 0 0 0-4-4z" />
+                    <path d="M5 10h14l-1.5 9a2 2 0 0 1-2 1.7h-7a2 2 0 0 1-2-1.7L5 10z" />
+                </svg>
+            );
+        case "fitness":
+            return (
+                <svg {...props}>
+                    <path d="M6.5 6.5v11" />
+                    <path d="M17.5 6.5v11" />
+                    <path d="M3 9.5v5" />
+                    <path d="M21 9.5v5" />
+                    <path d="M6.5 12h11" />
+                </svg>
+            );
+        case "medication":
+            return (
+                <svg {...props}>
+                    <path d="M10.5 20.5l10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7z" />
+                    <path d="M8.5 8.5l7 7" />
+                </svg>
+            );
+        case "mic":
+            return (
+                <svg {...props}>
+                    <rect x="9" y="2" width="6" height="11" rx="3" />
+                    <path d="M5 10v1a7 7 0 0 0 14 0v-1" />
+                    <path d="M12 18v4" />
+                    <path d="M8 22h8" />
+                </svg>
+            );
+        case "send":
+            return (
+                <svg {...props}>
+                    <path d="M22 2L11 13" />
+                    <path d="M22 2l-7 20-4-9-9-4 20-7z" />
+                </svg>
+            );
+        case "trash":
+            return (
+                <svg {...props}>
+                    <path d="M3 6h18" />
+                    <path d="M8 6V4h8v2" />
+                    <path d="M19 6l-1 14H6L5 6" />
+                </svg>
+            );
+        default:
+            return null;
+    }
+}
 
 const QUICK_TOPICS = [
     {
         id: "nutrition",
         label: "โภชนาการ & การกิน",
-        icon: "🥗",
+        desc: "เมนูสุขภาพ แคลอรี อาหารครบ 5 หมู่",
+        icon: "nutrition",
         variant: "mint",
         prompt: "แนะนำการกินอาหารให้เหมาะสมกับสุขภาพหน่อย",
     },
     {
         id: "fitness",
         label: "ออกกำลังกาย & ฟิตเนส",
-        icon: "🏋️",
+        desc: "ตารางออกกำลังกายเริ่มต้น",
+        icon: "fitness",
         variant: "rose",
         prompt: "ขอแนวทางการออกกำลังกายเริ่มต้นสำหรับผู้หัดเริ่ม",
     },
     {
         id: "medication",
-        label: "ทานยา",
-        icon: "💊",
+        label: "การทานยา & วิตามิน",
+        desc: "ข้อควรระวังและวิธีทานให้ปลอดภัย",
+        icon: "medication",
         variant: "ice",
         prompt: "มีข้อควรระวังในการทานยาหรือวิตามินอย่างไรบ้าง?",
     },
 ];
 
-const SUGGESTION_CARDS = [
-    {
-        id: "eat",
-        title: "การกิน",
-        desc: "เน้นอาหารครบ 5 หมู่ ลดของทอด น้ำตาลสูง และดื่มน้ำให้เพียงพอ",
-        icon: "🥗",
-        variant: "mint",
-    },
-    {
-        id: "exercise",
-        title: "การออกกำลังกาย",
-        desc: "เริ่มจากคาร์ดิโอ 20-30 นาที 3-5 วัน/สัปดาห์ เช่น วิ่ง เดินเร็ว ปั่นจักรยาน",
-        icon: "🏋️",
-        variant: "rose",
-    },
-    {
-        id: "rest",
-        title: "การพักผ่อน",
-        desc: "นอนให้ได้ 7-9 ชั่วโมง ช่วยให้ฮอร์โมนสมดุล และควบคุมความอยากอาหารได้ดีขึ้น",
-        icon: "🛏️",
-        variant: "ice",
-    },
-];
-
-const INITIAL_MESSAGES = [
-    {
-        id: "m1",
-        sender: "user",
-        text: "อยากลดน้ำหนักแบบสุขภาพดี ทำยังไงบ้าง?",
-        time: "10.00 น.",
-    },
-    {
-        id: "m2",
-        sender: "ai",
-        intro:
-            "ได้เลย! การลดน้ำหนักแบบสุขภาพดี ควรเน้น 3 เรื่องหลัก คือ การกินที่สมดุล การออกกำลังกายสม่ำเสมอ และการพักผ่อนให้เพียงพอ 💪\nนี่คือตัวอย่างแนวทางที่เหมาะกับวัยรุ่น:",
-        cards: SUGGESTION_CARDS,
-        outro: "อยากให้ช่วยวางแผนเมนูหรือท่าออกกำลังกายให้ไหม? 😊",
-        time: "10.00 น.",
-    },
-];
-
-const NAV_ITEMS = [
-    { id: "home", label: "หน้าหลัก", icon: "🏠" },
-    { id: "chat", label: "แชท", icon: "✉️" },
-    { id: "history", label: "ประวัติ", icon: "↺" },
-    { id: "plan", label: "ดูแผนสุขภาพ", icon: "⊞" },
-    { id: "profile", label: "โปรไฟล์", icon: "👤" },
-];
-
-export default function ChatPage({
-    activeNav = "chat",
-    onNavigate = () => { },
-}) {
-    const [messages, setMessages] = useState(INITIAL_MESSAGES);
+export default function ChatPage({ onNavigate = () => { } }) {
+    const [messages, setMessages] = useState([]);
     const [inputText, setInputText] = useState("");
     const [hasUnread, setHasUnread] = useState(true);
+    const feedEndRef = useRef(null);
+
+    useEffect(() => {
+        feedEndRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+    }, [messages.length]);
 
     const handleSend = (textToSend) => {
         const trimmed = (textToSend ?? inputText).trim();
@@ -102,9 +151,7 @@ export default function ChatPage({
         const aiReply = {
             id: `a-${Date.now() + 1}`,
             sender: "ai",
-            intro: `รับทราบเรื่อง "${trimmed}" ครับ! แนะนำให้เริ่มจากเป้าหมายเล็กๆ ที่ทำได้จริงทุกวัน และติดตามอาการหรือความรู้สึกของร่างกายควบคู่กันไปครับ`,
-            cards: SUGGESTION_CARDS,
-            outro: "ต้องการเจาะลึกหัวข้อไหนเป็นพิเศษไหมครับ?",
+            text: `รับทราบคำถามเรื่อง "${trimmed}" ครับ กำลังวิเคราะห์ข้อมูลสุขภาพเพื่อให้คำแนะนำที่เหมาะสมกับคุณที่สุดครับ`,
             time: `${nowTime} น.`,
         };
 
@@ -119,182 +166,144 @@ export default function ChatPage({
         }
     };
 
+    const handleClearChat = () => {
+        setMessages([]);
+    };
+
+    const hasMessages = messages.length > 0;
+
     return (
         <div className="chat-page">
-            {/* ส่วนบนไล่สีพื้นหลัง */}
-            <div className="chat-hero-bg">
-                {/* แถบด้านบน (Top Header) */}
-                <header className="chat-header">
-                    <div className="brand-group">
-                        <div className="brand-logo" aria-hidden="true">
-                            💜
+            {/* แถบปุ่มมุมขวาบน */}
+            <header className="chat-topbar">
+                <div className="header-actions">
+                    {hasMessages && (
+                        <button
+                            type="button"
+                            className="icon-btn clear-btn"
+                            aria-label="ล้างบทสนทนา"
+                            title="เริ่มแชทใหม่"
+                            onClick={handleClearChat}
+                        >
+                            <Icon name="trash" size={17} />
+                        </button>
+                    )}
+                    <button
+                        type="button"
+                        className="icon-btn"
+                        aria-label="การแจ้งเตือน"
+                        onClick={() => setHasUnread(false)}
+                    >
+                        <Icon name="bell" size={19} />
+                        {hasUnread && <span className="notif-dot" />}
+                    </button>
+                    <button
+                        type="button"
+                        className="avatar-btn"
+                        aria-label="โปรไฟล์ผู้ใช้"
+                        onClick={() => onNavigate("profile")}
+                    >
+                        <Icon name="user" size={18} />
+                    </button>
+                </div>
+            </header>
+
+            {/* พื้นที่หลัก */}
+            <main className="chat-body" aria-label="พื้นที่แชท">
+                {!hasMessages ? (
+                    <section className="chat-empty-state">
+                        <div className="empty-icon-ring" aria-hidden="true">
+                            <Icon name="sparkle" size={32} />
                         </div>
-                        <span className="brand-title">HealthChat AI</span>
-                    </div>
+                        <h1 className="empty-title">สวัสดี! มีอะไรให้ช่วยเรื่องสุขภาพวันนี้?</h1>
+                        <p className="empty-subtitle">
+                            พิมพ์คำถามด้านล่าง หรือเลือกหัวข้อที่สนใจเพื่อเริ่มต้นสนทนาได้ทันที
+                        </p>
 
-                    <div className="header-actions">
-                        <button
-                            type="button"
-                            className="icon-btn notif-btn"
-                            aria-label="การแจ้งเตือน"
-                            onClick={() => setHasUnread(false)}
-                        >
-                            <span aria-hidden="true">🔔</span>
-                            {hasUnread && <span className="notif-dot" />}
-                        </button>
-                        <button
-                            type="button"
-                            className="avatar-btn"
-                            aria-label="โปรไฟล์ผู้ใช้"
-                            onClick={() => onNavigate("profile")}
-                        >
-                            <span className="avatar-placeholder">👩🏻‍🎤</span>
-                        </button>
-                    </div>
-                </header>
-
-                {/* คำทักทายและมาสคอต */}
-                <section className="greeting-section">
-                    <div className="greeting-text">
-                        <h1 className="greeting-title">
-                            สวัสดี! <span aria-hidden="true">👋</span>
-                        </h1>
-                        <p className="greeting-subtitle">มีอะไรให้ช่วยเรื่องสุขภาพวันนี้?</p>
-                    </div>
-
-                    <div className="mascot-box" aria-hidden="true">
-                        <div className="mascot-badge">🐙 AI</div>
-                    </div>
-                </section>
-
-                {/* ปุ่มหมวดหมู่ด่วน 3 ปุ่ม */}
-                <section className="quick-topics" aria-label="หมวดหมู่คำถามสุขภาพ">
-                    {QUICK_TOPICS.map((topic) => (
-                        <button
-                            key={topic.id}
-                            type="button"
-                            className={`topic-card topic-${topic.variant}`}
-                            onClick={() => handleSend(topic.prompt)}
-                        >
-                            <span className="topic-icon" aria-hidden="true">
-                                {topic.icon}
-                            </span>
-                            <span className="topic-label">{topic.label}</span>
-                        </button>
-                    ))}
-                </section>
-            </div>
-
-            {/* พื้นที่แสดงข้อความสนทนา */}
-            <main className="chat-feed" aria-label="บทสนทนา">
-                {messages.map((msg) =>
-                    msg.sender === "user" ? (
-                        <div key={msg.id} className="message-row user-row">
-                            <div className="user-bubble-wrap">
-                                <div className="user-bubble">{msg.text}</div>
-                                <span className="message-time right">{msg.time}</span>
-                            </div>
-                            <div className="msg-avatar user-avatar" aria-hidden="true">
-                                👩🏻‍🎤
-                            </div>
+                        <div className="quick-topics-grid">
+                            {QUICK_TOPICS.map((topic) => (
+                                <button
+                                    key={topic.id}
+                                    type="button"
+                                    className={`topic-card topic-${topic.variant}`}
+                                    onClick={() => handleSend(topic.prompt)}
+                                >
+                                    <div className={`topic-icon-wrap icon-${topic.variant}`}>
+                                        <Icon name={topic.icon} size={22} />
+                                    </div>
+                                    <div className="topic-info">
+                                        <span className="topic-label">{topic.label}</span>
+                                        <span className="topic-desc">{topic.desc}</span>
+                                    </div>
+                                </button>
+                            ))}
                         </div>
-                    ) : (
-                        <div key={msg.id} className="message-row ai-row">
-                            <div className="msg-avatar ai-avatar" aria-hidden="true">
-                                💜
-                            </div>
-                            <div className="ai-bubble-wrap">
-                                <div className="ai-bubble">
-                                    <p className="ai-intro">{msg.intro}</p>
-
-                                    {msg.cards && (
-                                        <div className="suggestion-list">
-                                            {msg.cards.map((card) => (
-                                                <button
-                                                    key={card.id}
-                                                    type="button"
-                                                    className="suggestion-card"
-                                                    onClick={() =>
-                                                        handleSend(`ขอรายละเอียดเพิ่มเติมเรื่อง "${card.title}"`)
-                                                    }
-                                                >
-                                                    <div
-                                                        className={`suggestion-icon-box icon-${card.variant}`}
-                                                        aria-hidden="true"
-                                                    >
-                                                        {card.icon}
-                                                    </div>
-                                                    <div className="suggestion-content">
-                                                        <div className="suggestion-title">{card.title}</div>
-                                                        <div className="suggestion-desc">{card.desc}</div>
-                                                    </div>
-                                                    <span className="suggestion-arrow" aria-hidden="true">
-                                                        ›
-                                                    </span>
-                                                </button>
-                                            ))}
-                                        </div>
-                                    )}
-
-                                    {msg.outro && <p className="ai-outro">{msg.outro}</p>}
+                    </section>
+                ) : (
+                    <div className="chat-feed">
+                        {messages.map((msg) =>
+                            msg.sender === "user" ? (
+                                <div key={msg.id} className="message-row user-row">
+                                    <div className="user-bubble-wrap">
+                                        <div className="user-bubble">{msg.text}</div>
+                                        <span className="message-time right">{msg.time}</span>
+                                    </div>
+                                    <div className="msg-avatar user-avatar" aria-hidden="true">
+                                        <Icon name="user" size={16} />
+                                    </div>
                                 </div>
-                                <span className="message-time left">{msg.time}</span>
-                            </div>
-                        </div>
-                    )
+                            ) : (
+                                <div key={msg.id} className="message-row ai-row">
+                                    <div className="msg-avatar ai-avatar" aria-hidden="true">
+                                        <Icon name="heart" size={16} />
+                                    </div>
+                                    <div className="ai-bubble-wrap">
+                                        <div className="ai-bubble">
+                                            <p className="ai-text">{msg.text}</p>
+                                        </div>
+                                        <span className="message-time left">{msg.time}</span>
+                                    </div>
+                                </div>
+                            )
+                        )}
+                        <div ref={feedEndRef} />
+                    </div>
                 )}
             </main>
 
-            {/* แถบพิมพ์ข้อความด้านล่าง */}
-            <div className="chat-composer-bar">
-                <button
-                    type="button"
-                    className="mic-btn"
-                    aria-label="พูดคุยด้วยเสียง"
-                    onClick={() => onNavigate("voice")}
-                >
-                    <span aria-hidden="true">🎙️</span>
-                </button>
-
-                <div className="input-pill">
-                    <input
-                        type="text"
-                        className="chat-input"
-                        placeholder="พิมพ์คำถามเกี่ยวกับสุขภาพ..."
-                        value={inputText}
-                        onChange={(e) => setInputText(e.target.value)}
-                        onKeyDown={handleKeyDown}
-                    />
+            {/* ช่องพิมพ์ข้อความด้านล่าง */}
+            <footer className="chat-composer-bar">
+                <div className="chat-composer-inner">
                     <button
                         type="button"
-                        className="send-btn"
-                        aria-label="ส่งข้อความ"
-                        onClick={() => handleSend()}
+                        className="mic-btn"
+                        aria-label="พูดคุยด้วยเสียง"
+                        onClick={() => onNavigate("voice")}
                     >
-                        <span aria-hidden="true">➤</span>
+                        <Icon name="mic" size={19} />
                     </button>
-                </div>
-            </div>
 
-            {/* แถบนำทางด้านล่าง (Bottom Navigation) */}
-            <nav className="bottom-nav" aria-label="เมนูหลัก">
-                {NAV_ITEMS.map((item) => {
-                    const isActive = activeNav === item.id;
-                    return (
+                    <div className="input-pill">
+                        <input
+                            type="text"
+                            className="chat-input"
+                            placeholder="พิมพ์คำถามเกี่ยวกับสุขภาพ..."
+                            value={inputText}
+                            onChange={(e) => setInputText(e.target.value)}
+                            onKeyDown={handleKeyDown}
+                        />
                         <button
-                            key={item.id}
                             type="button"
-                            className={`nav-item ${isActive ? "is-active" : ""}`}
-                            onClick={() => onNavigate(item.id)}
+                            className={`send-btn ${inputText.trim() ? "is-ready" : ""}`}
+                            aria-label="ส่งข้อความ"
+                            onClick={() => handleSend()}
+                            disabled={!inputText.trim()}
                         >
-                            <span className="nav-icon" aria-hidden="true">
-                                {item.icon}
-                            </span>
-                            <span className="nav-label">{item.label}</span>
+                            <Icon name="send" size={17} />
                         </button>
-                    );
-                })}
-            </nav>
+                    </div>
+                </div>
+            </footer>
         </div>
     );
 }

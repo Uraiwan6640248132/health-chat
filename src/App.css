@@ -2,11 +2,14 @@
   box-sizing: border-box;
 }
 
+html,
 body {
   margin: 0;
-  background: #fbfaff;
-  color: #221d2b;
-  font-family: "Noto Sans Thai", "Prompt", system-ui, -apple-system, sans-serif;
+  padding: 0;
+  background: #f6f3fc;
+  color: #201a2c;
+  font-family: "Noto Sans Thai", "Prompt", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
 .app-shell {
@@ -14,20 +17,28 @@ body {
   width: 100%;
   display: flex;
   flex-direction: column;
-  background: #fbfaff;
+  background: #faf8ff;
 }
 
 .app-content {
   flex: 1;
   width: 100%;
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  padding-bottom: 72px;
-  /* กันเนื้อหา/กล่องพิมพ์ด้านล่างโดน nav มือถือทับ */
+  padding-bottom: 76px;
+  /* กัน nav ด้านล่างบนมือถือทับ */
 }
 
-@media (min-width: 768px) {
+/* Desktop (>= 1024px): จัดเป็นแถบด้านข้างซ้าย + พื้นที่เนื้อหาด้านขวา */
+@media (min-width: 1024px) {
+  .app-shell {
+    flex-direction: row;
+  }
+
   .app-content {
+    flex: 1;
+    min-height: 100dvh;
     padding-bottom: 0;
   }
 }
@@ -35,23 +46,58 @@ body {
 .placeholder-page {
   flex: 1;
   width: 100%;
-  background: #ffffff;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  padding: 32px 20px;
+  padding: 28px 18px;
+}
+
+.placeholder-card {
+  width: 100%;
+  max-width: 520px;
+  background: #ffffff;
+  border: 1px solid #ece6f7;
+  border-radius: 24px;
+  padding: 36px 24px;
   text-align: center;
+  box-shadow: 0 12px 32px rgba(92, 56, 156, 0.08);
+}
+
+.placeholder-badge {
+  display: inline-block;
+  background: #f1e9fc;
+  color: #7241ba;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 14px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+.placeholder-title {
+  margin: 0 0 8px;
+  font-size: 22px;
+  font-weight: 800;
+  color: #1e1829;
+}
+
+.placeholder-desc {
+  margin: 0;
+  font-size: 14px;
+  color: #6f6880;
+  line-height: 1.55;
 }
 
 .back-to-chat-btn {
-  margin-top: 8px;
-  padding: 10px 22px;
+  margin-top: 20px;
+  padding: 11px 24px;
   border: none;
   border-radius: 999px;
-  background: #7d4cc4;
+  background: linear-gradient(135deg, #8452cf 0%, #6b3bb0 100%);
   color: #ffffff;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: inherit;
   cursor: pointer;
+  box-shadow: 0 6px 16px rgba(107, 59, 176, 0.24);
 }
