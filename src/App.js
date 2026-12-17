@@ -11,21 +11,28 @@ export default function App() {
   };
 
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-           สวัสดี world!
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="app-shell">
+      <Nav activeNav={activePage} onNavigate={handleNavigate} />
+
+      <div className="app-content">
+        {activePage === "chat" && (
+          <ChatPage onNavigate={handleNavigate} />
+        )}
+
+        {activePage !== "chat" && (
+          <section className="placeholder-page">
+            <h2>หน้า: {activePage}</h2>
+            <p>กำลังเตรียมสร้างหน้านี้เพิ่มเติมครับ</p>
+            <button
+              type="button"
+              className="back-to-chat-btn"
+              onClick={() => handleNavigate("chat")}
+            >
+              กลับไปหน้าแชท
+            </button>
+          </section>
+        )}
+      </div>
     </div>
   );
 }
