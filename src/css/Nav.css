@@ -1,0 +1,105 @@
+/* มือถือ: แถบนำทางติดขอบล่าง ชัดเจนไม่ซ้อน */
+.health-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 40;
+    width: 100%;
+    background: #ffffff;
+    border-top: 1px solid #ece7f5;
+    box-shadow: 0 -4px 16px rgba(56, 36, 92, 0.06);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.health-nav-inner {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    width: 100%;
+    margin: 0 auto;
+    padding: 6px 6px 8px;
+    gap: 2px;
+}
+
+.health-nav-item {
+    border: none;
+    background: transparent;
+    border-radius: 12px;
+    padding: 6px 2px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    cursor: pointer;
+    color: #8b8599;
+    font-family: "Noto Sans Thai", "Prompt", system-ui, -apple-system, sans-serif;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.health-nav-item:hover {
+    background: #f6f2fc;
+}
+
+.health-nav-item.is-active {
+    color: #7d4cc4;
+    background: #f3ecfc;
+    font-weight: 700;
+}
+
+.health-nav-icon {
+    width: 20px;
+    height: 20px;
+    display: grid;
+    place-items: center;
+}
+
+.health-nav-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+.health-nav-label {
+    font-size: 10.5px;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+/* Desktop / Tablet (>= 768px): ย้าย Nav ไปอยู่ด้านบน เต็มความกว้างหน้าจอ */
+@media (min-width: 768px) {
+    .health-nav {
+        position: sticky;
+        top: 0;
+        bottom: auto;
+        border-top: none;
+        border-bottom: 1px solid #ece7f5;
+        box-shadow: 0 4px 16px rgba(56, 36, 92, 0.05);
+        padding-bottom: 0;
+    }
+
+    .health-nav-inner {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        max-width: 100%;
+        padding: 10px 28px;
+        gap: 10px;
+    }
+
+    .health-nav-item {
+        flex-direction: row;
+        gap: 8px;
+        padding: 8px 16px;
+        border-radius: 999px;
+    }
+
+    .health-nav-icon,
+    .health-nav-icon svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .health-nav-label {
+        font-size: 13.5px;
+    }
+}
