@@ -5,16 +5,90 @@ import octopusImg from "../assets/octopus-ai.png";
 export default function Profile({ onNavigate }) {
     const [notificationsEnabled, setNotificationsEnabled] = useState(true);
 
+    // State เก็บข้อมูลบัญชี
+    const [account, setAccount] = useState({
+        email: "day@email.com",
+        phone: "089-123-4567",
+    });
+    const [isEditingAccount, setIsEditingAccount] = useState(false);
+
+    // State เก็บข้อมูลสุขภาพเบื้องต้น
+    const [health, setHealth] = useState({
+        age: "24 ปี",
+        birthDate: "เกิด 15 พ.ค. 2545",
+        body: "52 กก. / 162 ซม.",
+        allergy: "ไม่มีประวัติแพ้ยา",
+        disease: "ไม่มีโรคประจำตัว",
+    });
+    const [isEditingHealth, setIsEditingHealth] = useState(false);
+
+    // State หน้าเปลี่ยนรหัสผ่าน
+    const [showChangePassword, setShowChangePassword] = useState(false);
+    const [passwordForm, setPasswordForm] = useState({
+        current: "",
+        newPassword: "",
+        confirmPassword: "",
+    });
+    const [showPw, setShowPw] = useState({
+        current: false,
+        newPassword: false,
+        confirmPassword: false,
+    });
+    const [pwError, setPwError] = useState("");
+
     const handleEditProfile = () => {
         alert("เปิดหน้าต่างแก้ไขข้อมูลบัญชี");
     };
 
-    const handleChangePassword = () => {
-        alert("เปิดหน้าต่างเปลี่ยนรหัสผ่าน");
+    const handleToggleEditAccount = () => {
+        setIsEditingAccount((prev) => !prev);
     };
 
-    const handleEditHealth = () => {
-        alert("เปิดหน้าต่างแก้ไขข้อมูลสุขภาพเบื้องต้น");
+    const handleToggleEditHealth = () => {
+        setIsEditingHealth((prev) => !prev);
+    };
+
+    const handleOpenChangePassword = () => {
+        setPasswordForm({ current: "", newPassword: "", confirmPassword: "" });
+        setShowPw({ current: false, newPassword: false, confirmPassword: false });
+        setPwError("");
+        setShowChangePassword(true);
+    };
+
+    const handleCloseChangePassword = () => {
+        setShowChangePassword(false);
+        setPwError("");
+    };
+
+    const toggleShowPw = (field) => {
+        setShowPw((prev) => ({ ...prev, [field]: !prev[field] }));
+    };
+
+    // ตรวจสอบเงื่อนไขรหัสผ่าน
+    const pw = passwordForm.newPassword;
+    const pwRules = {
+        length: pw.length >= 8,
+        case: /[A-Z]/.test(pw) && /[a-z]/.test(pw),
+        number: /[0-9]/.test(pw),
+        special: /[^A-Za-z0-9]/.test(pw),
+    };
+
+    const handleSavePassword = (e) => {
+        e.preventDefault();
+        if (!passwordForm.current) {
+            setPwError("กรุณากรอกรหัสผ่านปัจจุบัน");
+            return;
+        }
+        if (!pwRules.length || !pwRules.case || !pwRules.number || !pwRules.special) {
+            setPwError("กรุณาตั้งรหัสผ่านใหม่ให้ครบตามเงื่อนไข");
+            return;
+        }
+        if (passwordForm.newPassword !== passwordForm.confirmPassword) {
+            setPwError("รหัสผ่านใหม่และการยืนยันรหัสผ่านไม่ตรงกัน");
+            return;
+        }
+        alert("เปลี่ยนรหัสผ่านเรียบร้อยแล้ว");
+        setShowChangePassword(false);
     };
 
     const handleLogout = () => {
@@ -24,6 +98,191 @@ export default function Profile({ onNavigate }) {
         }
     };
 
+    // ไอคอนรูปแม่กุญแจและรูปตา (ใช้ซ้ำในหน้าเปลี่ยนรหัสผ่าน)
+    const LockIcon = () => (
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="#6b7280">
+            <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM9 6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9V6zm3 11c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z" />
+        </svg>
+    );
+
+    const EyeIcon = ({ visible }) =>
+        visible ? (
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="#6b7280">
+                <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z" />
+            </svg>
+        ) : (
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="#6b7280">
+                <path d="M12 7c2.76 0 5 2.24 5 5 0 .65-.13 1.26-.36 1.83l2.92 2.92c1.51-1.26 2.7-2.89 3.43-4.75-1.73-4.39-6-7.5-11-7.5-1.4 0-2.74.25-3.98.7l2.16 2.16C10.74 7.13 11.35 7 12 7zM2 4.27l2.28 2.28.46.46A11.804 11.804 0 0 0 1 12c1.73 4.39 6 7.5 11 7.5 1.55 0 3.03-.3 4.38-.84l.42.42L19.73 22 21 20.73 3.27 3 2 4.27zM7.53 9.8l1.55 1.55c-.05.21-.08.43-.08.65 0 1.66 1.34 3 3 3 .22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53-2.76 0-5-2.24-5-5 0-.79.2-1.53.53-2.2zm4.31-.78 3.15 3.15.02-.16c0-1.66-1.34-3-3-3l-.17.01z" />
+            </svg>
+        );
+
+    // แสดงหน้าเปลี่ยนรหัสผ่าน
+    if (showChangePassword) {
+        return (
+            <div className="profile-page password-page">
+                <header className="pw-header">
+                    <button
+                        type="button"
+                        className="pw-close-btn"
+                        aria-label="ปิดหน้าเปลี่ยนรหัสผ่าน"
+                        onClick={handleCloseChangePassword}
+                    >
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="#7c3aed">
+                            <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+                        </svg>
+                    </button>
+                    <h1 className="pw-header-title">เปลี่ยนรหัสผ่าน</h1>
+                </header>
+
+                <main className="pw-body">
+                    <form onSubmit={handleSavePassword}>
+                        <section className="profile-card pw-card">
+                            <div className="pw-title-row">
+                                <svg viewBox="0 0 24 24" width="22" height="22" fill="#8b5cf6">
+                                    <path d="M12.65 10C11.83 7.67 9.61 6 7 6c-3.31 0-6 2.69-6 6s2.69 6 6 6c2.61 0 4.83-1.67 5.65-4H17v4h4v-4h2v-4H12.65zM7 14c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z" />
+                                </svg>
+                                <h2 className="pw-card-title">เปลี่ยนรหัสผ่านใหม่</h2>
+                            </div>
+                            <p className="pw-card-sub">
+                                เพื่อความปลอดภัยของบัญชี กรุณากรอกรหัสผ่านปัจจุบันและรหัสผ่านใหม่
+                            </p>
+
+                            {/* รหัสผ่านปัจจุบัน */}
+                            <div className="pw-field">
+                                <label className="pw-label">รหัสผ่านปัจจุบัน</label>
+                                <div className="pw-input-wrap">
+                                    <span className="pw-input-icon"><LockIcon /></span>
+                                    <input
+                                        type={showPw.current ? "text" : "password"}
+                                        className="pw-input"
+                                        placeholder="••••••••••"
+                                        value={passwordForm.current}
+                                        onChange={(e) =>
+                                            setPasswordForm((prev) => ({
+                                                ...prev,
+                                                current: e.target.value,
+                                            }))
+                                        }
+                                    />
+                                    <button
+                                        type="button"
+                                        className="pw-eye-btn"
+                                        onClick={() => toggleShowPw("current")}
+                                        aria-label="แสดงหรือซ่อนรหัสผ่านปัจจุบัน"
+                                    >
+                                        <EyeIcon visible={showPw.current} />
+                                    </button>
+                                </div>
+                                <div className="pw-forgot-row">
+                                    <button
+                                        type="button"
+                                        className="pw-forgot-link"
+                                        onClick={() => alert("ส่งลิงก์รีเซ็ตรหัสผ่านไปยังอีเมลของคุณแล้ว")}
+                                    >
+                                        ลืมรหัสผ่าน?
+                                    </button>
+                                </div>
+                            </div>
+
+                            {/* รหัสผ่านใหม่ */}
+                            <div className="pw-field">
+                                <label className="pw-label">รหัสผ่านใหม่</label>
+                                <div className="pw-input-wrap">
+                                    <span className="pw-input-icon"><LockIcon /></span>
+                                    <input
+                                        type={showPw.newPassword ? "text" : "password"}
+                                        className="pw-input"
+                                        placeholder="••••••••••"
+                                        value={passwordForm.newPassword}
+                                        onChange={(e) =>
+                                            setPasswordForm((prev) => ({
+                                                ...prev,
+                                                newPassword: e.target.value,
+                                            }))
+                                        }
+                                    />
+                                    <button
+                                        type="button"
+                                        className="pw-eye-btn"
+                                        onClick={() => toggleShowPw("newPassword")}
+                                        aria-label="แสดงหรือซ่อนรหัสผ่านใหม่"
+                                    >
+                                        <EyeIcon visible={showPw.newPassword} />
+                                    </button>
+                                </div>
+
+                                <ul className="pw-rules">
+                                    <li className={pwRules.length ? "is-valid" : ""}>
+                                        ตั้งรหัสผ่านอย่างน้อย 8 ตัวอักษร
+                                    </li>
+                                    <li className={pwRules.case ? "is-valid" : ""}>
+                                        มีตัวอักษรพิมพ์ใหญ่และพิมพ์เล็ก (A-Z, a-z)
+                                    </li>
+                                    <li className={pwRules.number ? "is-valid" : ""}>
+                                        มีตัวเลขอย่างน้อย 1 ตัว (0-9)
+                                    </li>
+                                    <li className={pwRules.special ? "is-valid" : ""}>
+                                        มีอักขระพิเศษอย่างน้อย 1 ตัว (เช่น @, #, $)
+                                    </li>
+                                </ul>
+                            </div>
+
+                            {/* ยืนยันรหัสผ่านใหม่ */}
+                            <div className="pw-field no-margin">
+                                <label className="pw-label">ยืนยันรหัสผ่านใหม่</label>
+                                <div className="pw-input-wrap">
+                                    <span className="pw-input-icon"><LockIcon /></span>
+                                    <input
+                                        type={showPw.confirmPassword ? "text" : "password"}
+                                        className="pw-input"
+                                        placeholder="••••••••••"
+                                        value={passwordForm.confirmPassword}
+                                        onChange={(e) =>
+                                            setPasswordForm((prev) => ({
+                                                ...prev,
+                                                confirmPassword: e.target.value,
+                                            }))
+                                        }
+                                    />
+                                    <button
+                                        type="button"
+                                        className="pw-eye-btn"
+                                        onClick={() => toggleShowPw("confirmPassword")}
+                                        aria-label="แสดงหรือซ่อนการยืนยันรหัสผ่านใหม่"
+                                    >
+                                        <EyeIcon visible={showPw.confirmPassword} />
+                                    </button>
+                                </div>
+                            </div>
+
+                            {pwError && <p className="pw-error">{pwError}</p>}
+                        </section>
+
+                        <div className="pw-actions">
+                            <button
+                                type="button"
+                                className="pw-btn-cancel"
+                                onClick={handleCloseChangePassword}
+                            >
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                                    <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+                                </svg>
+                                ยกเลิก
+                            </button>
+                            <button type="submit" className="pw-btn-save">
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                                    <path d="M17 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2V7l-4-4zm-5 16c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm3-10H5V5h10v4z" />
+                                </svg>
+                                บันทึก
+                            </button>
+                        </div>
+                    </form>
+                </main>
+            </div>
+        );
+    }
+
+    // แสดงหน้าโปรไฟล์ปกติ
     return (
         <div className="profile-page">
             {/* ส่วนหัวและโปรไฟล์ */}
@@ -83,20 +342,43 @@ export default function Profile({ onNavigate }) {
 
                     <div className="account-row">
                         <span className="account-label">อีเมล</span>
-                        <span className="account-value">day@email.com</span>
+                        {isEditingAccount ? (
+                            <input
+                                type="email"
+                                className="account-inline-input"
+                                value={account.email}
+                                onChange={(e) =>
+                                    setAccount((prev) => ({ ...prev, email: e.target.value }))
+                                }
+                            />
+                        ) : (
+                            <span className="account-value">{account.email}</span>
+                        )}
                     </div>
+
                     <div className="account-row">
                         <span className="account-label">เบอร์โทรศัพท์</span>
-                        <span className="account-value">089-123-4567</span>
+                        {isEditingAccount ? (
+                            <input
+                                type="tel"
+                                className="account-inline-input"
+                                value={account.phone}
+                                onChange={(e) =>
+                                    setAccount((prev) => ({ ...prev, phone: e.target.value }))
+                                }
+                            />
+                        ) : (
+                            <span className="account-value">{account.phone}</span>
+                        )}
                     </div>
 
                     <div className="account-actions">
                         <button
                             type="button"
                             className="btn-purple"
-                            onClick={handleEditProfile}
+                            onClick={handleToggleEditAccount}
                         >
-                            แก้ไขข้อมูลบัญชี
+                            {isEditingAccount ? "บันทึกข้อมูลบัญชี" : "แก้ไขข้อมูลบัญชี"}
                             <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
                                 <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1.003 1.003 0 0 0 0-1.42l-2.34-2.34a1.003 1.003 0 0 0-1.42 0l-1.83 1.83 3.75 3.75 1.84-1.82z" />
                             </svg>
@@ -104,7 +386,7 @@ export default function Profile({ onNavigate }) {
                         <button
                             type="button"
                             className="btn-purple"
-                            onClick={handleChangePassword}
+                            onClick={handleOpenChangePassword}
                         >
                             เปลี่ยนรหัสผ่าน
                             <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
@@ -121,12 +403,12 @@ export default function Profile({ onNavigate }) {
                         <button
                             type="button"
                             className="text-edit-btn"
-                            onClick={handleEditHealth}
+                            onClick={handleToggleEditHealth}
                         >
                             <svg viewBox="0 0 24 24" width="14" height="14" fill="#7c3aed">
                                 <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1.003 1.003 0 0 0 0-1.42l-2.34-2.34a1.003 1.003 0 0 0-1.42 0l-1.83 1.83 3.75 3.75 1.84-1.82z" />
                             </svg>
-                            แก้ไข
+                            {isEditingHealth ? "บันทึก" : "แก้ไข"}
                         </button>
                     </div>
 
@@ -139,8 +421,22 @@ export default function Profile({ onNavigate }) {
                             </div>
                             <div className="health-info">
                                 <span className="health-label">อายุ</span>
-                                <strong className="health-value">24 ปี</strong>
-                                <span className="health-sub">เกิด 15 พ.ค. 2545</span>
+                                <strong className="health-value">{health.age}</strong>
+                                {isEditingHealth ? (
+                                    <input
+                                        type="text"
+                                        className="health-inline-input"
+                                        value={health.birthDate}
+                                        onChange={(e) =>
+                                            setHealth((prev) => ({
+                                                ...prev,
+                                                birthDate: e.target.value,
+                                            }))
+                                        }
+                                    />
+                                ) : (
+                                    <span className="health-sub">{health.birthDate}</span>
+                                )}
                             </div>
                         </div>
 
@@ -152,7 +448,21 @@ export default function Profile({ onNavigate }) {
                             </div>
                             <div className="health-info">
                                 <span className="health-label">น้ำหนัก / ส่วนสูง</span>
-                                <strong className="health-value">52 กก. / 162 ซม.</strong>
+                                {isEditingHealth ? (
+                                    <input
+                                        type="text"
+                                        className="health-inline-input"
+                                        value={health.body}
+                                        onChange={(e) =>
+                                            setHealth((prev) => ({
+                                                ...prev,
+                                                body: e.target.value,
+                                            }))
+                                        }
+                                    />
+                                ) : (
+                                    <strong className="health-value">{health.body}</strong>
+                                )}
                             </div>
                         </div>
 
@@ -164,7 +474,21 @@ export default function Profile({ onNavigate }) {
                             </div>
                             <div className="health-info">
                                 <span className="health-label">ประวัติแพ้ยา</span>
-                                <strong className="health-value">ไม่มีประวัติแพ้ยา</strong>
+                                {isEditingHealth ? (
+                                    <input
+                                        type="text"
+                                        className="health-inline-input"
+                                        value={health.allergy}
+                                        onChange={(e) =>
+                                            setHealth((prev) => ({
+                                                ...prev,
+                                                allergy: e.target.value,
+                                            }))
+                                        }
+                                    />
+                                ) : (
+                                    <strong className="health-value">{health.allergy}</strong>
+                                )}
                             </div>
                         </div>
 
@@ -176,7 +500,21 @@ export default function Profile({ onNavigate }) {
                             </div>
                             <div className="health-info">
                                 <span className="health-label">โรคประจำตัว</span>
-                                <strong className="health-value">ไม่มีโรคประจำตัว</strong>
+                                {isEditingHealth ? (
+                                    <input
+                                        type="text"
+                                        className="health-inline-input"
+                                        value={health.disease}
+                                        onChange={(e) =>
+                                            setHealth((prev) => ({
+                                                ...prev,
+                                                disease: e.target.value,
+                                            }))
+                                        }
+                                    />
+                                ) : (
+                                    <strong className="health-value">{health.disease}</strong>
+                                )}
                             </div>
                         </div>
                     </div>
