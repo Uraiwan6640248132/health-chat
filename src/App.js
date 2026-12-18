@@ -13,6 +13,7 @@ export default function App() {
   const handleNavigate = (pageKey) => {
     setActivePage(pageKey);
   };
+  
 
   return (
     <div className="app-shell">
