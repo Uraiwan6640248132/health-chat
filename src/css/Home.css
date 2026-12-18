@@ -1,20 +1,18 @@
-@import url('https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap');
-
 .home-container {
     width: 100%;
     min-height: 100vh;
-    background: linear-gradient(180deg, #d8b4fe 0%, #ede9fe 26%, #f8f7fc 48%, #f3f4f6 100%);
+    background: transparent;
     display: flex;
     flex-direction: column;
     padding-bottom: 84px;
     /* เว้นระยะด้านล่างเผื่อ Nav bar บนมือถือ */
-    font-family: 'Prompt', sans-serif;
+    font-family: "Noto Sans Thai", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
     position: relative;
 }
 
 .home-container * {
     box-sizing: border-box;
-    font-family: 'Prompt', sans-serif;
+    font-family: "Noto Sans Thai", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 /* Header */

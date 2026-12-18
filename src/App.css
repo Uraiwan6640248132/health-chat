@@ -1,3 +1,10 @@
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700;800&display=swap");
+
+:root {
+  --bg-page: #f4f8f7;
+  --bg-hero-gradient: linear-gradient(180deg, #d6adff 0%, #f4f8f7 33%, #f4f8f7 100%);
+}
+
 * {
   box-sizing: border-box;
 }
@@ -6,10 +13,17 @@ html,
 body {
   margin: 0;
   padding: 0;
-  background: #f4f8f7;
+  background: var(--bg-page);
   color: #201a2c;
-  font-family: "Noto Sans Thai", "Prompt", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: "Noto Sans Thai", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
 }
 
 .app-shell {
@@ -17,7 +31,7 @@ body {
   width: 100%;
   display: flex;
   flex-direction: column;
-  background: #f4f8f7;
+  background: var(--bg-hero-gradient);
 }
 
 .app-content {

@@ -1,8 +1,8 @@
 .profile-page {
     min-height: 100vh;
-    background: linear-gradient(180deg, #e9d5ff 0%, #f5f3ff 35%, #f8fafc 100%);
+    background: transparent;
     padding-bottom: 90px;
-    font-family: "Prompt", "Noto Sans Thai", sans-serif;
+    font-family: "Noto Sans Thai", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
     color: #1f2937;
 }
 
