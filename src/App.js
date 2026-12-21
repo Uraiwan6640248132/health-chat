@@ -38,6 +38,8 @@ export default function App() {
             <section className="placeholder-page">
               <h2>หน้า: {activePage}</h2>
               <p>กำลังเตรียมสร้างหน้านี้เพิ่มเติมครับ</p>
+
+              
               <button
                 type="button"
                 className="back-to-chat-btn"
