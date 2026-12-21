@@ -14,7 +14,6 @@ export default function App() {
     setActivePage(pageKey);
   };
 
-
   return (
     <div className="app-shell">
       <Nav activeNav={activePage} onNavigate={handleNavigate} />
@@ -36,15 +35,18 @@ export default function App() {
           activePage !== "plan" &&
           activePage !== "profile" && (
             <section className="placeholder-page">
-              <h2>หน้า: {activePage}</h2>
-              <p>กำลังเตรียมสร้างหน้านี้เพิ่มเติมจ้า</p>
-              <button
-                type="button"
-                className="back-to-chat-btn"
-                onClick={() => handleNavigate("home")}
-              >
-                กลับไปหน้าหลัก
-              </button>
+              <div className="placeholder-card">
+                <span className="placeholder-badge">HEALTHCHAT AI</span>
+                <h2 className="placeholder-title">หน้า: {activePage}</h2>
+                <p className="placeholder-desc">กำลังเตรียมสร้างหน้านี้เพิ่มเติมจ้า</p>
+                <button
+                  type="button"
+                  className="back-to-chat-btn"
+                  onClick={() => handleNavigate("home")}
+                >
+                  กลับไปหน้าหลัก
+                </button>
+              </div>
             </section>
           )}
       </div>

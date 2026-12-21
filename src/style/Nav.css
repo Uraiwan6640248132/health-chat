@@ -6,10 +6,9 @@
     right: 0;
     z-index: 50;
     width: 100%;
-    background: rgba(255, 255, 255, 0.96);
-    backdrop-filter: blur(12px);
-    border-top: 1px solid #ece6f7;
-    box-shadow: 0 -6px 20px rgba(72, 42, 128, 0.06);
+    background: #221F3B;
+    border-top: 1px solid #353057;
+    box-shadow: 0 -6px 20px rgba(34, 31, 59, 0.25);
     padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
@@ -36,14 +35,14 @@
     justify-content: center;
     gap: 3px;
     cursor: pointer;
-    color: #867f96;
+    color: #c7c2db;
     font-family: "Noto Sans Thai", "Prompt", system-ui, -apple-system, sans-serif;
     transition: background-color 0.16s ease, color 0.16s ease, transform 0.12s ease;
 }
 
 .health-nav-item:hover {
-    background: #f5effd;
-    color: #4f357c;
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
 }
 
 .health-nav-item:active {
@@ -51,8 +50,8 @@
 }
 
 .health-nav-item.is-active {
-    color: #7241ba;
-    background: #efe6fc;
+    color: #ffffff;
+    background: #353057;
     font-weight: 700;
 }
 
@@ -74,6 +73,10 @@
     white-space: nowrap;
 }
 
+.sidebar-footer-actions {
+    display: none;
+}
+
 /* Desktop (>= 1024px): แถบนำทางอยู่ด้านข้างซ้าย */
 @media (min-width: 1024px) {
     .health-nav {
@@ -82,17 +85,17 @@
         left: auto;
         right: auto;
         bottom: auto;
-        width: 256px;
-        min-width: 256px;
+        width: 264px;
+        min-width: 264px;
         height: 100dvh;
-        background: #ffffff;
+        background: #221F3B;
         border-top: none;
-        border-right: 1px solid #ece6f7;
-        box-shadow: 4px 0 20px rgba(72, 42, 128, 0.04);
-        padding: 24px 14px;
+        border-right: 1px solid #353057;
+        box-shadow: 4px 0 20px rgba(34, 31, 59, 0.18);
+        padding: 24px 14px 16px;
         display: flex;
         flex-direction: column;
-        gap: 20px;
+        gap: 18px;
     }
 
     .sidebar-brand {
@@ -106,8 +109,8 @@
         width: 36px;
         height: 36px;
         border-radius: 50%;
-        background: #f2ebfd;
-        color: #7846c2;
+        background: #353057;
+        color: #e9d5ff;
         display: grid;
         place-items: center;
         flex-shrink: 0;
@@ -116,7 +119,7 @@
     .sidebar-brand-name {
         font-size: 17.5px;
         font-weight: 800;
-        color: #1e1829;
+        color: #ffffff;
     }
 
     .health-nav-inner {
@@ -124,6 +127,10 @@
         flex-direction: column;
         padding: 0;
         gap: 6px;
+    }
+
+    .mobile-profile-item {
+        display: none;
     }
 
     .health-nav-item {
@@ -136,8 +143,9 @@
     }
 
     .health-nav-item.is-active {
-        background: linear-gradient(135deg, #f2ebfd 0%, #e7dafc 100%);
-        box-shadow: inset 0 0 0 1px rgba(114, 65, 186, 0.16);
+        background: #353057;
+        color: #ffffff;
+        box-shadow: inset 0 0 0 1px rgba(233, 213, 255, 0.18);
     }
 
     .health-nav-icon,
@@ -149,57 +157,141 @@
     .health-nav-label {
         font-size: 14px;
     }
-}
 
-/* ซ่อนไว้บนมือถือ */
-.sidebar-footer-actions {
-    display: none;
-}
-
-/* แสดงเฉพาะเดสก์ท็อป (>= 768px) */
-@media (min-width: 768px) {
-
-    /* 1. บังคับให้ Sidebar สูงเต็มจอและเรียงลูกแบบแนวตั้ง */
-    .sidebar {
-        display: flex;
-        flex-direction: column;
-        height: 100vh;
-        position: sticky;
-        top: 0;
-    }
-
-    /* 2. จัดกลุ่มปุ่มแจ้งเตือนและรูปโปรไฟล์ไว้ล่างสุด */
     .sidebar-footer-actions {
         margin-top: auto;
-        /* คำสั่งสำคัญ: ดันกล่องนี้ลงไปชิดขอบล่างสุด */
         display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 16px 20px;
-        border-top: 1px solid #f3f4f6;
-        /* เส้นคั่นบางๆ ด้านบน */
+        flex-direction: column;
+        gap: 10px;
+        padding-top: 14px;
+        border-top: 1px solid #353057;
     }
 
-    /* ปรับขนาดและสีไอคอนให้เข้ากับแถบสีขาว */
-    .sidebar-footer-actions .notif-btn {
-        background: #f3e8ff;
+    .sidebar-notif-row {
+        width: 100%;
+        border: 1px solid #353057;
+        background: #2b2749;
+        border-radius: 12px;
+        padding: 9px 12px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        cursor: pointer;
+        color: #e9e5f5;
+        font-family: inherit;
+        transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .sidebar-notif-row:hover {
+        background: #353057;
+        border-color: #4c457a;
+    }
+
+    .sidebar-notif-row .notif-btn {
+        background: transparent;
         border: none;
-        border-radius: 50%;
-        width: 40px;
-        height: 40px;
+        padding: 0;
+        width: 22px;
+        height: 22px;
         display: flex;
         align-items: center;
         justify-content: center;
         position: relative;
-        cursor: pointer;
+        flex-shrink: 0;
     }
 
-    .sidebar-footer-actions .avatar {
+    .sidebar-notif-row .notif-dot {
+        position: absolute;
+        top: 0;
+        right: 1px;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #ef4444;
+        border: 1.5px solid #2b2749;
+    }
+
+    .sidebar-notif-text {
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .sidebar-notif-badge {
+        margin-left: auto;
+        font-size: 10.5px;
+        font-weight: 700;
+        color: #e9d5ff;
+        background: rgba(139, 92, 246, 0.25);
+        padding: 2px 8px;
+        border-radius: 999px;
+    }
+
+    .sidebar-profile-card {
+        width: 100%;
+        border: 1px solid #3c3663;
+        background: #2b2749;
+        border-radius: 14px;
+        padding: 10px 12px;
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        cursor: pointer;
+        text-align: left;
+        font-family: inherit;
+        transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .sidebar-profile-card:hover {
+        background: #353057;
+        border-color: #8b5cf6;
+    }
+
+    .sidebar-profile-card.is-active {
+        background: #353057;
+        border-color: #a78bfa;
+        box-shadow: inset 0 0 0 1px rgba(167, 139, 250, 0.35);
+    }
+
+    .sidebar-profile-card .avatar {
         width: 40px;
         height: 40px;
         border-radius: 50%;
         object-fit: cover;
-        border: 2px solid #2dd4bf;
-        cursor: pointer;
+        border: 2px solid #a78bfa;
+        flex-shrink: 0;
+    }
+
+    .sidebar-profile-card .avatar-svg {
+        display: grid;
+        place-items: center;
+        background: linear-gradient(135deg, #8152C7 0%, #AF67C9 100%);
+    }
+
+    .sidebar-profile-card .avatar-svg svg {
+        width: 22px;
+        height: 22px;
+    }
+
+    .sidebar-profile-meta {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+    }
+
+    .sidebar-profile-name {
+        font-size: 13.5px;
+        font-weight: 700;
+        color: #ffffff;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .sidebar-profile-role {
+        font-size: 11px;
+        color: #c7c2db;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
     }
 }

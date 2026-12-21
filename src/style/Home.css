@@ -5,7 +5,6 @@
     display: flex;
     flex-direction: column;
     padding-bottom: 84px;
-    /* เว้นระยะด้านล่างเผื่อ Nav bar บนมือถือ */
     font-family: "Noto Sans Thai", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
     position: relative;
 }
@@ -15,14 +14,43 @@
     font-family: "Noto Sans Thai", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
-/* Header */
+/* การ์ดหลักแบบตัวอย่าง 1 + ไล่สีม่วง #8152C7 -> #AF67C9 */
+.medtrack-banner {
+    background: #ffffff;
+    border: 1px solid #e6dcf7;
+    border-left: 5px solid #8152C7;
+    border-radius: 18px;
+    box-shadow: 0 6px 20px rgba(129, 82, 199, 0.08);
+}
+
+.medtrack-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 11px;
+    border-radius: 7px;
+    border: 1px solid #dfd3f5;
+    background: #f6f1fc;
+    color: #8152C7;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.medtrack-heading-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+/* Header (มือถือ/แท็บเล็ต) */
 .app-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 14px 18px 8px;
     width: 100%;
-    max-width: 1024px;
+    max-width: 1280px;
     margin: 0 auto;
 }
 
@@ -40,7 +68,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 2px 8px rgba(124, 58, 237, 0.15);
+    box-shadow: 0 2px 8px rgba(129, 82, 199, 0.18);
 }
 
 .heart-icon {
@@ -50,7 +78,7 @@
 .brand-name {
     font-size: 17px;
     font-weight: 700;
-    color: #111827;
+    color: #8152C7;
 }
 
 .header-actions {
@@ -83,7 +111,7 @@
     height: 36px;
     border-radius: 50%;
     object-fit: cover;
-    border: 2px solid #2dd4bf;
+    border: 2px solid #AF67C9;
 }
 
 /* Main Content */
@@ -91,162 +119,229 @@
     padding: 0 18px;
     flex: 1;
     width: 100%;
-    max-width: 1024px;
+    max-width: 1280px;
     margin: 0 auto;
 }
 
-/* Hero Section */
+/* Hero / Dashboard Banner */
 .hero-section {
     display: flex;
     justify-content: space-between;
     align-items: center;
     margin-top: 10px;
-    min-height: 145px;
+    padding: 22px 26px;
+    min-height: 144px;
+    gap: 16px;
 }
 
 .hero-text h1 {
-    font-size: 32px;
-    font-weight: 700;
-    color: #111827;
-    line-height: 1.2;
-    margin: 0;
+    font-size: 30px;
+    font-weight: 800;
+    color: #8152C7;
+    line-height: 1.25;
+    margin: 10px 0 4px;
 }
 
 .hero-text p {
-    margin: 6px 0 0;
-    font-size: 20px;
-    font-weight: 600;
-    color: #1f2937;
-    line-height: 1.35;
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+    color: #6b627d;
+}
+
+.hero-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.hero-notif-box {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    border: 1px solid #e6dcf7;
+    background: #f8f4fd;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+}
+
+.hero-notif-dot {
+    position: absolute;
+    top: 9px;
+    right: 10px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ef4444;
+    border: 1.5px solid #ffffff;
 }
 
 .hero-mascot {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    display: none;
 }
 
 .mascot-img {
-    width: 140px;
-    height: 140px;
-    object-fit: contain;
-    border-radius: 20px;
-}
-
-.hello-bubble {
-    position: absolute;
-    top: 0;
-    right: -2px;
-    background: rgba(255, 255, 255, 0.78);
-    backdrop-filter: blur(4px);
-    color: #6b21a8;
-    font-size: 13px;
-    font-weight: 600;
-    padding: 4px 12px;
+    width: 84px;
+    height: 84px;
+    object-fit: cover;
     border-radius: 16px;
-    box-shadow: 0 4px 10px rgba(107, 33, 168, 0.12);
+    border: 1px solid #e6dcf7;
 }
 
-/* Action Grid */
+/* Section Heading */
+.services-section {
+    margin-top: 24px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.section-icon-box {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #8152C7 0%, #AF67C9 100%);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(129, 82, 199, 0.22);
+}
+
+.section-heading h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: #8152C7;
+}
+
+.section-heading p {
+    margin: 2px 0 0;
+    font-size: 12px;
+    color: #6b627d;
+}
+
+/* Action Grid (การ์ดแนวนอน 2 ใบ + ไล่สีขอบซ้าย #8152C7 -> #AF67C9) */
 .action-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 14px;
-    margin-top: 12px;
+    gap: 16px;
+    margin-top: 14px;
 }
 
-/* กรอบม่วงปุ่ม "ปรึกษาอาการกับ AI" */
-.action-card-ai {
-    background: linear-gradient(135deg, #AF67C9 0%, #8152C7 50%);
-}
-
-/* กรอบม่วงปุ่ม "วางแผนสุขภาพ" */
-.action-card-plan {
-    background: linear-gradient(135deg, #8152C7 50%, #AF67C9 100%);
-}
-
-/* สไตล์ร่วมของทั้ง 2 ปุ่ม (ขนาดเท่ากัน + จัดกึ่งกลาง) */
 .action-card-ai,
 .action-card-plan {
-    width: 100%;
-    min-height: 100px;
-    /* บังคับความสูงเท่ากันทั้ง 2 กล่อง */
-    border: none;
-    border-radius: 16px;
-    padding: 20px 10px;
-    /* ใช้ padding เท่ากัน */
-    color: #ffffff;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    cursor: pointer;
-    box-shadow: 0 6px 14px rgba(129, 82, 199, 0.28);
-    transition: transform 0.15s ease;
-}
-
-.action-card-ai:active,
-.action-card-plan:active {
-    transform: scale(0.97);
-}
-
-/* .action-card {
-    background: linear-gradient(135deg, #AF67C9 0%, #8152C7 50%);
-    border: none;
-    border-radius: 16px;
-    padding: 16px 10px;
-    color: #ffffff;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-    cursor: pointer;
-    box-shadow: 0 6px 14px rgba(124, 58, 237, 0.28);
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
-} */
-
-.action-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 20px rgba(124, 58, 237, 0.32);
-}
-
-.action-card:active {
-    transform: scale(0.97);
-}
-
-.action-icon-wrap {
     position: relative;
-    display: inline-flex;
+    width: 100%;
+    min-height: 128px;
+    background: #ffffff;
+    border: 1px solid #e6dcf7;
+    border-radius: 16px;
+    padding: 20px 20px 20px 24px;
+    color: #201a2c;
+    display: flex;
     align-items: center;
-    justify-content: center;
+    gap: 16px;
+    text-align: left;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(129, 82, 199, 0.06);
+    transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.action-card-ai::before,
+.action-card-plan::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 5px;
+    background: linear-gradient(180deg, #8152C7 0%, #AF67C9 100%);
+}
+
+.action-card-plan::before {
+    background: linear-gradient(180deg, #AF67C9 0%, #8152C7 100%);
+}
+
+.action-card-ai:hover,
+.action-card-plan:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(129, 82, 199, 0.14);
+    border-color: #d6c5f2;
+}
+
+.action-icon-tile {
+    position: relative;
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(129, 82, 199, 0.12) 0%, rgba(175, 103, 201, 0.16) 100%);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
 }
 
 .sparkle-icon {
     position: absolute;
-    top: -6px;
-    right: -14px;
-    color: #ffffff;
+    top: 8px;
+    right: 8px;
+    color: #8152C7;
 }
 
-.action-card span {
-    font-size: 14px;
-    font-weight: 600;
+.action-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.action-kicker {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    color: #9b8cb0;
+}
+
+.action-copy strong {
+    font-size: 17px;
+    font-weight: 700;
+    color: #8152C7;
+}
+
+.action-copy p {
+    margin: 0;
+    font-size: 12px;
+    color: #6b627d;
+}
+
+.action-arrow {
+    margin-left: auto;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: #f6f1fc;
+    color: #8152C7;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
 }
 
 /* Warning Banner */
 .warning-banner {
-    margin-top: 16px;
-    background-color: #fef9e7;
-    border: 1px solid #fde68a;
-    border-radius: 10px;
-    padding: 10px 12px;
+    margin-top: 18px;
+    background-color: #faf7fe;
+    border: 1px solid #e6dcf7;
+    border-left: 4px solid #8152C7;
+    border-radius: 12px;
+    padding: 12px 16px;
     display: flex;
     align-items: center;
-    gap: 8px;
-    font-size: 11.5px;
-    color: #374151;
+    gap: 10px;
+    font-size: 12.5px;
+    color: #6b46a3;
 }
 
 .warning-icon {
@@ -255,71 +350,60 @@
 
 /* News Section */
 .news-section {
-    margin-top: 20px;
+    margin-top: 26px;
 }
 
 .section-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 12px;
+    margin-bottom: 14px;
 }
 
-.section-title {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.title-bar {
-    width: 4px;
-    height: 18px;
-    background-color: #8b5cf6;
-    border-radius: 4px;
-}
-
-.section-title h2 {
-    font-size: 16px;
-    font-weight: 600;
-    color: #1f2937;
-    margin: 0;
-}
-
-.view-all {
+.view-all-btn {
     display: flex;
     align-items: center;
     font-size: 13px;
-    font-weight: 500;
-    color: #7c3aed;
-    text-decoration: none;
+    font-weight: 600;
+    color: #8152C7;
+    background: #f6f1fc;
+    border: 1px solid #e6dcf7;
+    border-radius: 10px;
+    cursor: pointer;
+    padding: 6px 12px;
 }
 
 .articles-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 12px;
+    gap: 16px;
 }
 
 .article-card {
     background: #ffffff;
+    border: 1px solid #e6dcf7;
     border-radius: 16px;
-    padding: 8px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(129, 82, 199, 0.06);
     display: flex;
     flex-direction: column;
-    transition: transform 0.15s ease;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 .article-card:hover {
-    transform: translateY(-3px);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(129, 82, 199, 0.12);
+}
+
+.article-card.clickable {
+    cursor: pointer;
 }
 
 .article-img-box {
     width: 100%;
-    height: 110px;
-    border-radius: 12px;
+    height: 155px;
     overflow: hidden;
-    background-color: #f3e8ff;
+    background-color: #f6f1fc;
 }
 
 .article-img-box img {
@@ -328,241 +412,113 @@
     object-fit: cover;
 }
 
-.article-divider {
-    width: 44%;
-    height: 3px;
-    background-color: #d8b4fe;
-    border-radius: 2px;
-    margin: 10px auto 8px;
+.article-info {
+    padding: 14px 16px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.article-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: #8b7ca6;
+}
+
+.article-meta span:first-child {
+    color: #8152C7;
+    font-weight: 700;
 }
 
 .article-info h3 {
-    font-size: 12.5px;
-    font-weight: 600;
-    color: #111827;
-    line-height: 1.3;
-    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: #8152C7;
+    margin: 4px 0 0;
 }
 
 .article-info p {
-    font-size: 10.5px;
-    color: #6b7280;
-    margin: 3px 0 0;
+    font-size: 12px;
+    color: #6b627d;
+    margin: 0;
 }
 
-.read-time {
-    display: flex;
+.article-read-more {
+    margin-top: 8px;
+    display: inline-flex;
     align-items: center;
     gap: 4px;
-    margin-top: 8px;
-    font-size: 10.5px;
-    color: #9ca3af;
+    font-size: 12px;
+    font-weight: 600;
+    color: #9b5ec4;
 }
 
-/* =========================================
-   Responsive: หน้าจอแท็บเล็ต และ เดสก์ท็อป (>= 768px)
-   ========================================= */
-@media (min-width: 768px) {
-    .home-container {
-        padding-bottom: 40px;
-    }
-
-    .app-header {
-        padding: 20px 32px 12px;
-    }
-
-    .brand-name {
-        font-size: 20px;
-    }
-
-    .main-content {
-        padding: 0 32px;
-    }
-
-    /* ขยาย Hero Section ให้โปร่งสบายขึ้น */
-    .hero-section {
-        margin-top: 24px;
-        padding: 16px 24px;
-    }
-
-    .hero-text h1 {
-        font-size: 42px;
-    }
-
-    .hero-text p {
-        font-size: 24px;
-    }
-
-    .mascot-img {
-        width: 190px;
-        height: 190px;
-    }
-
-    /* ปุ่มกดใหญ่ขึ้นและมีระยะห่างมากขึ้น */
-    .action-grid {
-        gap: 24px;
-        margin-top: 20px;
-    }
-
-    .action-card {
-        flex-direction: row;
-        justify-content: center;
-        padding: 24px 20px;
-        gap: 14px;
-        border-radius: 20px;
-    }
-
-    .action-card span {
-        font-size: 18px;
-    }
-
-    .warning-banner {
-        margin-top: 24px;
-        padding: 12px 18px;
-        font-size: 14px;
-        justify-content: center;
-    }
-
-    .news-section {
-        margin-top: 32px;
-    }
-
-    .section-title h2 {
-        font-size: 20px;
-    }
-
-    /* จัดการ์ดข่าวให้ขยายตามหน้าจออัตโนมัติ (2 - 4 การ์ดต่อแถว) */
-    .articles-grid {
-        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-        gap: 20px;
-    }
-
-    .article-card {
-        padding: 12px;
-    }
-
-    .article-img-box {
-        height: 160px;
-    }
-
-    .article-info h3 {
-        font-size: 15px;
-    }
-
-    .article-info p,
-    .read-time {
-        font-size: 12.5px;
-    }
-}
-
-/* ปุ่ม "ดูทั้งหมด" บนหน้า Home */
-.view-all-btn {
+.home-footer {
+    margin-top: 28px;
     display: flex;
     align-items: center;
-    font-size: 13px;
-    font-weight: 500;
-    color: #7c3aed;
-    background: none;
-    border: none;
-    cursor: pointer;
-    padding: 0;
+    justify-content: center;
+    gap: 6px;
+    font-size: 11.5px;
+    color: #8b7ca6;
 }
 
-/* Header ของหน้าดูข่าวทั้งหมด */
-.news-page-header {
+/* Header หน้าย่อย */
+.news-page-header,
+.detail-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 16px 18px;
+    padding: 16px 22px;
     width: 100%;
-    max-width: 1024px;
-    margin: 0 auto;
+    max-width: 1280px;
+    margin: 12px auto 0;
 }
 
 .back-btn {
     display: flex;
     align-items: center;
-    gap: 2px;
-    background: none;
-    border: none;
-    color: #6b21a8;
-    font-size: 14px;
-    font-weight: 500;
-    cursor: pointer;
-    padding: 4px 0;
-}
-
-.back-btn:hover {
-    opacity: 0.75;
-}
-
-.news-page-title {
-    font-size: 16px;
+    gap: 4px;
+    background: #f6f1fc;
+    border: 1px solid #e6dcf7;
+    border-radius: 10px;
+    color: #8152C7;
+    font-size: 13.5px;
     font-weight: 600;
-    color: #111827;
-    margin: 0;
-}
-
-/* ปรับขนาดบนหน้าจอแท็บเล็ตและเดสก์ท็อป */
-@media (min-width: 768px) {
-    .news-page-header {
-        padding: 24px 32px 16px;
-    }
-
-    .back-btn {
-        font-size: 16px;
-    }
-
-    .news-page-title {
-        font-size: 20px;
-    }
-}
-
-/* ทำให้การ์ดข่าวกดได้ชัดเจน */
-.article-card.clickable {
     cursor: pointer;
+    padding: 7px 12px;
 }
 
-/* =========================================
-   หน้ารายละเอียดบทความ (Article Detail View)
-   ========================================= */
-.detail-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 16px 18px 10px;
-    width: 100%;
-    max-width: 1024px;
-    margin: 0 auto;
-}
-
+.news-page-title,
 .detail-header-title {
-    font-size: 16px;
-    font-weight: 600;
-    color: #111827;
+    font-size: 18px;
+    font-weight: 700;
+    color: #8152C7;
     margin: 0;
 }
 
 .share-btn {
-    background: none;
-    border: none;
+    background: #f6f1fc;
+    border: 1px solid #e6dcf7;
+    border-radius: 10px;
     cursor: pointer;
     display: flex;
     align-items: center;
-    padding: 4px;
+    padding: 8px 10px;
 }
 
 .detail-content {
+    padding-top: 16px;
     padding-bottom: 24px;
 }
 
 .detail-hero-img {
     width: 100%;
-    height: 210px;
-    border-radius: 20px;
+    height: 290px;
+    border-radius: 18px;
     overflow: hidden;
-    background-color: #f3e8ff;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    border: 1px solid #e6dcf7;
 }
 
 .detail-hero-img img {
@@ -575,18 +531,17 @@
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    gap: 5px;
+    gap: 6px;
     margin-top: 10px;
     font-size: 12px;
-    color: #6b7280;
+    color: #6b627d;
 }
 
 .detail-title {
-    font-size: 20px;
+    font-size: 24px;
     font-weight: 700;
-    color: #111827;
+    color: #8152C7;
     margin: 8px 0 12px;
-    line-height: 1.3;
 }
 
 .author-box {
@@ -601,7 +556,7 @@
     height: 42px;
     border-radius: 50%;
     object-fit: cover;
-    border: 2px solid #99f6e4;
+    border: 2px solid #AF67C9;
 }
 
 .author-info {
@@ -611,27 +566,22 @@
 
 .author-label {
     font-size: 11px;
-    color: #6b7280;
+    color: #6b627d;
 }
 
 .author-name {
     font-size: 13px;
-    color: #111827;
+    color: #201a2c;
     margin: 1px 0 0;
 }
 
-.author-name span {
-    font-size: 11.5px;
-    color: #6b7280;
-    font-weight: 400;
-}
-
 .detail-body-card {
+    position: relative;
     background: #ffffff;
     border-radius: 18px;
-    padding: 16px;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
-    border: 1px solid #ede9fe;
+    padding: 22px 26px;
+    border: 1px solid #e6dcf7;
+    border-left: 4px solid #8152C7;
 }
 
 .detail-section {
@@ -640,33 +590,34 @@
 
 .detail-section h3,
 .detail-warning h3 {
-    font-size: 13.5px;
-    font-weight: 600;
-    color: #111827;
+    font-size: 15px;
+    font-weight: 700;
+    color: #8152C7;
     margin: 0 0 4px;
 }
 
 .detail-section p,
 .detail-warning p {
-    font-size: 12.5px;
+    font-size: 13.5px;
     color: #374151;
-    line-height: 1.55;
+    line-height: 1.65;
     margin: 0;
 }
 
 .detail-warning {
-    margin-top: 18px;
+    margin-top: 16px;
     padding-top: 12px;
-    border-top: 1px solid #f3f4f6;
+    border-top: 1px solid #efe7fa;
 }
 
 .detail-ai-btn {
     width: 100%;
-    margin-top: 16px;
-    padding: 13px 16px;
+    max-width: 380px;
+    margin: 20px auto 0;
+    padding: 13px 18px;
     border: none;
-    border-radius: 12px;
-    background: linear-gradient(90deg, #a855f7 0%, #7c3aed 50%, #5b21b6 100%);
+    border-radius: 14px;
+    background: linear-gradient(90deg, #8152C7 0%, #AF67C9 100%);
     color: #ffffff;
     font-size: 15px;
     font-weight: 600;
@@ -675,91 +626,38 @@
     justify-content: center;
     gap: 8px;
     cursor: pointer;
-    box-shadow: 0 6px 16px rgba(124, 58, 237, 0.3);
-    transition: transform 0.15s ease;
+    box-shadow: 0 6px 16px rgba(129, 82, 199, 0.28);
 }
 
-.detail-ai-btn:active {
-    transform: scale(0.98);
-}
+@media (max-width: 767px) {
 
-/* Responsive บนเดสก์ท็อป */
-@media (min-width: 768px) {
-    .detail-header {
-        padding: 24px 32px 14px;
-    }
-
-    .detail-header-title {
-        font-size: 20px;
-    }
-
-    .detail-hero-img {
-        height: 320px;
-    }
-
-    .detail-title {
-        font-size: 26px;
-    }
-
-    .detail-body-card {
-        padding: 24px 28px;
-    }
-
-    .detail-section h3,
-    .detail-warning h3 {
-        font-size: 16px;
-    }
-
-    .detail-section p,
-    .detail-warning p {
-        font-size: 14.5px;
-    }
-
-    .detail-ai-btn {
-        max-width: 380px;
-        margin: 20px auto 0;
-    }
-}
-
-/* =========================================
-   Responsive: หน้าจอเดสก์ท็อป (>= 768px)
-   ========================================= */
-@media (min-width: 768px) {
-
-    /* 1. ปลดล็อกความกว้างให้แสดงเต็มหน้าจอ */
     .app-header,
     .main-content,
     .news-page-header,
     .detail-header {
-        max-width: 100%;
-        width: 100%;
-        margin: 0;
-        padding-left: 32px;
-        padding-right: 32px;
+        padding-left: 14px;
+        padding-right: 14px;
     }
 
-    /* 2. ซ่อนปุ่มการแจ้งเตือนและโปรไฟล์ด้านขวาบน (เพราะจะย้ายไปไว้ที่ Sidebar ด้านซ้ายล่าง) */
-    .app-header .header-actions {
-        display: none;
+    .hero-section {
+        padding: 18px;
     }
 
-    /* (ทางเลือก) ซ่อนโลโก้ HealthChat AI ด้านบนในเดสก์ท็อป เพราะมีใน Sidebar ซ้ายบนแล้ว */
-    .app-header .brand {
-        display: none;
+    .hero-text h1 {
+        font-size: 24px;
     }
 
-    /* ปรับพื้นที่ด้านบนให้กระชับขึ้นหลังซ่อน Header */
-    .home-container {
-        padding-bottom: 40px;
+    .action-grid {
+        grid-template-columns: 1fr;
     }
 
-    .main-content {
-        padding-top: 16px;
-    }
-
-    /* ขยายการ์ดข่าวให้เต็มพื้นที่อย่างสวยงาม */
     .articles-grid {
-        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-        gap: 24px;
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (min-width: 1024px) {
+    .app-header {
+        display: none;
     }
 }

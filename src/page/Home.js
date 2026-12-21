@@ -9,12 +9,17 @@ import {
     Clock,
     Sparkles,
     Share,
+    Activity,
+    Newspaper,
+    ArrowUpRight,
+    Stethoscope,
 } from 'lucide-react';
 import '../style/Home.css';
 
 const articles = [
     {
         id: 1,
+        category: 'ดูแลสุขภาพ',
         title: 'วิธีดูแลตัวเองเมื่อเป็นไข้หวัด',
         subtitle: 'ดูแลตัวเองง่ายๆ เมื่อมีไข้',
         readTime: 'อ่าน 3 นาที',
@@ -46,6 +51,7 @@ const articles = [
     },
     {
         id: 2,
+        category: 'ความรู้สุขภาพ',
         title: 'เทคนิคจัดตารางทานยา',
         subtitle: 'กินยาตรงเวลา ไม่ลืมอีกต่อไป',
         readTime: 'อ่าน 4 นาที',
@@ -89,11 +95,11 @@ export default function Home({ onNavigate }) {
         }
     };
 
-    // 1. หน้ารายละเอียดบทความ (เมื่อกดที่รูปภาพหรือชื่อบทความ)
+    // 1. หน้ารายละเอียดบทความ
     if (selectedArticle) {
         return (
             <div className="home-container detail-view">
-                <header className="detail-header">
+                <header className="detail-header medtrack-banner">
                     <button
                         type="button"
                         className="back-btn"
@@ -102,7 +108,10 @@ export default function Home({ onNavigate }) {
                         <ChevronLeft size={20} />
                         <span>ย้อนกลับ</span>
                     </button>
-                    <h1 className="detail-header-title">ข่าวสารสุขภาพที่น่ารู้</h1>
+                    <div className="medtrack-heading-center">
+                        <span className="medtrack-eyebrow">HEALTHCHAT AI / ARTICLE</span>
+                        <h1 className="detail-header-title">ข่าวสารสุขภาพที่น่ารู้</h1>
+                    </div>
                     <button
                         type="button"
                         className="share-btn"
@@ -173,7 +182,7 @@ export default function Home({ onNavigate }) {
     if (showAllNews) {
         return (
             <div className="home-container all-news-view">
-                <header className="news-page-header">
+                <header className="news-page-header medtrack-banner">
                     <button
                         type="button"
                         className="back-btn"
@@ -182,7 +191,10 @@ export default function Home({ onNavigate }) {
                         <ChevronLeft size={20} />
                         <span>ย้อนกลับ</span>
                     </button>
-                    <h1 className="news-page-title">ข่าวสารสุขภาพที่น่ารู้</h1>
+                    <div className="medtrack-heading-center">
+                        <span className="medtrack-eyebrow">HEALTHCHAT AI / NEWS</span>
+                        <h1 className="news-page-title">ข่าวสารสุขภาพที่น่ารู้</h1>
+                    </div>
                 </header>
 
                 <main className="main-content">
@@ -196,14 +208,16 @@ export default function Home({ onNavigate }) {
                                 <div className="article-img-box">
                                     <img src={article.image} alt={article.title} />
                                 </div>
-                                <div className="article-divider" />
                                 <div className="article-info">
-                                    <h3>{article.title}</h3>
-                                    <p>{article.subtitle}</p>
-                                    <div className="read-time">
-                                        <Clock size={12} />
+                                    <div className="article-meta">
+                                        <span>{article.category}</span>
                                         <span>{article.readTime}</span>
                                     </div>
+                                    <h3>{article.title}</h3>
+                                    <p>{article.subtitle}</p>
+                                    <span className="article-read-more">
+                                        อ่านเพิ่มเติม <ArrowUpRight size={14} />
+                                    </span>
                                 </div>
                             </article>
                         ))}
@@ -216,7 +230,7 @@ export default function Home({ onNavigate }) {
     // 3. หน้า Home ปกติ
     return (
         <div className="home-container">
-            {/* Header */}
+            {/* Header (แสดงบนมือถือ/แท็บเล็ต) */}
             <header className="app-header">
                 <div className="brand">
                     <div className="brand-logo">
@@ -240,18 +254,14 @@ export default function Home({ onNavigate }) {
 
             {/* Main Content */}
             <main className="main-content">
-                {/* Hero Section */}
-                <section className="hero-section">
+                {/* Hero / Overview Banner (เอากระดิ่งออกตามที่ขอ) */}
+                <section className="hero-section medtrack-banner">
                     <div className="hero-text">
-                        <h1>สวัสดี! 👋</h1>
-                        <p>
-                            มีอะไรให้ช่วย
-                            <br />
-                            เรื่องสุขภาพวันนี้?
-                        </p>
+                        <span className="medtrack-eyebrow">HEALTHCHAT AI / DASHBOARD</span>
+                        <h1>ภาพรวมสุขภาพ</h1>
+                        <p>สวัสดี! วันนี้มีอะไรให้เราช่วยดูแลสุขภาพของคุณบ้าง</p>
                     </div>
                     <div className="hero-mascot">
-                        <div className="hello-bubble">Hello</div>
                         <img
                             src="https://placehold.co/150x150/d8b4fe/4c1d95?text=Octopus+AI"
                             alt="AI Mascot"
@@ -260,45 +270,77 @@ export default function Home({ onNavigate }) {
                     </div>
                 </section>
 
-                {/* Action Cards */}
-                <section className="action-grid">
-                    <button
-                        className="action-card-ai"
-                        onClick={() => onNavigate && onNavigate('chat')}
-                    >
-                        <div className="action-icon-wrap">
-                            <MessageCircleMore size={34} color="#ffffff" fill="#ffffff" />
-                            <Sparkles size={14} className="sparkle-icon" />
+                {/* บริการสุขภาพ */}
+                <section className="services-section">
+                    <div className="section-heading">
+                        <div className="section-icon-box">
+                            <Activity size={20} color="#ffffff" />
                         </div>
-                        <span>ปรึกษาอาการกับ AI</span>
-                    </button>
+                        <div>
+                            <h2>บริการสุขภาพ</h2>
+                            <p>เลือกบริการที่ต้องการใช้งาน</p>
+                        </div>
+                    </div>
 
-                    <button
-                        className="action-card-plan"
-                        onClick={() => onNavigate && onNavigate('plan')}
-                    >
-                        <div className="action-icon-wrap">
-                            <CalendarCheck size={34} color="#ffffff" />
-                            <Sparkles size={14} className="sparkle-icon" />
-                        </div>
-                        <span>วางแผนสุขภาพ</span>
-                    </button>
+                    <div className="action-grid">
+                        <button
+                            type="button"
+                            className="action-card-ai"
+                            onClick={() => onNavigate && onNavigate('chat')}
+                        >
+                            <div className="action-icon-tile">
+                                <MessageCircleMore size={24} color="#6b21a8" />
+                                <Sparkles size={12} className="sparkle-icon" />
+                            </div>
+                            <div className="action-copy">
+                                <span className="action-kicker">AI HEALTH ASSISTANT</span>
+                                <strong>ปรึกษาอาการกับ AI</strong>
+                                <p>พูดคุยและรับคำแนะนำสุขภาพเบื้องต้น</p>
+                            </div>
+                            <span className="action-arrow">
+                                <ArrowUpRight size={18} />
+                            </span>
+                        </button>
+
+                        <button
+                            type="button"
+                            className="action-card-plan"
+                            onClick={() => onNavigate && onNavigate('plan')}
+                        >
+                            <div className="action-icon-tile">
+                                <CalendarCheck size={24} color="#7c3aed" />
+                            </div>
+                            <div className="action-copy">
+                                <span className="action-kicker">PERSONAL HEALTH PLAN</span>
+                                <strong>วางแผนสุขภาพ</strong>
+                                <p>จัดตารางและติดตามเป้าหมายสุขภาพ</p>
+                            </div>
+                            <span className="action-arrow">
+                                <ArrowUpRight size={18} />
+                            </span>
+                        </button>
+                    </div>
                 </section>
 
                 {/* Warning Banner */}
                 <div className="warning-banner">
-                    <AlertTriangle size={18} color="#eab308" className="warning-icon" />
+                    <AlertTriangle size={18} color="#7c3aed" className="warning-icon" />
                     <span>
-                        คำเตือน: AI ให้คำแนะนำเบื้องต้น ไม่ใช่การวินิจฉัยโรคทางการแพทย์
+                        <strong>คำแนะนำ:</strong> AI ให้ข้อมูลสุขภาพเบื้องต้น ไม่สามารถวินิจฉัยโรคแทนแพทย์ได้ หากมีอาการรุนแรงควรพบแพทย์ทันที
                     </span>
                 </div>
 
                 {/* Health News Section */}
                 <section className="news-section">
                     <div className="section-header">
-                        <div className="section-title">
-                            <span className="title-bar" />
-                            <h2>ข่าวสารสุขภาพที่น่ารู้</h2>
+                        <div className="section-heading">
+                            <div className="section-icon-box">
+                                <Newspaper size={20} color="#ffffff" />
+                            </div>
+                            <div>
+                                <h2>ข่าวสารสุขภาพที่น่ารู้</h2>
+                                <p>สาระน่ารู้เพื่อการดูแลตัวเองในทุกวัน</p>
+                            </div>
                         </div>
                         <button
                             type="button"
@@ -319,19 +361,26 @@ export default function Home({ onNavigate }) {
                                 <div className="article-img-box">
                                     <img src={article.image} alt={article.title} />
                                 </div>
-                                <div className="article-divider" />
                                 <div className="article-info">
-                                    <h3>{article.title}</h3>
-                                    <p>{article.subtitle}</p>
-                                    <div className="read-time">
-                                        <Clock size={12} />
+                                    <div className="article-meta">
+                                        <span>{article.category}</span>
                                         <span>{article.readTime}</span>
                                     </div>
+                                    <h3>{article.title}</h3>
+                                    <p>{article.subtitle}</p>
+                                    <span className="article-read-more">
+                                        อ่านเพิ่มเติม <ArrowUpRight size={14} />
+                                    </span>
                                 </div>
                             </article>
                         ))}
                     </div>
                 </section>
+
+                <footer className="home-footer">
+                    <Stethoscope size={15} />
+                    <span>HealthChat AI · ดูแลสุขภาพอย่างเข้าใจ</span>
+                </footer>
             </main>
         </div>
     );

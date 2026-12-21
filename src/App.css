@@ -1,8 +1,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700;800&display=swap");
 
 :root {
-  --bg-page: #f4f8f7;
-  --bg-hero-gradient: linear-gradient(180deg, #d6adff 0%, #f4f8f7 33%, #f4f8f7 100%);
+  --bg-page: #f5f3fa;
 }
 
 * {
@@ -31,7 +30,7 @@ textarea {
   width: 100%;
   display: flex;
   flex-direction: column;
-  background: var(--bg-hero-gradient);
+  background: var(--bg-page);
 }
 
 .app-content {
@@ -41,10 +40,8 @@ textarea {
   display: flex;
   flex-direction: column;
   padding-bottom: 76px;
-  /* กัน nav ด้านล่างบนมือถือทับ */
 }
 
-/* Desktop (>= 1024px): จัดเป็นแถบด้านข้างซ้าย + พื้นที่เนื้อหาด้านขวา */
 @media (min-width: 1024px) {
   .app-shell {
     flex-direction: row;
@@ -107,7 +104,7 @@ textarea {
   padding: 11px 24px;
   border: none;
   border-radius: 999px;
-  background: linear-gradient(135deg, #8452cf 0%, #6b3bb0 100%);
+  background: #6b3bb0;
   color: #ffffff;
   font-size: 14px;
   font-weight: 700;

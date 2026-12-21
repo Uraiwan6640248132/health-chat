@@ -6,11 +6,10 @@ const NAV_ITEMS = [
     { id: "chat", label: "แชท" },
     { id: "history", label: "ประวัติ" },
     { id: "plan", label: "ดูแผนสุขภาพ" },
-    { id: "profile", label: "โปรไฟล์" },
 ];
 
 function NavIcon({ id, active }) {
-    const strokeColor = active ? "#7241ba" : "#867f96";
+    const strokeColor = active ? "#8b5cf6" : "#c7c2db";
 
     switch (id) {
         case "home":
@@ -23,7 +22,7 @@ function NavIcon({ id, active }) {
             );
         case "chat":
             return active ? (
-                <svg viewBox="0 0 24 24" fill="#8553d0" stroke="#6838ad" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="#8b5cf6" stroke="#ffffff" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true">
                     <rect x="3" y="5" width="18" height="14" rx="3.2" />
                     <path d="M3.6 6.7L12 13l8.4-6.3" fill="none" stroke="#ffffff" strokeWidth="2.1" strokeLinecap="round" />
                 </svg>
@@ -61,7 +60,15 @@ function NavIcon({ id, active }) {
     }
 }
 
-export default function Nav({ activeNav = "chat", onNavigate = () => { } }) {
+export default function Nav({
+    activeNav = "chat",
+    onNavigate = () => { },
+    userName = "สมชาย ใจดี",
+    userRole = "สมาชิกทั่วไป",
+    avatarUrl = "",
+}) {
+    const isProfileActive = activeNav === "profile";
+
     return (
         <nav className="health-nav" aria-label="แถบนำทางหลัก">
             <div className="sidebar-brand">
@@ -91,22 +98,34 @@ export default function Nav({ activeNav = "chat", onNavigate = () => { } }) {
                         </button>
                     );
                 })}
-            </div>
-            <aside className="sidebar">
-                {/* ส่วนกลาง: เมนูนำทาง */}
-                <nav className="sidebar-nav">
-                    {/* หน้าหลัก, แชท, ประวัติ, ดูแผนสุขภาพ, โปรไฟล์ */}
-                </nav>
 
-                {/* ส่วนล่าง: ปุ่มแจ้งเตือน + โปรไฟล์ (แสดงเฉพาะเดสก์ท็อป) */}
-                <div className="sidebar-footer-actions">
-                    <button className="notif-btn" aria-label="การแจ้งเตือน">
+                <button
+                    type="button"
+                    className={`health-nav-item mobile-profile-item ${isProfileActive ? "is-active" : ""}`}
+                    aria-current={isProfileActive ? "page" : undefined}
+                    onClick={() => onNavigate("profile")}
+                >
+                    <span className="health-nav-icon">
+                        <NavIcon id="profile" active={isProfileActive} />
+                    </span>
+                    <span className="health-nav-label">โปรไฟล์</span>
+                </button>
+            </div>
+
+            <div className="sidebar-footer-actions">
+                <button
+                    type="button"
+                    className="sidebar-notif-row"
+                    aria-label="การแจ้งเตือน"
+                    onClick={() => onNavigate("notifications")}
+                >
+                    <span className="notif-btn">
                         <svg
-                            width="20"
-                            height="20"
+                            width="18"
+                            height="18"
                             viewBox="0 0 24 24"
                             fill="none"
-                            stroke="#7c3aed"
+                            stroke="#a78bfa"
                             strokeWidth="2"
                             strokeLinecap="round"
                             strokeLinejoin="round"
@@ -115,15 +134,45 @@ export default function Nav({ activeNav = "chat", onNavigate = () => { } }) {
                             <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
                         </svg>
                         <span className="notif-dot"></span>
-                    </button>
+                    </span>
+                    <span className="sidebar-notif-text">การแจ้งเตือน</span>
+                    <span className="sidebar-notif-badge">ใหม่</span>
+                </button>
 
-                    <img
-                        src="https://ui-avatars.com/api/?name=User&background=ede9fe&color=7c3aed"
-                        alt="โปรไฟล์"
-                        className="avatar"
-                    />
-                </div>
-            </aside>
+                <button
+                    type="button"
+                    className={`sidebar-profile-card ${isProfileActive ? "is-active" : ""}`}
+                    aria-current={isProfileActive ? "page" : undefined}
+                    onClick={() => onNavigate("profile")}
+                    aria-label={`ไปที่หน้าโปรไฟล์ของ ${userName}`}
+                >
+                    {avatarUrl ? (
+                        <img
+                            src={avatarUrl}
+                            alt={userName}
+                            className="avatar"
+                        />
+                    ) : (
+                        <span className="avatar avatar-svg" aria-hidden="true">
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="#ffffff"
+                                strokeWidth="2"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                            >
+                                <circle cx="12" cy="8.2" r="3.6" fill="#ffffff" fillOpacity="0.22" />
+                                <path d="M5.2 19.5c0-3.3 3-5.7 6.8-5.7s6.8 2.4 6.8 5.7" />
+                            </svg>
+                        </span>
+                    )}
+                    <div className="sidebar-profile-meta">
+                        <span className="sidebar-profile-name">{userName}</span>
+                        <span className="sidebar-profile-role">{userRole}</span>
+                    </div>
+                </button>
+            </div>
         </nav>
     );
 }
