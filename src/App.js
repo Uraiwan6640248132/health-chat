@@ -37,9 +37,7 @@ export default function App() {
           activePage !== "profile" && (
             <section className="placeholder-page">
               <h2>หน้า: {activePage}</h2>
-              <p>กำลังเตรียมสร้างหน้านี้เพิ่มเติมครับ</p>
-
-              
+              <p>กำลังเตรียมสร้างหน้านี้เพิ่มเติมจ้า</p>
               <button
                 type="button"
                 className="back-to-chat-btn"
