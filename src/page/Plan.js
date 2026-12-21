@@ -174,28 +174,28 @@ function Plan({ onNavigate }) {
         if (type === 'food') {
             return (
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                    <path d="M4 11h16c0 4.418-3.582 8-8 8s-8-3.582-8-8z" fill="#10b981" />
-                    <path d="M7 11c0-2.5 2-4.5 5-4.5s5 2 5 4.5" stroke="#10b981" strokeWidth="1.8" strokeLinecap="round" />
-                    <circle cx="9.5" cy="5.5" r="1.2" fill="#34d399" />
-                    <circle cx="14.5" cy="4.5" r="1.2" fill="#34d399" />
+                    <path d="M4 11h16c0 4.418-3.582 8-8 8s-8-3.582-8-8z" fill="#8152C7" />
+                    <path d="M7 11c0-2.5 2-4.5 5-4.5s5 2 5 4.5" stroke="#8152C7" strokeWidth="1.8" strokeLinecap="round" />
+                    <circle cx="9.5" cy="5.5" r="1.2" fill="#AF67C9" />
+                    <circle cx="14.5" cy="4.5" r="1.2" fill="#AF67C9" />
                 </svg>
             );
         }
         if (type === 'med') {
             return (
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                    <rect x="4" y="9" width="16" height="8" rx="4" transform="rotate(-35 12 13)" fill="#67e8f9" />
-                    <path d="M8.5 14.5l4-2.8" stroke="#0891b2" strokeWidth="1.8" strokeLinecap="round" />
-                    <circle cx="15" cy="17" r="3" fill="#a5f3fc" stroke="#22d3ee" strokeWidth="1.2" />
+                    <rect x="4" y="9" width="16" height="8" rx="4" transform="rotate(-35 12 13)" fill="#d6c5f2" />
+                    <path d="M8.5 14.5l4-2.8" stroke="#8152C7" strokeWidth="1.8" strokeLinecap="round" />
+                    <circle cx="15" cy="17" r="3" fill="#f6f1fc" stroke="#8152C7" strokeWidth="1.2" />
                 </svg>
             );
         }
         if (type === 'exercise') {
             return (
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                    <path d="M6.5 6.5l11 11" stroke="#f472b6" strokeWidth="2.8" strokeLinecap="round" />
-                    <rect x="3" y="8" width="4" height="6" rx="1.5" transform="rotate(-45 5 11)" fill="#ec4899" />
-                    <rect x="17" y="10" width="4" height="6" rx="1.5" transform="rotate(-45 19 13)" fill="#ec4899" />
+                    <path d="M6.5 6.5l11 11" stroke="#AF67C9" strokeWidth="2.8" strokeLinecap="round" />
+                    <rect x="3" y="8" width="4" height="6" rx="1.5" transform="rotate(-45 5 11)" fill="#8152C7" />
+                    <rect x="17" y="10" width="4" height="6" rx="1.5" transform="rotate(-45 19 13)" fill="#8152C7" />
                 </svg>
             );
         }
@@ -204,11 +204,8 @@ function Plan({ onNavigate }) {
 
     return (
         <div className="plan-page">
-            <div className="plan-orb plan-orb-1"></div>
-            <div className="plan-orb plan-orb-2"></div>
-
             <div className="plan-container">
-                {/* Header ด้านบน (เหมือนหน้า ChatPage) */}
+                {/* Header ด้านบน */}
                 <header className="chat-topbar">
                     <div
                         className="topbar-brand"
@@ -219,8 +216,8 @@ function Plan({ onNavigate }) {
                             <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
                                 <defs>
                                     <linearGradient id="hcHeartGradPlan" x1="2" y1="3" x2="22" y2="21" gradientUnits="userSpaceOnUse">
-                                        <stop offset="0%" stopColor="#9D6BFF" />
-                                        <stop offset="100%" stopColor="#5C2CA8" />
+                                        <stop offset="0%" stopColor="#AF67C9" />
+                                        <stop offset="100%" stopColor="#8152C7" />
                                     </linearGradient>
                                 </defs>
                                 <path
@@ -232,7 +229,7 @@ function Plan({ onNavigate }) {
                                 />
                                 <path
                                     d="M8.4 10.6c1.5 1.8 3.2 2.4 4.8 1.5 1.5-.8 2.4-2.5 3.8-3.8"
-                                    stroke="#C7A6FF"
+                                    stroke="#dfd3f5"
                                     strokeWidth="1.4"
                                     strokeLinecap="round"
                                 />
@@ -263,27 +260,17 @@ function Plan({ onNavigate }) {
                     </div>
                 </header>
 
-                {/* ส่วน Hero (หัวข้อ + รูปมาสคอต) */}
+                {/* ส่วน Hero (ลบมาสคอตบอทออกแล้ว) */}
                 <section className="plan-hero">
                     <div className="plan-hero-text">
                         <h1>
-                            แผนดูแลสุขภาพ
-                            <br />
-                            ประจำวัน
+                            แผนดูแลสุขภาพประจำวัน
                         </h1>
                         <p>
                             จัดตารางการดูแลสุขภาพ
-                            <br />
                             ทั้งการรับประทานอาหาร
-                            <br />
                             และการออกกำลังกายในแต่ละวัน
                         </p>
-                    </div>
-                    <div className="plan-hero-mascot">
-                        <img
-                            src="https://cdn-icons-png.flaticon.com/512/4712/4712035.png"
-                            alt="HealthChat AI Mascot"
-                        />
                     </div>
                 </section>
 
@@ -295,7 +282,7 @@ function Plan({ onNavigate }) {
                             className={`date-picker-trigger ${isCalendarOpen ? 'open' : ''}`}
                             onClick={() => setIsCalendarOpen((prev) => !prev)}
                         >
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8152C7" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                                 <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
                                 <line x1="16" y1="2" x2="16" y2="6"></line>
                                 <line x1="8" y1="2" x2="8" y2="6"></line>
@@ -308,7 +295,7 @@ function Plan({ onNavigate }) {
                                 height="16"
                                 viewBox="0 0 24 24"
                                 fill="none"
-                                stroke="#6b6482"
+                                stroke="#6b627d"
                                 strokeWidth="2.2"
                                 strokeLinecap="round"
                                 strokeLinejoin="round"

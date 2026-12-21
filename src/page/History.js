@@ -144,14 +144,10 @@ function History({ onNavigate }) {
                 <section className="history-hero">
                     <div className="hero-text">
                         <h1>
-                            ประวัติ
-                            <br />
-                            การสนทนา
+                            ประวัติการสนทนา
                         </h1>
                         <p>
-                            ย้อนดูคำแนะนำสุขภาพ
-                            <br />
-                            และสถานะการปรึกษาของคุณ
+                            ย้อนดูคำแนะนำสุขภาพและสถานะการปรึกษาของคุณ
                         </p>
                     </div>
                     <div className="hero-mascot">
