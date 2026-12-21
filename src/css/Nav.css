@@ -150,3 +150,56 @@
         font-size: 14px;
     }
 }
+
+/* ซ่อนไว้บนมือถือ */
+.sidebar-footer-actions {
+    display: none;
+}
+
+/* แสดงเฉพาะเดสก์ท็อป (>= 768px) */
+@media (min-width: 768px) {
+
+    /* 1. บังคับให้ Sidebar สูงเต็มจอและเรียงลูกแบบแนวตั้ง */
+    .sidebar {
+        display: flex;
+        flex-direction: column;
+        height: 100vh;
+        position: sticky;
+        top: 0;
+    }
+
+    /* 2. จัดกลุ่มปุ่มแจ้งเตือนและรูปโปรไฟล์ไว้ล่างสุด */
+    .sidebar-footer-actions {
+        margin-top: auto;
+        /* คำสั่งสำคัญ: ดันกล่องนี้ลงไปชิดขอบล่างสุด */
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 20px;
+        border-top: 1px solid #f3f4f6;
+        /* เส้นคั่นบางๆ ด้านบน */
+    }
+
+    /* ปรับขนาดและสีไอคอนให้เข้ากับแถบสีขาว */
+    .sidebar-footer-actions .notif-btn {
+        background: #f3e8ff;
+        border: none;
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        cursor: pointer;
+    }
+
+    .sidebar-footer-actions .avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid #2dd4bf;
+        cursor: pointer;
+    }
+}

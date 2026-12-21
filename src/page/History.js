@@ -53,31 +53,26 @@ const initialHistoryData = [
     },
 ];
 
-// รับ props onNavigate จาก App.js
 function History({ onNavigate }) {
     const [activeTab, setActiveTab] = useState('all'); // 'all' | 'ai' | 'doctor'
     const [historyList, setHistoryList] = useState(initialHistoryData);
 
-    // ฟังก์ชันลบรายการ
     const handleDelete = (id, e) => {
-        e.stopPropagation(); // กันไม่ให้กดปุ่มลบแล้วเด้งไปหน้าแชท
+        e.stopPropagation();
         setHistoryList((prev) => prev.filter((item) => item.id !== id));
     };
 
-    // ฟังก์ชันกดที่การ์ดแล้วเด้งไปหน้าแชท (ถ้าต้องการ)
     const handleCardClick = () => {
         if (onNavigate) {
             onNavigate('chat');
         }
     };
 
-    // กรองข้อมูลตามแท็บที่เลือก
     const filteredList = historyList.filter((item) => {
         if (activeTab === 'all') return true;
         return item.type === activeTab;
     });
 
-    // จัดกลุ่มข้อมูลตามวันที่
     const groupedHistory = filteredList.reduce((groups, item) => {
         const group = item.dateGroup;
         if (!groups[group]) {
@@ -90,39 +85,58 @@ function History({ onNavigate }) {
     return (
         <div className="history-page">
             <div className="mobile-container">
-                {/* Header ด้านบน */}
-                <header className="history-header">
-                    <div className="brand-section">
-                        <div className="brand-logo">
+                {/* Header ด้านบน (เหมือนหน้า ChatPage) */}
+                <header className="chat-topbar">
+                    <div
+                        className="topbar-brand"
+                        onClick={() => onNavigate && onNavigate('home')}
+                        style={{ cursor: 'pointer' }}
+                    >
+                        <span className="topbar-brand-badge" aria-hidden="true">
                             <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <defs>
+                                    <linearGradient id="hcHeartGradHistory" x1="2" y1="3" x2="22" y2="21" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stopColor="#9D6BFF" />
+                                        <stop offset="100%" stopColor="#5C2CA8" />
+                                    </linearGradient>
+                                </defs>
                                 <path
-                                    d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
-                                    stroke="#7b52ab"
-                                    strokeWidth="2.2"
-                                    fill="none"
+                                    d="M12 20.6l-1.35-1.22C5.4 14.65 2 11.55 2 7.85 2 5.1 4.15 3 6.9 3c1.65 0 3.24.77 4.25 1.98L12 6l.85-1.02C13.86 3.77 15.45 3 17.1 3 19.85 3 22 5.1 22 7.85c0 3.7-3.4 6.8-8.65 11.53L12 20.6z"
+                                    stroke="url(#hcHeartGradHistory)"
+                                    strokeWidth="2.4"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
                                 />
-                                <circle cx="9.5" cy="9" r="1" fill="#7b52ab" />
-                                <circle cx="14.5" cy="9" r="1" fill="#7b52ab" />
+                                <path
+                                    d="M8.4 10.6c1.5 1.8 3.2 2.4 4.8 1.5 1.5-.8 2.4-2.5 3.8-3.8"
+                                    stroke="#C7A6FF"
+                                    strokeWidth="1.4"
+                                    strokeLinecap="round"
+                                />
                             </svg>
-                        </div>
-                        <span className="brand-name">HealthChat AI</span>
+                        </span>
+                        <span className="topbar-brand-title">HealthChat AI</span>
                     </div>
 
                     <div className="header-actions">
-                        <button className="notif-btn" aria-label="Notifications">
-                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
-                                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                        <button type="button" className="icon-btn" aria-label="การแจ้งเตือน">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+                                <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
+                                <path d="M13.73 21a2 2 0 0 1-3.46 0" />
                             </svg>
-                            <span className="notif-dot"></span>
+                            <span className="notif-dot" />
                         </button>
-                        <img
-                            src="https://api.dicebear.com/9.x/adventurer/svg?seed=Felix"
-                            alt="Profile"
-                            className="header-avatar"
+                        <button
+                            type="button"
+                            className="avatar-btn"
+                            aria-label="โปรไฟล์ผู้ใช้"
                             onClick={() => onNavigate && onNavigate('profile')}
-                            style={{ cursor: 'pointer' }}
-                        />
+                        >
+                            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+                                <circle cx="12" cy="8" r="4" />
+                                <path d="M5 20a7 7 0 0 1 14 0" />
+                            </svg>
+                        </button>
                     </div>
                 </header>
 

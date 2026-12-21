@@ -804,3 +804,25 @@
 .send-btn.is-ready:hover {
     transform: scale(1.05);
 }
+
+/* =========================================
+   Responsive: หน้าจอเดสก์ท็อป (>= 768px)
+   ซ่อนโลโก้, ปุ่มแจ้งเตือน และโปรไฟล์ด้านบน (ย้ายไปที่ Sidebar แล้ว)
+   ========================================= */
+@media (min-width: 768px) {
+    /* ซ่อนโลโก้ HealthChat AI ด้านซ้ายบน */
+    .chat-topbar .topbar-brand {
+        display: none;
+    }
+
+    /* ซ่อนปุ่มแจ้งเตือนและปุ่มโปรไฟล์ด้านขวาบน (แต่ยังแสดงปุ่มล้างบทสนทนา .clear-btn) */
+    .chat-topbar .header-actions .icon-btn:not(.clear-btn),
+    .chat-topbar .header-actions .avatar-btn {
+        display: none;
+    }
+
+    /* จัดให้ปุ่มล้างบทสนทนาชิดขวาสุด */
+    .chat-topbar {
+        justify-content: flex-end;
+    }
+}

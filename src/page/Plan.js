@@ -1,7 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import '../css/Plan.css';
 
-// ข้อมูลจำลองแผนสุขภาพประจำวัน (แยกตามวันที่ได้)
 const initialPlanByDate = {
     '2026-10-02': [
         {
@@ -105,15 +104,14 @@ function formatThaiDate(dateObj) {
 }
 
 function Plan({ onNavigate }) {
-    const [viewDate, setViewDate] = useState(new Date(2026, 9, 1)); // ตุลาคม 2569
-    const [selectedDate, setSelectedDate] = useState(new Date(2026, 9, 2)); // 2 ตุลาคม 2569
-    const [isCalendarOpen, setIsCalendarOpen] = useState(false); // เปิด/ปิดปฏิทิน
+    const [viewDate, setViewDate] = useState(new Date(2026, 9, 1));
+    const [selectedDate, setSelectedDate] = useState(new Date(2026, 9, 2));
+    const [isCalendarOpen, setIsCalendarOpen] = useState(false);
     const [planByDate, setPlanByDate] = useState(initialPlanByDate);
     const [isSynced, setIsSynced] = useState(false);
 
     const pickerRef = useRef(null);
 
-    // ปิดปฏิทินเมื่อคลิกพื้นที่ด้านนอก
     useEffect(() => {
         const handleClickOutside = (e) => {
             if (pickerRef.current && !pickerRef.current.contains(e.target)) {
@@ -131,7 +129,6 @@ function Plan({ onNavigate }) {
     );
     const planItems = planByDate[selectedKey] || [];
 
-    // คำนวณวันทั้งหมดในเดือนที่กำลังแสดง
     const year = viewDate.getFullYear();
     const month = viewDate.getMonth();
     const firstDayIndex = new Date(year, month, 1).getDay();
@@ -156,7 +153,7 @@ function Plan({ onNavigate }) {
     const handleSelectDay = (day) => {
         if (!day) return;
         setSelectedDate(new Date(year, month, day));
-        setIsCalendarOpen(false); // เลือกวันเสร็จแล้วปิดปฏิทินอัตโนมัติ
+        setIsCalendarOpen(false);
     };
 
     const toggleComplete = (id) => {
@@ -211,38 +208,58 @@ function Plan({ onNavigate }) {
             <div className="plan-orb plan-orb-2"></div>
 
             <div className="plan-container">
-                {/* Header ด้านบน */}
-                <header className="plan-header">
-                    <div className="brand-section">
-                        <div className="brand-logo">
+                {/* Header ด้านบน (เหมือนหน้า ChatPage) */}
+                <header className="chat-topbar">
+                    <div
+                        className="topbar-brand"
+                        onClick={() => onNavigate && onNavigate('home')}
+                        style={{ cursor: 'pointer' }}
+                    >
+                        <span className="topbar-brand-badge" aria-hidden="true">
                             <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <defs>
+                                    <linearGradient id="hcHeartGradPlan" x1="2" y1="3" x2="22" y2="21" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stopColor="#9D6BFF" />
+                                        <stop offset="100%" stopColor="#5C2CA8" />
+                                    </linearGradient>
+                                </defs>
                                 <path
-                                    d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
-                                    stroke="#7b52ab"
-                                    strokeWidth="2.2"
-                                    fill="none"
+                                    d="M12 20.6l-1.35-1.22C5.4 14.65 2 11.55 2 7.85 2 5.1 4.15 3 6.9 3c1.65 0 3.24.77 4.25 1.98L12 6l.85-1.02C13.86 3.77 15.45 3 17.1 3 19.85 3 22 5.1 22 7.85c0 3.7-3.4 6.8-8.65 11.53L12 20.6z"
+                                    stroke="url(#hcHeartGradPlan)"
+                                    strokeWidth="2.4"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
                                 />
-                                <circle cx="9.5" cy="9" r="1" fill="#7b52ab" />
-                                <circle cx="14.5" cy="9" r="1" fill="#7b52ab" />
+                                <path
+                                    d="M8.4 10.6c1.5 1.8 3.2 2.4 4.8 1.5 1.5-.8 2.4-2.5 3.8-3.8"
+                                    stroke="#C7A6FF"
+                                    strokeWidth="1.4"
+                                    strokeLinecap="round"
+                                />
                             </svg>
-                        </div>
-                        <span className="brand-name">HealthChat AI</span>
+                        </span>
+                        <span className="topbar-brand-title">HealthChat AI</span>
                     </div>
 
                     <div className="header-actions">
-                        <button className="notif-btn" aria-label="Notifications">
-                            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#1e1b2e" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
-                                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                        <button type="button" className="icon-btn" aria-label="การแจ้งเตือน">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+                                <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
+                                <path d="M13.73 21a2 2 0 0 1-3.46 0" />
                             </svg>
-                            <span className="notif-dot"></span>
+                            <span className="notif-dot" />
                         </button>
-                        <img
-                            src="https://api.dicebear.com/9.x/adventurer/svg?seed=Felix"
-                            alt="Profile"
-                            className="header-avatar"
+                        <button
+                            type="button"
+                            className="avatar-btn"
+                            aria-label="โปรไฟล์ผู้ใช้"
                             onClick={() => onNavigate && onNavigate('profile')}
-                        />
+                        >
+                            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+                                <circle cx="12" cy="8" r="4" />
+                                <path d="M5 20a7 7 0 0 1 14 0" />
+                            </svg>
+                        </button>
                     </div>
                 </header>
 
@@ -270,7 +287,7 @@ function Plan({ onNavigate }) {
                     </div>
                 </section>
 
-                {/* แถบเลือกวันที่ (กดแล้วเด้งปฏิทินเต็มเดือน) + ปุ่ม Sync Google Calendar */}
+                {/* แถบเลือกวันที่ + ปุ่ม Sync Google Calendar */}
                 <div className="plan-toolbar">
                     <div className="date-picker-wrapper" ref={pickerRef}>
                         <button
@@ -300,7 +317,6 @@ function Plan({ onNavigate }) {
                             </svg>
                         </button>
 
-                        {/* ปฏิทินเต็มเดือนที่จะเด้งออกมาเมื่อกด */}
                         {isCalendarOpen && (
                             <div className="calendar-popover">
                                 <div className="calendar-header">
@@ -364,12 +380,10 @@ function Plan({ onNavigate }) {
                     </button>
                 </div>
 
-                {/* หัวข้อรายละเอียดแผน */}
                 <h2 className="plan-section-title">
                     รายละเอียดแผนวันที่ {formatThaiDate(selectedDate)}
                 </h2>
 
-                {/* การ์ดไทม์ไลน์แผนสุขภาพ */}
                 <section className="plan-card">
                     <div className="plan-card-header">
                         <h3>แผนสุขภาพวันนี้</h3>
@@ -422,7 +436,6 @@ function Plan({ onNavigate }) {
                     )}
                 </section>
 
-                {/* ปุ่มให้ AI ช่วยปรับแผน */}
                 <button
                     className="ai-adjust-btn"
                     onClick={() => onNavigate && onNavigate('chat')}

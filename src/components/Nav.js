@@ -92,6 +92,38 @@ export default function Nav({ activeNav = "chat", onNavigate = () => { } }) {
                     );
                 })}
             </div>
+            <aside className="sidebar">
+                {/* ส่วนกลาง: เมนูนำทาง */}
+                <nav className="sidebar-nav">
+                    {/* หน้าหลัก, แชท, ประวัติ, ดูแผนสุขภาพ, โปรไฟล์ */}
+                </nav>
+
+                {/* ส่วนล่าง: ปุ่มแจ้งเตือน + โปรไฟล์ (แสดงเฉพาะเดสก์ท็อป) */}
+                <div className="sidebar-footer-actions">
+                    <button className="notif-btn" aria-label="การแจ้งเตือน">
+                        <svg
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="#7c3aed"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                        >
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                        </svg>
+                        <span className="notif-dot"></span>
+                    </button>
+
+                    <img
+                        src="https://ui-avatars.com/api/?name=User&background=ede9fe&color=7c3aed"
+                        alt="โปรไฟล์"
+                        className="avatar"
+                    />
+                </div>
+            </aside>
         </nav>
     );
 }
