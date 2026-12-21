@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import '../css/History.css';
+import '../style/History.css';
 
 // ข้อมูลจำลอง (Mock Data)
 const initialHistoryData = [

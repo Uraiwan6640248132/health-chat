@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import octopusImg from "../assets/octopus-ai.png";
-import "../css/ChatPage.css";
+import "../style/ChatPage.css";
 
 function Icon({ name, size = 24, className = "" }) {
   const props = {

@@ -10,7 +10,7 @@ import {
     Sparkles,
     Share,
 } from 'lucide-react';
-import '../css/Home.css';
+import '../style/Home.css';
 
 const articles = [
     {

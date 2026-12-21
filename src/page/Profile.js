@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import "../css/Profile.css";
+import "../style/Profile.css";
 import octopusImg from "../assets/octopus-ai.png";
 
 export default function Profile({ onNavigate }) {
