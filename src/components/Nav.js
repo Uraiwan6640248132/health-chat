@@ -1,5 +1,5 @@
 import React from "react";
-import "../css/Nav.css";
+import "../style/Nav.css";
 
 const NAV_ITEMS = [
     { id: "home", label: "หน้าหลัก" },

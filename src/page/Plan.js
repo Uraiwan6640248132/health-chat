@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import '../css/Plan.css';
+import '../style/Plan.css';
 
 const initialPlanByDate = {
     '2026-10-02': [
