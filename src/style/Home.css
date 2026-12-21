@@ -720,3 +720,46 @@
         margin: 20px auto 0;
     }
 }
+
+/* =========================================
+   Responsive: หน้าจอเดสก์ท็อป (>= 768px)
+   ========================================= */
+@media (min-width: 768px) {
+
+    /* 1. ปลดล็อกความกว้างให้แสดงเต็มหน้าจอ */
+    .app-header,
+    .main-content,
+    .news-page-header,
+    .detail-header {
+        max-width: 100%;
+        width: 100%;
+        margin: 0;
+        padding-left: 32px;
+        padding-right: 32px;
+    }
+
+    /* 2. ซ่อนปุ่มการแจ้งเตือนและโปรไฟล์ด้านขวาบน (เพราะจะย้ายไปไว้ที่ Sidebar ด้านซ้ายล่าง) */
+    .app-header .header-actions {
+        display: none;
+    }
+
+    /* (ทางเลือก) ซ่อนโลโก้ HealthChat AI ด้านบนในเดสก์ท็อป เพราะมีใน Sidebar ซ้ายบนแล้ว */
+    .app-header .brand {
+        display: none;
+    }
+
+    /* ปรับพื้นที่ด้านบนให้กระชับขึ้นหลังซ่อน Header */
+    .home-container {
+        padding-bottom: 40px;
+    }
+
+    .main-content {
+        padding-top: 16px;
+    }
+
+    /* ขยายการ์ดข่าวให้เต็มพื้นที่อย่างสวยงาม */
+    .articles-grid {
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 24px;
+    }
+}

@@ -5,14 +5,12 @@ import octopusImg from "../assets/octopus-ai.png";
 export default function Profile({ onNavigate }) {
     const [notificationsEnabled, setNotificationsEnabled] = useState(true);
 
-    // State เก็บข้อมูลบัญชี
     const [account, setAccount] = useState({
         email: "day@email.com",
         phone: "089-123-4567",
     });
     const [isEditingAccount, setIsEditingAccount] = useState(false);
 
-    // State เก็บข้อมูลสุขภาพเบื้องต้น
     const [health, setHealth] = useState({
         age: "24 ปี",
         birthDate: "เกิด 15 พ.ค. 2545",
@@ -22,7 +20,6 @@ export default function Profile({ onNavigate }) {
     });
     const [isEditingHealth, setIsEditingHealth] = useState(false);
 
-    // State หน้าเปลี่ยนรหัสผ่าน
     const [showChangePassword, setShowChangePassword] = useState(false);
     const [passwordForm, setPasswordForm] = useState({
         current: "",
@@ -64,7 +61,6 @@ export default function Profile({ onNavigate }) {
         setShowPw((prev) => ({ ...prev, [field]: !prev[field] }));
     };
 
-    // ตรวจสอบเงื่อนไขรหัสผ่าน
     const pw = passwordForm.newPassword;
     const pwRules = {
         length: pw.length >= 8,
@@ -98,7 +94,6 @@ export default function Profile({ onNavigate }) {
         }
     };
 
-    // ไอคอนรูปแม่กุญแจและรูปตา (ใช้ซ้ำในหน้าเปลี่ยนรหัสผ่าน)
     const LockIcon = () => (
         <svg viewBox="0 0 24 24" width="18" height="18" fill="#6b7280">
             <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM9 6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9V6zm3 11c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z" />
@@ -116,7 +111,6 @@ export default function Profile({ onNavigate }) {
             </svg>
         );
 
-    // แสดงหน้าเปลี่ยนรหัสผ่าน
     if (showChangePassword) {
         return (
             <div className="profile-page password-page">
@@ -147,7 +141,6 @@ export default function Profile({ onNavigate }) {
                                 เพื่อความปลอดภัยของบัญชี กรุณากรอกรหัสผ่านปัจจุบันและรหัสผ่านใหม่
                             </p>
 
-                            {/* รหัสผ่านปัจจุบัน */}
                             <div className="pw-field">
                                 <label className="pw-label">รหัสผ่านปัจจุบัน</label>
                                 <div className="pw-input-wrap">
@@ -184,7 +177,6 @@ export default function Profile({ onNavigate }) {
                                 </div>
                             </div>
 
-                            {/* รหัสผ่านใหม่ */}
                             <div className="pw-field">
                                 <label className="pw-label">รหัสผ่านใหม่</label>
                                 <div className="pw-input-wrap">
@@ -227,7 +219,6 @@ export default function Profile({ onNavigate }) {
                                 </ul>
                             </div>
 
-                            {/* ยืนยันรหัสผ่านใหม่ */}
                             <div className="pw-field no-margin">
                                 <label className="pw-label">ยืนยันรหัสผ่านใหม่</label>
                                 <div className="pw-input-wrap">
@@ -282,10 +273,62 @@ export default function Profile({ onNavigate }) {
         );
     }
 
-    // แสดงหน้าโปรไฟล์ปกติ
     return (
         <div className="profile-page">
-            {/* ส่วนหัวและโปรไฟล์ */}
+            {/* Header ด้านบน (เหมือนหน้า ChatPage) */}
+            <header className="chat-topbar">
+                <div
+                    className="topbar-brand"
+                    onClick={() => onNavigate && onNavigate('home')}
+                    style={{ cursor: 'pointer' }}
+                >
+                    <span className="topbar-brand-badge" aria-hidden="true">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <defs>
+                                <linearGradient id="hcHeartGradProfile" x1="2" y1="3" x2="22" y2="21" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stopColor="#9D6BFF" />
+                                    <stop offset="100%" stopColor="#5C2CA8" />
+                                </linearGradient>
+                            </defs>
+                            <path
+                                d="M12 20.6l-1.35-1.22C5.4 14.65 2 11.55 2 7.85 2 5.1 4.15 3 6.9 3c1.65 0 3.24.77 4.25 1.98L12 6l.85-1.02C13.86 3.77 15.45 3 17.1 3 19.85 3 22 5.1 22 7.85c0 3.7-3.4 6.8-8.65 11.53L12 20.6z"
+                                stroke="url(#hcHeartGradProfile)"
+                                strokeWidth="2.4"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                            />
+                            <path
+                                d="M8.4 10.6c1.5 1.8 3.2 2.4 4.8 1.5 1.5-.8 2.4-2.5 3.8-3.8"
+                                stroke="#C7A6FF"
+                                strokeWidth="1.4"
+                                strokeLinecap="round"
+                            />
+                        </svg>
+                    </span>
+                    <span className="topbar-brand-title">HealthChat AI</span>
+                </div>
+
+                <div className="header-actions">
+                    <button type="button" className="icon-btn" aria-label="การแจ้งเตือน">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+                            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                        </svg>
+                        <span className="notif-dot" />
+                    </button>
+                    <button
+                        type="button"
+                        className="avatar-btn"
+                        aria-label="โปรไฟล์ผู้ใช้"
+                    >
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+                            <circle cx="12" cy="8" r="4" />
+                            <path d="M5 20a7 7 0 0 1 14 0" />
+                        </svg>
+                    </button>
+                </div>
+            </header>
+
             <header className="profile-hero">
                 <div className="profile-hero-content">
                     <h1 className="profile-title">โปรไฟล์ส่วนตัว</h1>
@@ -336,7 +379,6 @@ export default function Profile({ onNavigate }) {
             </header>
 
             <main className="profile-body">
-                {/* การ์ดข้อมูลบัญชี */}
                 <section className="profile-card">
                     <h2 className="card-heading">ข้อมูลบัญชี</h2>
 
@@ -396,7 +438,6 @@ export default function Profile({ onNavigate }) {
                     </div>
                 </section>
 
-                {/* การ์ดข้อมูลสุขภาพเบื้องต้น */}
                 <section className="profile-card">
                     <div className="card-heading-row">
                         <h2 className="card-heading">ข้อมูลสุขภาพเบื้องต้น</h2>
@@ -520,7 +561,6 @@ export default function Profile({ onNavigate }) {
                     </div>
                 </section>
 
-                {/* การ์ดการแจ้งเตือน */}
                 <section className="profile-card notify-card">
                     <div className="notify-left">
                         <div className="notify-icon">
@@ -545,7 +585,6 @@ export default function Profile({ onNavigate }) {
                     </button>
                 </section>
 
-                {/* การ์ดข้อกำหนดและข้อจำกัดของ AI */}
                 <section className="profile-card">
                     <div className="terms-header">
                         <svg viewBox="0 0 24 24" width="20" height="20" fill="#7c3aed">
@@ -560,7 +599,6 @@ export default function Profile({ onNavigate }) {
                     </ul>
                 </section>
 
-                {/* ปุ่มออกจากระบบ */}
                 <div className="logout-wrapper">
                     <button
                         type="button"
