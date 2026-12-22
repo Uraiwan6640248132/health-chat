@@ -1,575 +1,122 @@
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+/* =========================================
+   Plan.css — Health Chat (Bold Pastel Purple)
+   ========================================= */
+
+:root {
+    /* Primary — เข้มขึ้น ชัดขึ้น */
+    --hc-purple-50: #f1ebff;
+    --hc-purple-100: #e2d5ff;
+    --hc-purple-200: #c9b3ff;
+    --hc-purple-300: #a988ff;
+    --hc-purple-400: #8a5cf0;
+    --hc-purple-500: #6f3bd8;
+    /* เข้มขึ้นจาก 8152c7 */
+    --hc-purple-600: #5a2bb8;
+    --hc-purple-700: #46208f;
+
+    /* Accents — เข้มขึ้น */
+    --hc-pink-50: #ffe6f2;
+    --hc-pink-100: #ffcfe4;
+    --hc-pink-400: #ff5aa0;
+    --hc-pink-500: #e63b86;
+
+    --hc-blue-50: #e3f1ff;
+    --hc-blue-100: #c8e2ff;
+    --hc-blue-400: #3d95ff;
+    --hc-blue-500: #1f7aec;
+
+    --hc-green-50: #e4f9ec;
+    --hc-green-100: #c6f0d8;
+    --hc-green-400: #2fc27a;
+    --hc-green-500: #1fa363;
+
+    /* Neutrals — ข้อความเข้มขึ้น */
+    --hc-bg: #f3edff;
+    --hc-surface: #ffffff;
+    --hc-text: #1f1b3a;
+    /* เข้มขึ้น */
+    --hc-text-2: #4d4768;
+    /* เข้มขึ้น */
+    --hc-text-3: #837da0;
+    --hc-border: #ddd2f5;
+    /* ขอบชัดขึ้น */
+
+    --hc-radius-sm: 10px;
+    --hc-radius: 14px;
+    --hc-radius-lg: 20px;
+
+    /* เงาเข้มขึ้นให้การ์ดลอยชัด */
+    --hc-shadow-sm: 0 2px 8px rgba(90, 43, 184, 0.10);
+    --hc-shadow: 0 8px 22px rgba(90, 43, 184, 0.18);
+    --hc-shadow-lg: 0 14px 34px rgba(90, 43, 184, 0.26);
+    --hc-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+    --hc-font: 'Prompt', 'Noto Sans Thai', system-ui, -apple-system, sans-serif;
 }
 
+/* ---------- Base ---------- */
 .plan-page {
+    font-family: var(--hc-font);
+    background: var(--hc-bg);
     min-height: 100vh;
-    background: transparent;
-    display: flex;
-    justify-content: center;
-    font-family: "Noto Sans Thai", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-    position: relative;
-    overflow-x: hidden;
+    padding: 0 0 72px;
+    color: var(--hc-text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
 }
 
-/* แสงฟุ้งตกแต่งพื้นหลัง */
-.plan-orb {
-    position: fixed;
-    border-radius: 50%;
-    filter: blur(80px);
-    pointer-events: none;
-    z-index: 0;
-}
-
-.plan-orb-1 {
-    width: 300px;
-    height: 300px;
-    background: rgba(167, 139, 250, 0.35);
-    top: -80px;
-    right: -60px;
-}
-
-.plan-orb-2 {
-    width: 260px;
-    height: 260px;
-    background: rgba(52, 211, 153, 0.16);
-    bottom: 12%;
-    left: -80px;
+.plan-page * {
+    box-sizing: border-box;
 }
 
 .plan-container {
-    width: 100%;
-    max-width: 440px;
-    min-height: 100vh;
-    position: relative;
-    z-index: 1;
-    display: flex;
-    flex-direction: column;
-    padding: 0 20px 100px;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 18px;
 }
 
-/* Header */
-.plan-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 20px 0 10px;
-}
-
-/* Hero Section */
-.plan-hero {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 12px 0 18px;
-}
-
-.plan-hero-text h1 {
-    font-size: 28px;
-    font-weight: 700;
-    line-height: 1.2;
-    color: #18142b;
-    margin-bottom: 10px;
-}
-
-.plan-hero-text p {
-    font-size: 13.5px;
-    line-height: 1.48;
-    color: #4f4a63;
-}
-
-.plan-hero-mascot img {
-    width: 125px;
-    height: 125px;
-    object-fit: contain;
-    filter: drop-shadow(0 12px 20px rgba(139, 92, 246, 0.25));
-    animation: floatMascot 3.5s ease-in-out infinite;
-}
-
-/* Section Title */
-.plan-section-title {
-    font-size: 18px;
-    font-weight: 700;
-    color: #18142b;
-    margin-bottom: 14px;
-}
-
-/* Timeline Card */
-.plan-card {
-    background: rgba(255, 255, 255, 0.94);
-    backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.95);
-    border-radius: 22px;
-    padding: 20px 18px;
-    box-shadow: 0 10px 26px rgba(30, 27, 46, 0.05);
-    margin-bottom: 24px;
-}
-
-.plan-card-header h3 {
-    font-size: 16px;
-    font-weight: 700;
-    color: #18142b;
-    margin-bottom: 18px;
-}
-
-.timeline-list {
-    display: flex;
-    flex-direction: column;
-}
-
-.timeline-row {
-    display: flex;
-    align-items: center;
-    min-height: 46px;
-    cursor: pointer;
-    transition: opacity 0.2s ease;
-}
-
-.timeline-row:hover .timeline-title {
-    color: #7c3aed;
-}
-
-.timeline-left {
-    display: flex;
-    align-items: center;
-    width: 78px;
-    flex-shrink: 0;
-    gap: 8px;
-}
-
-.timeline-icon {
-    width: 22px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.timeline-time {
-    font-size: 13.5px;
-    font-weight: 600;
-    color: #1e1b2e;
-}
-
-.timeline-track {
-    position: relative;
-    width: 24px;
-    align-self: stretch;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-shrink: 0;
-}
-
-.track-line {
-    position: absolute;
-    top: 50%;
-    bottom: -50%;
-    width: 2px;
-    background-color: #e4e1ee;
-}
-
-.track-dot {
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    position: relative;
-    z-index: 2;
-}
-
-.dot-green {
-    background-color: #10b981;
-    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
-}
-
-.dot-blue {
-    background-color: #38bdf8;
-    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
-}
-
-.dot-pink {
-    background-color: #f472b6;
-    box-shadow: 0 0 0 3px rgba(244, 114, 182, 0.2);
-}
-
-.timeline-content {
-    flex: 1;
-    padding: 0 10px 0 6px;
-}
-
-.timeline-title {
-    font-size: 13.5px;
-    font-weight: 500;
-    color: #2f2a44;
-    transition: color 0.2s ease;
-}
-
-.timeline-row.is-completed .timeline-title {
-    color: #6f6a82;
-}
-
-/* Checkbox Circle */
-.check-circle {
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    border: 2px solid #d7d2e8;
-    background: #ffffff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    cursor: pointer;
-    transition: all 0.2s ease;
-}
-
-.check-circle.checked {
-    background: #22c55e;
-    border-color: #22c55e;
-    box-shadow: 0 3px 8px rgba(34, 197, 94, 0.35);
-}
-
-/* Bottom AI Adjust Button */
-.ai-adjust-btn {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    background: linear-gradient(90deg, #9d6bff 0%, #6d28d9 100%);
-    color: #ffffff;
-    border: none;
-    border-radius: 16px;
-    padding: 15px 20px;
-    font-family: inherit;
-    font-size: 14.5px;
-    font-weight: 600;
-    cursor: pointer;
-    box-shadow: 0 10px 22px rgba(109, 40, 217, 0.28);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.ai-adjust-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 14px 26px rgba(109, 40, 217, 0.35);
-}
-
-/* Toolbar: Date Picker & Sync Button */
-.plan-toolbar {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 22px;
-    position: relative;
-}
-
-.date-picker-wrapper {
-    flex: 1 1 0;
-    min-width: 0;
-    position: relative;
-}
-
-.date-picker-trigger {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 6px;
-    background: rgba(255, 255, 255, 0.94);
-    border: 1px solid rgba(255, 255, 255, 0.98);
-    border-radius: 14px;
-    padding: 10px 12px;
-    font-size: 13px;
-    font-weight: 600;
-    color: #3a3450;
-    cursor: pointer;
-    box-shadow: 0 4px 12px rgba(124, 58, 237, 0.06);
-    white-space: nowrap;
-}
-
-.date-trigger-text {
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-.chevron-icon {
-    flex-shrink: 0;
-    transition: transform 0.2s ease;
-}
-
-.chevron-icon.rotated {
-    transform: rotate(180deg);
-}
-
-.sync-btn {
-    flex: 0 0 auto;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
-    color: #ffffff;
-    border: none;
-    border-radius: 14px;
-    padding: 10px 12px;
-    font-family: inherit;
-    font-size: 12.5px;
-    font-weight: 600;
-    cursor: pointer;
-    box-shadow: 0 6px 14px rgba(124, 58, 237, 0.28);
-    transition: transform 0.2s ease, background 0.2s ease;
-    white-space: nowrap;
-}
-
-.sync-btn:hover {
-    transform: translateY(-2px);
-}
-
-.sync-btn.synced {
-    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-    box-shadow: 0 6px 14px rgba(16, 185, 129, 0.3);
-}
-
-/* Popover ปฏิทินเต็มเดือน */
-.calendar-popover {
-    position: absolute;
-    top: calc(100% + 8px);
-    left: 0;
-    width: min(320px, calc(100vw - 40px));
-    background: #ffffff;
-    border: 1px solid #e9e3f5;
-    border-radius: 18px;
-    padding: 14px;
-    box-shadow: 0 16px 36px rgba(30, 27, 46, 0.16);
-    z-index: 60;
-}
-
-.calendar-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 10px;
-}
-
-.calendar-month-title {
-    font-size: 14px;
-    font-weight: 700;
-    color: #18142b;
-    margin: 0;
-}
-
-.cal-nav-btn {
-    width: 30px;
-    height: 30px;
-    border: none;
-    border-radius: 10px;
-    background: #f3efff;
-    color: #6d28d9;
-    font-size: 18px;
-    line-height: 1;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-}
-
-.cal-nav-btn:hover {
-    background: #e6dcff;
-}
-
-.calendar-weekdays,
-.calendar-days-grid {
-    display: grid;
-    grid-template-columns: repeat(7, minmax(0, 1fr));
-    gap: 4px;
-    align-items: center;
-    text-align: center;
-}
-
-.calendar-weekdays {
-    margin-bottom: 6px;
-}
-
-.weekday-label {
-    font-size: 11.5px;
-    font-weight: 600;
-    color: #7c758c;
-    padding: 4px 0;
-}
-
-.calendar-day {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 1 / 1;
-    border: none;
-    border-radius: 10px;
-    background: transparent;
-    color: #2f2a44;
-    font-size: 12.5px;
-    font-weight: 500;
-    display: inline-flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: background 0.15s ease, color 0.15s ease;
-}
-
-.calendar-day:hover:not(.empty) {
-    background: #f3efff;
-    color: #6d28d9;
-}
-
-.calendar-day.selected {
-    background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
-    color: #ffffff;
-    font-weight: 700;
-}
-
-.day-dot {
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: #10b981;
-    margin-top: 2px;
-}
-
-.calendar-day.selected .day-dot {
-    background: #ffffff;
-}
-
-.empty-plan {
-    text-align: center;
-    padding: 24px 12px;
-    color: #7c758c;
-    font-size: 13.5px;
-}
-
-@media (max-width: 767px) {
-    .plan-toolbar {
-        gap: 8px;
-    }
-
-    .date-picker-trigger {
-        padding: 10px;
-        font-size: 12px;
-    }
-
-    .sync-btn {
-        padding: 10px 11px;
-        font-size: 11.5px;
-        gap: 5px;
-    }
-}
-
-@media (min-width: 768px) {
-    .plan-container {
-        max-width: 920px;
-        padding: 0 28px 60px;
-    }
-
-    .plan-header {
-        padding: 26px 0 18px;
-    }
-
-    .plan-hero {
-        padding: 28px 36px;
-        margin-bottom: 22px;
-        background: linear-gradient(135deg, rgba(255, 255, 255, 0.75) 0%, rgba(243, 232, 255, 0.55) 100%);
-        backdrop-filter: blur(16px);
-        border: 1px solid rgba(255, 255, 255, 0.9);
-        border-radius: 28px;
-        box-shadow: 0 12px 32px rgba(124, 58, 237, 0.08);
-    }
-
-    .plan-hero-text h1 {
-        font-size: 36px;
-    }
-
-    .plan-hero-text h1 br,
-    .plan-hero-text p br {
-        display: none;
-    }
-
-    .plan-hero-text p {
-        font-size: 15.5px;
-    }
-
-    .plan-hero-mascot img {
-        width: 150px;
-        height: 150px;
-    }
-
-    .plan-toolbar {
-        justify-content: flex-start;
-        gap: 14px;
-    }
-
-    .date-picker-wrapper {
-        flex: 0 0 250px;
-    }
-
-    .calendar-popover {
-        width: 320px;
-    }
-
-    .sync-btn {
-        flex: 0 0 auto;
-        padding: 12px 24px;
-        font-size: 14px;
-    }
-
-    .plan-card {
-        padding: 28px 32px;
-    }
-
-    .timeline-row {
-        min-height: 54px;
-    }
-
-    .timeline-title {
-        font-size: 15px;
-    }
-
-    .ai-adjust-btn {
-        font-size: 16px;
-        padding: 16px 24px;
-    }
-}
-/* =========================================
-   Header กลาง (ใช้ร่วมกันทุกหน้า)
-   ========================================= */
+/* ---------- Topbar ---------- */
 .chat-topbar {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 12px 16px 6px;
-    background: transparent;
+    padding: 16px 0;
+    margin-bottom: 4px;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(243, 237, 255, 0.92);
+    backdrop-filter: saturate(180%) blur(14px);
+    -webkit-backdrop-filter: saturate(180%) blur(14px);
 }
 
 .topbar-brand {
-    display: inline-flex;
+    display: flex;
     align-items: center;
-    gap: 9px;
+    gap: 10px;
+    transition: transform 0.25s var(--hc-ease);
+}
+
+.topbar-brand:hover {
+    transform: translateY(-1px);
 }
 
 .topbar-brand-badge {
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    background: #FFFFFF;
-    box-shadow: 0 3px 10px rgba(92, 44, 168, 0.14);
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #f4eeff, #dccbff);
     display: grid;
     place-items: center;
-    flex-shrink: 0;
+    box-shadow: var(--hc-shadow-sm);
+    border: 1.5px solid var(--hc-purple-200);
 }
 
 .topbar-brand-title {
-    font-size: 18px;
-    font-weight: 800;
-    color: #15121E;
-    letter-spacing: -0.2px;
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: var(--hc-purple-600);
+    letter-spacing: -0.01em;
 }
 
 .header-actions {
@@ -578,51 +125,830 @@
     gap: 10px;
 }
 
-.icon-btn {
+.icon-btn,
+.avatar-btn {
     position: relative;
-    width: 36px;
-    height: 36px;
-    border: none;
-    background: transparent;
-    color: #1F1B2B;
+    width: 42px;
+    height: 42px;
     border-radius: 50%;
-    cursor: pointer;
+    border: 1.5px solid var(--hc-border);
+    background: var(--hc-surface);
+    color: var(--hc-purple-500);
     display: grid;
     place-items: center;
+    cursor: pointer;
+    transition: all 0.25s var(--hc-ease);
+    box-shadow: var(--hc-shadow-sm);
+}
+
+.icon-btn:hover,
+.avatar-btn:hover {
+    transform: translateY(-2px);
+    border-color: var(--hc-purple-400);
+    box-shadow: var(--hc-shadow);
+}
+
+/* avatar ปุ่มกลมสีเขียวตามภาพเดิม */
+.avatar-btn {
+    background: linear-gradient(135deg, #2fc27a, #1fa363);
+    border-color: transparent;
+    color: #fff;
 }
 
 .notif-dot {
     position: absolute;
-    top: 6px;
-    right: 7px;
-    width: 7px;
-    height: 7px;
+    top: 9px;
+    right: 10px;
+    width: 8px;
+    height: 8px;
     border-radius: 50%;
-    background: #EF4444;
+    background: var(--hc-pink-500);
+    border: 2px solid var(--hc-surface);
 }
 
-.avatar-btn {
-    width: 38px;
-    height: 38px;
+/* ---------- Hero ---------- */
+.plan-hero {
+    padding: 20px 0 14px;
+}
+
+.plan-hero-text {
+    max-width: 640px;
+}
+
+.hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--hc-purple-600);
+    background: var(--hc-purple-100);
+    padding: 6px 12px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+    border: 1px solid var(--hc-purple-200);
+}
+
+.plan-hero h1 {
+    font-size: clamp(1.45rem, 3.2vw, 1.95rem);
+    font-weight: 700;
+    margin: 0 0 8px;
+    letter-spacing: -0.02em;
+    color: var(--hc-text);
+    line-height: 1.25;
+}
+
+.plan-hero p {
+    font-size: 0.93rem;
+    color: var(--hc-text-2);
+    margin: 0;
+    max-width: 560px;
+}
+
+/* ---------- Toolbar — แก้ช่องว่าง! ---------- */
+.plan-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 14px 0 18px;
+    flex-wrap: wrap;
+    /* ป้องกัน child ยืดสูงเกิน */
+    align-items: flex-start;
+}
+
+.date-picker-wrapper {
+    position: relative;
+    flex: 1 1 260px;
+    max-width: 420px;
+    /* สำคัญ: ไม่ให้ wrapper ดันความสูงของ toolbar */
+    align-self: flex-start;
+}
+
+.date-picker-trigger {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 14px;
+    background: var(--hc-surface);
+    border: 1.5px solid var(--hc-border);
+    border-radius: var(--hc-radius);
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.94rem;
+    color: var(--hc-text);
+    box-shadow: var(--hc-shadow-sm);
+    transition: all 0.25s var(--hc-ease);
+}
+
+.date-picker-trigger:hover {
+    border-color: var(--hc-purple-400);
+    box-shadow: var(--hc-shadow);
+}
+
+.date-picker-trigger.open {
+    border-color: var(--hc-purple-500);
+    box-shadow: 0 0 0 4px rgba(138, 92, 240, 0.18);
+}
+
+.date-trigger-icon {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    background: var(--hc-purple-100);
+    flex-shrink: 0;
+}
+
+.date-trigger-text {
+    flex: 1;
+    text-align: left;
+    font-weight: 600;
+    color: var(--hc-text);
+}
+
+.chevron-icon {
+    transition: transform 0.3s var(--hc-ease);
+    flex-shrink: 0;
+}
+
+.chevron-icon.rotated {
+    transform: rotate(180deg);
+}
+
+/* ---------- Calendar Popover (มือถือชิด) ---------- */
+.calendar-popover {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    width: 308px;
+    background: var(--hc-surface);
+    border: 1.5px solid var(--hc-purple-200);
+    border-radius: var(--hc-radius-lg);
+    padding: 12px;
+    box-shadow: var(--hc-shadow-lg);
+    z-index: 50;
+    animation: popIn 0.22s var(--hc-ease);
+}
+
+@keyframes popIn {
+    from {
+        opacity: 0;
+        transform: translateY(-6px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.calendar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    padding: 0 2px;
+}
+
+.calendar-month-title {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--hc-text);
+    margin: 0;
+}
+
+.cal-nav-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    border: none;
+    background: var(--hc-purple-100);
+    color: var(--hc-purple-600);
+    font-size: 1.15rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: all 0.2s var(--hc-ease);
+    line-height: 1;
+}
+
+.cal-nav-btn:hover {
+    background: var(--hc-purple-200);
+    transform: scale(1.06);
+}
+
+.calendar-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+    margin-bottom: 2px;
+}
+
+.weekday-label {
+    text-align: center;
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--hc-text-2);
+    padding: 3px 0;
+}
+
+.calendar-days-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+}
+
+.calendar-day {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    border: none;
+    background: transparent;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--hc-text);
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: all 0.18s var(--hc-ease);
+    padding: 0;
+}
+
+.calendar-day:hover:not(.empty) {
+    background: var(--hc-purple-100);
+    transform: scale(1.05);
+}
+
+.calendar-day.empty {
+    cursor: default;
+}
+
+.calendar-day.selected {
+    background: linear-gradient(135deg, var(--hc-purple-400), var(--hc-purple-600));
+    color: #fff;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(90, 43, 184, 0.40);
+}
+
+.calendar-day.selected .day-dot {
+    background: #fff;
+}
+
+.calendar-day.has-plan:not(.selected) {
+    background: var(--hc-purple-100);
+    color: var(--hc-purple-600);
+    font-weight: 700;
+}
+
+.day-dot {
+    position: absolute;
+    bottom: 3px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4px;
+    height: 4px;
     border-radius: 50%;
-    border: 1.5px solid #FFFFFF;
-    background: #1CD4A8;
-    color: #FFFFFF;
+    background: var(--hc-purple-500);
+}
+
+/* ---------- Sync Button ---------- */
+.sync-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 18px;
+    border-radius: var(--hc-radius);
+    border: none;
+    background: linear-gradient(135deg, var(--hc-purple-400), var(--hc-purple-600));
+    color: #fff;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: var(--hc-shadow);
+    transition: all 0.25s var(--hc-ease);
+    white-space: nowrap;
+    align-self: flex-start;
+}
+
+.sync-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--hc-shadow-lg);
+}
+
+.sync-btn.synced {
+    background: linear-gradient(135deg, var(--hc-green-400), var(--hc-green-500));
+    box-shadow: 0 8px 22px rgba(31, 163, 99, 0.35);
+}
+
+/* ---------- Section Title Row ---------- */
+.plan-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+}
+
+.plan-section-title {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--hc-text);
+    margin: 0;
+    letter-spacing: -0.01em;
+}
+
+.plan-progress-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--hc-surface);
+    border: 1.5px solid var(--hc-purple-200);
+    border-radius: 999px;
+    padding: 6px 14px 6px 6px;
+    box-shadow: var(--hc-shadow-sm);
+}
+
+.progress-pill-bar {
+    width: 90px;
+    height: 6px;
+    background: var(--hc-purple-100);
+    border-radius: 99px;
+    overflow: hidden;
+}
+
+.progress-pill-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--hc-purple-400), var(--hc-purple-600));
+    border-radius: 99px;
+    transition: width 0.7s var(--hc-ease);
+}
+
+.progress-pill-text {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--hc-purple-600);
+}
+
+/* ---------- Plan Card ---------- */
+.plan-card {
+    background: var(--hc-surface);
+    border: 1.5px solid var(--hc-border);
+    border-radius: var(--hc-radius-lg);
+    padding: 20px;
+    box-shadow: var(--hc-shadow-sm);
+    transition: box-shadow 0.25s var(--hc-ease);
+}
+
+.plan-card:hover {
+    box-shadow: var(--hc-shadow);
+}
+
+.plan-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1.5px dashed var(--hc-purple-200);
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+}
+
+.plan-card-header-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.plan-card-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--hc-purple-100);
+    color: var(--hc-purple-600);
+    display: grid;
+    place-items: center;
+}
+
+.plan-card-header h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin: 0;
+    color: var(--hc-text);
+}
+
+.plan-card-badge {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--hc-purple-600);
+    background: var(--hc-purple-100);
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--hc-purple-200);
+}
+
+/* ---------- Empty State ---------- */
+.empty-plan {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 36px 20px;
+    text-align: center;
+}
+
+.empty-plan-icon {
+    width: 68px;
+    height: 68px;
+    border-radius: 18px;
+    background: var(--hc-purple-100);
+    color: var(--hc-purple-500);
+    display: grid;
+    place-items: center;
+    margin-bottom: 6px;
+}
+
+.empty-plan p {
+    font-size: 0.94rem;
+    font-weight: 600;
+    color: var(--hc-text-2);
+    margin: 0;
+}
+
+.empty-plan-hint {
+    font-size: 0.82rem;
+    color: var(--hc-text-3);
+}
+
+/* ---------- Timeline ---------- */
+.timeline-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.timeline-row {
+    display: grid;
+    grid-template-columns: 88px 24px 1fr auto;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 10px;
+    border-radius: var(--hc-radius);
+    cursor: pointer;
+    transition: background 0.22s var(--hc-ease), opacity 0.22s var(--hc-ease);
+}
+
+.timeline-row:hover {
+    background: var(--hc-purple-50);
+}
+
+.timeline-row:focus-visible {
+    outline: 2px solid var(--hc-purple-500);
+    outline-offset: 2px;
+}
+
+/* ✅ สถานะ completed: ตัวหนังสือเป็นสีเทา ไม่ขีดฆ่า */
+.timeline-row.is-completed {
+    opacity: 0.85;
+}
+
+.timeline-row.is-completed .timeline-title {
+    color: var(--hc-text-3);
+    /* เทา */
+    text-decoration: none;
+    /* ไม่ขีดฆ่า */
+    font-weight: 500;
+}
+
+.timeline-row.is-completed .timeline-time {
+    color: var(--hc-text-3);
+    /* เวลาเป็นเทาด้วย */
+}
+
+.timeline-row.is-completed .timeline-icon {
+    background: #f1f0f5;
+    /* พื้นไอคอนจางลงเป็นเทาอ่อน */
+    filter: grayscale(0.35);
+    /* ลดสีไอคอนเล็กน้อย */
+}
+
+.timeline-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.timeline-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--hc-purple-50);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    transition: background 0.22s var(--hc-ease), filter 0.22s var(--hc-ease);
+}
+
+.timeline-time {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--hc-purple-600);
+    white-space: nowrap;
+}
+
+.timeline-track {
+    position: relative;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    min-height: 40px;
+}
+
+.track-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    background: linear-gradient(180deg, var(--hc-purple-300), var(--hc-purple-100));
+    border-radius: 99px;
+}
+
+.track-dot {
+    position: relative;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--hc-purple-500);
+    box-shadow: 0 0 0 3px var(--hc-purple-100);
+    z-index: 1;
+}
+
+.track-dot.dot-green {
+    background: #2fb872;
+    box-shadow: 0 0 0 3px #d5f5e3;
+}
+
+.track-dot.dot-blue {
+    background: #38bdf8;
+    box-shadow: 0 0 0 3px #d6f0fd;
+}
+
+.track-dot.dot-pink {
+    background: #f75a9e;
+    box-shadow: 0 0 0 3px #ffdcec;
+}
+
+.track-dot.dot-none {
+    display: none;
+}
+
+.timeline-content {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.timeline-title {
+    font-size: 0.94rem;
+    font-weight: 500;
+    color: var(--hc-text);
+    line-height: 1.4;
+    transition: color 0.22s var(--hc-ease);
+}
+
+.timeline-done-tag {
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--hc-green-500);
+    background: var(--hc-green-50);
+    padding: 3px 8px;
+    border-radius: 999px;
+    letter-spacing: 0.02em;
+    border: 1px solid var(--hc-green-100);
+}
+
+/* ✅ Check circle: เมื่อ checked เป็นสีเขียวตามรูปที่ 2 (หรือจะคงม่วงก็ได้) */
+.check-circle {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid var(--hc-purple-300);
+    background: transparent;
     display: grid;
     place-items: center;
     cursor: pointer;
-    box-shadow: 0 3px 10px rgba(24, 39, 54, 0.14);
+    transition: all 0.22s var(--hc-ease);
+    flex-shrink: 0;
 }
 
-/* บนเดสก์ท็อป (>= 768px) ซ่อนโลโก้, ปุ่มแจ้งเตือน และโปรไฟล์ด้านบน (เพราะย้ายไปไว้ใน Sidebar แล้ว) */
-@media (min-width: 768px) {
-    .chat-topbar .topbar-brand,
-    .chat-topbar .header-actions .icon-btn:not(.clear-btn),
-    .chat-topbar .header-actions .avatar-btn {
-        display: none;
+.check-circle:hover {
+    border-color: var(--hc-purple-500);
+    transform: scale(1.1);
+}
+
+.check-circle.checked {
+    background: linear-gradient(135deg, #34d399, #10b981);
+    /* เขียวตามรูป 2 */
+    border-color: transparent;
+    box-shadow: 0 4px 10px rgba(16, 185, 129, 0.40);
+}
+
+/* ---------- AI Adjust Button ---------- */
+.ai-adjust-btn {
+    margin-top: 20px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 18px;
+    border: none;
+    border-radius: var(--hc-radius-lg);
+    background: linear-gradient(135deg, var(--hc-purple-400), var(--hc-purple-600));
+    color: #fff;
+    font-family: inherit;
+    font-size: 0.94rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: var(--hc-shadow);
+    transition: all 0.25s var(--hc-ease);
+    position: relative;
+    overflow: hidden;
+}
+
+.ai-adjust-btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent 20%, rgba(255, 255, 255, 0.28) 50%, transparent 80%);
+    transform: translateX(-100%);
+    transition: transform 0.6s var(--hc-ease);
+}
+
+.ai-adjust-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--hc-shadow-lg);
+}
+
+.ai-adjust-btn:hover::before {
+    transform: translateX(100%);
+}
+
+.ai-adjust-icon {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.22);
+    flex-shrink: 0;
+}
+
+.ai-adjust-btn>span:nth-child(2) {
+    flex: 1;
+    text-align: left;
+}
+
+.ai-adjust-arrow {
+    transition: transform 0.25s var(--hc-ease);
+}
+
+.ai-adjust-btn:hover .ai-adjust-arrow {
+    transform: translateX(4px);
+}
+
+/* =========================================
+   📱 RESPONSIVE — มือถือชิดขึ้น + ปฏิทินพอดีจอ
+   ========================================= */
+@media (max-width: 720px) {
+    .plan-container {
+        padding: 0 14px;
     }
 
-    .chat-topbar {
-        justify-content: flex-end;
+    /* toolbar: ชิดแนวตั้ง ไม่มีช่องว่าง lớn */
+    .plan-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        margin: 12px 0 16px;
+    }
+
+    .date-picker-wrapper {
+        flex: none;
+        max-width: none;
+        width: 100%;
+    }
+
+    .sync-btn {
+        width: 100%;
+        justify-content: center;
+        margin-top: 0;
+    }
+
+    /* ปฏิทิน: เต็มความกว้าง container ชิดขอบ */
+    .calendar-popover {
+        width: 100%;
+        left: 0;
+        right: 0;
+        padding: 10px;
+        border-radius: var(--hc-radius);
+    }
+
+    .calendar-days-grid {
+        gap: 1.5px;
+    }
+
+    .calendar-day {
+        font-size: 0.78rem;
+        border-radius: 8px;
+    }
+
+    .calendar-month-title {
+        font-size: 0.88rem;
+    }
+
+    .weekday-label {
+        font-size: 0.64rem;
+    }
+
+    /* timeline */
+    .timeline-row {
+        grid-template-columns: 68px 18px 1fr auto;
+        gap: 8px;
+        padding: 10px 6px;
+    }
+
+    .timeline-time {
+        font-size: 0.72rem;
+    }
+
+    .timeline-icon {
+        width: 28px;
+        height: 28px;
+    }
+
+    .timeline-title {
+        font-size: 0.86rem;
+    }
+
+    .plan-card {
+        padding: 14px;
+    }
+
+    .plan-title-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+}
+
+@media (max-width: 420px) {
+    .topbar-brand-title {
+        font-size: 1rem;
+    }
+
+    .plan-hero h1 {
+        font-size: 1.3rem;
+    }
+
+    .plan-hero p {
+        font-size: 0.86rem;
+    }
+
+    /* ปฏิทินจอเล็กมาก */
+    .calendar-popover {
+        padding: 8px;
+    }
+
+    .calendar-day {
+        font-size: 0.72rem;
+    }
+
+    .weekday-label {
+        font-size: 0.6rem;
+    }
+
+    .timeline-row {
+        grid-template-columns: 56px 16px 1fr auto;
+    }
+
+    .timeline-left {
+        justify-content: center;
+    }
+
+    .timeline-time {
+        display: none;
     }
 }
