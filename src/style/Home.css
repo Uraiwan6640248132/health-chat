@@ -653,6 +653,28 @@
     box-shadow: 0 6px 16px rgba(129, 82, 199, 0.28);
 }
 
+/* ปลาหมึกดุ๊กดิ๊กใน Hero */
+.home-octopus {
+    width: 140px;
+    height: auto;
+    object-fit: contain;
+    flex-shrink: 0;
+    filter: drop-shadow(0 10px 18px rgba(129, 82, 199, 0.25));
+    transform-origin: center bottom;
+    animation: octopusWiggle 2.6s ease-in-out infinite;
+    cursor: pointer;
+}
+
+.home-octopus:hover {
+    animation: octopusBounce 0.7s ease-in-out infinite;
+}
+
+@media (max-width: 767px) {
+    .home-octopus {
+        width: 96px;
+    }
+}
+
 @media (max-width: 767px) {
 
     .app-header,

@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import "../style/Profile.css";
-import octopusImg from "../assets/octopus-ai.png";
+import octopusImg from "../assets/U_Profile.png";
 import '../style/Mobile-Theme.css';
 
 
@@ -8,7 +8,7 @@ export default function Profile({ onNavigate }) {
     const [notificationsEnabled, setNotificationsEnabled] = useState(true);
 
     const [account, setAccount] = useState({
-        email: "day@email.com",
+        email: "somchai@email.com",
         phone: "089-123-4567",
     });
     const [isEditingAccount, setIsEditingAccount] = useState(false);
@@ -340,9 +340,21 @@ export default function Profile({ onNavigate }) {
                         <div className="profile-user-row">
                             <div className="avatar-wrapper">
                                 <div className="avatar-circle">
-                                    <span className="avatar-emoji" role="img" aria-label="user">
-                                        👩‍🦰
-                                    </span>
+                                    <div className="avatar-circle">
+                                        <svg
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            stroke="#ffffff"
+                                            strokeWidth="2"
+                                            strokeLinecap="round"
+                                            strokeLinejoin="round"
+                                            className="avatar-svg-icon"
+                                            aria-hidden="true"
+                                        >
+                                            <circle cx="12" cy="8.2" r="3.6" fill="#ffffff" fillOpacity="0.22" />
+                                            <path d="M5.2 19.5c0-3.3 3-5.7 6.8-5.7s6.8 2.4 6.8 5.7" />
+                                        </svg>
+                                    </div>
                                 </div>
                                 <button
                                     type="button"
@@ -358,7 +370,7 @@ export default function Profile({ onNavigate }) {
 
                             <div className="user-meta">
                                 <div className="user-name-row">
-                                    <span className="user-name">Day</span>
+                                    <span className="user-name">สมชาย ใจดี</span>
                                     <button
                                         type="button"
                                         className="icon-edit-btn"
@@ -370,7 +382,7 @@ export default function Profile({ onNavigate }) {
                                         </svg>
                                     </button>
                                 </div>
-                                <span className="user-role-badge">User Account</span>
+                                <span className="user-role-badge">สมาชิกทั่วไป</span>
                             </div>
                         </div>
                     </div>

@@ -113,15 +113,17 @@
     width: 100%;
     height: 100%;
     border-radius: 50%;
-    background: linear-gradient(135deg, #AF67C9 0%, #8152C7 100%);
+    background: linear-gradient(135deg, #8152C7 0%, #AF67C9 100%);
+    border: 2px solid #a78bfa;
     display: flex;
     align-items: center;
     justify-content: center;
     box-shadow: 0 6px 14px rgba(129, 82, 199, 0.25);
 }
 
-.avatar-emoji {
-    font-size: 34px;
+.avatar-svg-icon {
+    width: 36px;
+    height: 36px;
 }
 
 .avatar-camera-btn {
@@ -178,12 +180,47 @@
     font-weight: 600;
 }
 
+/* ปรับให้ใหญ่ขึ้นและใส่แอนิเมชันดุ๊กดิ๊ก */
 .profile-octopus {
-    width: 130px;
+    width: 140px; /* ปรับจาก 130px เป็น 185px (ปรับเพิ่ม/ลดได้ตามชอบ) */
     height: auto;
     object-fit: contain;
     flex-shrink: 0;
-    filter: drop-shadow(0 8px 16px rgba(129, 82, 199, 0.2));
+    filter: drop-shadow(0 10px 18px rgba(129, 82, 199, 0.25));
+    transform-origin: center bottom;
+    animation: octopusWiggle 2.6s ease-in-out infinite;
+    cursor: pointer;
+}
+
+/* เมื่อเอาเมาส์ไปชี้ ให้ดุ๊กดิ๊กเร็วขึ้นและเด้งนิดๆ */
+.profile-octopus:hover {
+    animation: octopusBounce 0.7s ease-in-out infinite;
+}
+
+/* แอนิเมชันลอย+เอียงตัวดุ๊กดิ๊กเบาๆ */
+@keyframes octopusWiggle {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg) scale(1);
+    }
+    25% {
+        transform: translateY(-7px) rotate(-5deg) scale(1.03);
+    }
+    50% {
+        transform: translateY(-2px) rotate(0deg) scale(0.99);
+    }
+    75% {
+        transform: translateY(-7px) rotate(5deg) scale(1.03);
+    }
+}
+
+/* แอนิเมชันตอน hover */
+@keyframes octopusBounce {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg) scale(1.05);
+    }
+    50% {
+        transform: translateY(-10px) rotate(6deg) scale(1.08);
+    }
 }
 
 /* =========================================
@@ -626,6 +663,302 @@
     display: grid;
     place-items: center;
     cursor: pointer;
+}
+/* =========================================
+   Change Password Page (.pw-*)
+   ========================================= */
+.password-page {
+    padding-bottom: 48px;
+}
+
+.pw-header {
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 20px 18px 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.pw-close-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    border: 1px solid #e6dcf7;
+    background: #ffffff;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(129, 82, 199, 0.08);
+    transition: background-color 0.15s ease, transform 0.12s ease;
+}
+
+.pw-close-btn:hover {
+    background: #f6f1fc;
+    transform: translateY(-1px);
+}
+
+.pw-header-title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    color: #8152C7;
+}
+
+.pw-body {
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 18px;
+    flex: 1;
+}
+
+.pw-card {
+    padding: 26px 26px 28px 30px;
+    border-radius: 20px;
+}
+
+.pw-title-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 14px;
+}
+
+.pw-card-title {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 800;
+    color: #8152C7;
+}
+
+.pw-card-sub {
+    margin: 8px 0 24px;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: #6b627d;
+}
+
+/* ระยะห่างระหว่างกล่องช่องกรอกแต่ละช่อง */
+.pw-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 22px;
+}
+
+.pw-field.no-margin {
+    margin-bottom: 0;
+}
+
+.pw-label {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #201a2c;
+    padding-left: 2px;
+}
+
+.pw-input-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 50px;
+    padding: 0 14px;
+    background: #faf7fe;
+    border: 1.5px solid #e6dcf7;
+    border-radius: 14px;
+    transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+}
+
+.pw-input-wrap:focus-within {
+    background: #ffffff;
+    border-color: #8152C7;
+    box-shadow: 0 0 0 4px rgba(175, 103, 201, 0.15);
+}
+
+.pw-input-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    opacity: 0.9;
+}
+
+.pw-input {
+    flex: 1;
+    width: 100%;
+    height: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 14.5px;
+    color: #1f2937;
+    letter-spacing: 0.5px;
+}
+
+.pw-input::placeholder {
+    color: #9b8cb0;
+}
+
+.pw-eye-btn {
+    width: 34px;
+    height: 34px;
+    border: none;
+    background: transparent;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.15s ease;
+}
+
+.pw-eye-btn:hover {
+    background: #ede4fa;
+}
+
+.pw-forgot-row {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 2px;
+}
+
+.pw-forgot-link {
+    background: none;
+    border: none;
+    padding: 2px 4px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #8152C7;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.pw-forgot-link:hover {
+    color: #6b21a8;
+}
+
+/* กล่องเงื่อนไขรหัสผ่านใหม่ */
+.pw-rules {
+    list-style: none;
+    margin: 6px 0 0;
+    padding: 12px 14px;
+    background: #f6f1fc;
+    border: 1px solid #e6dcf7;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.pw-rules li {
+    position: relative;
+    padding-left: 20px;
+    font-size: 12.5px;
+    color: #6b627d;
+    line-height: 1.4;
+    transition: color 0.15s ease;
+}
+
+.pw-rules li::before {
+    content: "•";
+    position: absolute;
+    left: 4px;
+    top: 0;
+    font-size: 15px;
+    line-height: 1.1;
+    color: #b7a6d6;
+}
+
+.pw-rules li.is-valid {
+    color: #15803d;
+    font-weight: 600;
+}
+
+.pw-rules li.is-valid::before {
+    content: "✓";
+    left: 2px;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #16a34a;
+}
+
+.pw-error {
+    margin: 18px 0 0;
+    padding: 10px 14px;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 12px;
+    color: #dc2626;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* ปุ่มยกเลิก / บันทึก ด้านล่างการ์ด */
+.pw-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 18px;
+}
+
+.pw-btn-cancel,
+.pw-btn-save {
+    height: 48px;
+    border-radius: 14px;
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.15s ease;
+}
+
+.pw-btn-cancel {
+    background: #ffffff;
+    border: 1px solid #e6dcf7;
+    color: #6b627d;
+    box-shadow: 0 2px 8px rgba(129, 82, 199, 0.05);
+}
+
+.pw-btn-cancel:hover {
+    background: #f6f1fc;
+    color: #8152C7;
+    border-color: #d6c5f2;
+}
+
+.pw-btn-save {
+    border: none;
+    background: linear-gradient(90deg, #8152C7 0%, #AF67C9 100%);
+    color: #ffffff;
+    box-shadow: 0 6px 16px rgba(129, 82, 199, 0.28);
+}
+
+.pw-btn-save:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 22px rgba(129, 82, 199, 0.34);
+}
+
+@media (max-width: 767px) {
+    .pw-header,
+    .pw-body {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    .pw-card {
+        padding: 20px 18px 22px 22px;
+    }
+
+    .pw-card-title {
+        font-size: 19px;
+    }
 }
 
 /* =========================================

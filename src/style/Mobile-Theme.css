@@ -185,3 +185,26 @@
         display: none !important;
     }
 }
+@keyframes octopusWiggle {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg) scale(1);
+    }
+    25% {
+        transform: translateY(-7px) rotate(-5deg) scale(1.03);
+    }
+    50% {
+        transform: translateY(-2px) rotate(0deg) scale(0.99);
+    }
+    75% {
+        transform: translateY(-7px) rotate(5deg) scale(1.03);
+    }
+}
+
+@keyframes octopusBounce {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg) scale(1.05);
+    }
+    50% {
+        transform: translateY(-10px) rotate(6deg) scale(1.08);
+    }
+}

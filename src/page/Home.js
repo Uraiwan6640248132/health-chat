@@ -19,6 +19,7 @@ import coldCareImg from '../assets/cold-care.jpeg';
 import medicineScheduleImg from '../assets/medicine-schedule.jpeg';
 import '../style/Home.css';
 import '../style/Mobile-Theme.css';
+import octopusImg from '../assets/U_Home.png';
 
 
 const articles = [
@@ -330,6 +331,12 @@ export default function Home({ onNavigate }) {
                         </h1>
                         <p>สวัสดี! วันนี้มีอะไรให้เราช่วยดูแลสุขภาพของคุณบ้าง</p>
                     </div>
+
+                    <img
+                        src={octopusImg}
+                        alt="HealthChat AI"
+                        className="home-octopus"
+                    />
                 </section>
 
                 <section className="services-section">

@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import "../style/ChatPage.css";
-
+import octopusImg from '../assets/U_Chat.png';
 
 
 function Icon({ name, size = 24, className = "" }) {
@@ -519,6 +519,12 @@ export default function ChatPage({ onNavigate = () => { } }) {
               </h1>
               <p className="empty-subtitle">มีอะไรให้ช่วยเรื่องสุขภาพวันนี้?</p>
             </div>
+
+            <img
+              src={octopusImg}
+              alt="HealthChat AI"
+              className="chat-octopus"
+            />
           </div>
 
           <div className="quick-topics-grid">

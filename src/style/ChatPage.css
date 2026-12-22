@@ -745,6 +745,35 @@
     }
 }
 
+/* ปลาหมึกดุ๊กดิ๊กใน Hero */
+.chat-octopus {
+    width: 140px;
+    height: auto;
+    object-fit: contain;
+    flex-shrink: 0;
+    filter: drop-shadow(0 10px 18px rgba(129, 82, 199, 0.25));
+    transform-origin: center bottom;
+    animation: octopusWiggle 2.6s ease-in-out infinite;
+    cursor: pointer;
+}
+
+.chat-octopus:hover {
+    animation: octopusBounce 0.7s ease-in-out infinite;
+}
+
+.chat-hero-block.is-compact .chat-octopus {
+    width: 84px; /* ย่อขนาดลงเล็กน้อยเมื่อเริ่มแชทแล้ว */
+}
+
+@media (max-width: 767px) {
+    .chat-octopus {
+        width: 96px;
+    }
+    .chat-hero-block.is-compact .chat-octopus {
+        width: 64px;
+    }
+}
+
 /* =========================================
    Responsive: หน้าจอเดสก์ท็อป (>= 768px)
    ซ่อนโลโก้, ปุ่มแจ้งเตือน และโปรไฟล์ด้านบน (ย้ายไปที่ Sidebar แล้ว)

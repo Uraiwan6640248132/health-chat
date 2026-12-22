@@ -427,6 +427,27 @@
     align-items: center;
     justify-content: center;
 }
+/* ปลาหมึกดุ๊กดิ๊กใน Hero */
+.history-octopus {
+    width: 140px;
+    height: auto;
+    object-fit: contain;
+    flex-shrink: 0;
+    filter: drop-shadow(0 10px 18px rgba(129, 82, 199, 0.25));
+    transform-origin: center bottom;
+    animation: octopusWiggle 2.6s ease-in-out infinite;
+    cursor: pointer;
+}
+
+.history-octopus:hover {
+    animation: octopusBounce 0.7s ease-in-out infinite;
+}
+
+@media (max-width: 767px) {
+    .history-octopus {
+        width: 96px;
+    }
+}
 
 /* =========================================
    Responsive สำหรับ Desktop / Tablet

@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import '../style/Plan.css';
 import '../style/Mobile-Theme.css';
+import octopusImg from "../assets/U_Plan.png"; // หรือไฟล์ปลาหมึกตัวอื่นใน assets
 
 
 /* ---------- Mock Data ---------- */
@@ -217,6 +218,12 @@ function Plan({ onNavigate }) {
                         </h1>
                         <p>จัดตารางการดูแลสุขภาพ ทั้งการรับประทานอาหารและการออกกำลังกายในแต่ละวัน</p>
                     </div>
+
+                    <img
+                        src={octopusImg}
+                        alt="HealthChat AI"
+                        className="plan-octopus"
+                    />
                 </section>
 
                 {/* ===== TOOLBAR ===== */}

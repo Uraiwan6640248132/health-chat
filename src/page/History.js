@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import '../style/History.css';
 import '../style/Mobile-Theme.css';
+import octopusImg from '../assets/U_History.png';
 
 
 // ข้อมูลจำลอง (Mock Data)
@@ -227,8 +228,13 @@ function History({ onNavigate }) {
                         </h1>
                         <p>ย้อนดูคำแนะนำสุขภาพและสถานะการปรึกษาของคุณ</p>
                     </div>
-                </section>
 
+                    <img
+                        src={octopusImg}
+                        alt="HealthChat AI"
+                        className="history-octopus"
+                    />
+                </section>
                 {/* แถบค้นหาและตัวกรอง */}
                 <div className="controls-bar">
                     <div className="search-box">
