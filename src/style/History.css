@@ -14,48 +14,23 @@
     overflow-x: hidden;
 }
 
-/* แสงฟุ้งตกแต่งพื้นหลัง */
-.bg-orb {
-    position: fixed;
-    border-radius: 50%;
-    filter: blur(80px);
-    pointer-events: none;
-    z-index: 0;
-}
-
-.orb-1 {
-    width: 300px;
-    height: 300px;
-    background: rgba(167, 139, 250, 0.35);
-    top: -80px;
-    right: -60px;
-}
-
-.orb-2 {
-    width: 260px;
-    height: 260px;
-    background: rgba(94, 234, 212, 0.2);
-    bottom: 10%;
-    left: -80px;
-}
-
 .mobile-container {
     width: 100%;
-    max-width: 440px;
+    max-width: 1280px;
     min-height: 100vh;
     position: relative;
     z-index: 1;
     display: flex;
     flex-direction: column;
-    padding-bottom: 100px;
+    padding-bottom: 84px;
 }
 
-/* Header */
+/* Header (มือถือ/แท็บเล็ต) */
 .history-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 20px 20px 10px;
+    padding: 14px 18px 8px;
 }
 
 .brand-section {
@@ -65,22 +40,20 @@
 }
 
 .brand-logo {
-    width: 42px;
-    height: 42px;
-    background: rgba(255, 255, 255, 0.9);
-    backdrop-filter: blur(10px);
-    border-radius: 14px;
+    width: 36px;
+    height: 36px;
+    background: #ffffff;
+    border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 4px 14px rgba(123, 82, 171, 0.14);
+    box-shadow: 0 2px 8px rgba(129, 82, 199, 0.18);
 }
 
 .brand-name {
-    font-size: 18px;
+    font-size: 17px;
     font-weight: 700;
-    color: #1e1b2e;
-    letter-spacing: -0.2px;
+    color: #8152C7;
 }
 
 .header-actions {
@@ -90,22 +63,21 @@
 }
 
 .notif-btn {
-    width: 40px;
-    height: 40px;
-    background: rgba(255, 255, 255, 0.75);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.8);
+    width: 38px;
+    height: 38px;
+    background: #f8f4fd;
+    border: 1px solid #e6dcf7;
     border-radius: 12px;
     position: relative;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: transform 0.2s ease, background 0.2s ease;
+    transition: transform 0.16s ease, background 0.16s ease;
 }
 
 .notif-btn:hover {
-    background: #ffffff;
+    background: #f6f1fc;
     transform: translateY(-1px);
 }
 
@@ -113,68 +85,78 @@
     position: absolute;
     top: 8px;
     right: 9px;
-    width: 8px;
-    height: 8px;
-    background-color: #ff4d4f;
+    width: 7px;
+    height: 7px;
+    background-color: #ef4444;
     border-radius: 50%;
     border: 1.5px solid #ffffff;
 }
 
 .header-avatar {
-    width: 40px;
-    height: 40px;
-    border-radius: 14px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
     object-fit: cover;
-    background-color: #20c997;
-    border: 2px solid #ffffff;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border: 2px solid #AF67C9;
     cursor: pointer;
-    transition: transform 0.2s ease;
+    transition: transform 0.16s ease;
 }
 
 .header-avatar:hover {
-    transform: scale(1.05);
+    transform: scale(1.04);
 }
 
-/* Hero Section */
+/* Hero Banner (อิง .medtrack-banner + .hero-section) */
 .history-hero {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 16px 20px 20px;
+    margin: 10px 18px 0;
+    padding: 22px 26px;
+    min-height: 144px;
+    gap: 16px;
+    background: #ffffff;
+    border: 1px solid #e6dcf7;
+    border-left: 5px solid #8152C7;
+    border-radius: 18px;
+    box-shadow: 0 6px 20px rgba(129, 82, 199, 0.08);
 }
 
 .hero-badge {
-    display: inline-block;
-    font-size: 11.5px;
-    font-weight: 600;
-    color: #7c3aed;
-    background: rgba(139, 92, 246, 0.12);
-    padding: 4px 12px;
-    border-radius: 99px;
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 11px;
+    border-radius: 7px;
+    border: 1px solid #dfd3f5;
+    background: #f6f1fc;
+    color: #8152C7;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
     margin-bottom: 10px;
 }
 
 .hero-text h1 {
-    font-size: 32px;
-    font-weight: 700;
-    line-height: 1.18;
-    color: #18142b;
-    margin-bottom: 8px;
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1.25;
+    color: #8152C7;
+    margin-bottom: 4px;
 }
 
 .hero-text p {
-    font-size: 13.5px;
+    font-size: 14px;
     line-height: 1.5;
-    color: #4f4a63;
-    font-weight: 400;
+    color: #6b627d;
+    font-weight: 500;
 }
 
 .hero-mascot img {
-    width: 125px;
-    height: 125px;
-    object-fit: contain;
-    filter: drop-shadow(0 12px 20px rgba(139, 92, 246, 0.25));
+    width: 84px;
+    height: 84px;
+    object-fit: cover;
+    border-radius: 16px;
+    border: 1px solid #e6dcf7;
     animation: floatMascot 3.5s ease-in-out infinite;
 }
 
@@ -186,14 +168,13 @@
     }
 
     50% {
-        transform: translateY(-8px);
+        transform: translateY(-6px);
     }
 }
 
 /* Controls (Search + Filter Tabs) */
 .controls-bar {
-    padding: 0 20px 22px;
-    /* ปรับเลขตัวสุดท้าย (bottom) เป็น 22px */
+    padding: 20px 18px 14px;
     display: flex;
     flex-direction: column;
     gap: 12px;
@@ -203,18 +184,17 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    background: rgba(255, 255, 255, 0.85);
-    backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.9);
-    border-radius: 16px;
+    background: #ffffff;
+    border: 1px solid #e6dcf7;
+    border-radius: 14px;
     padding: 10px 16px;
-    box-shadow: 0 4px 14px rgba(124, 58, 237, 0.06);
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 4px 16px rgba(129, 82, 199, 0.06);
+    transition: border-color 0.16s ease, box-shadow 0.16s ease;
 }
 
 .search-box:focus-within {
-    border-color: #a78bfa;
-    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.12);
+    border-color: #AF67C9;
+    box-shadow: 0 0 0 3px rgba(129, 82, 199, 0.14);
 }
 
 .search-box input {
@@ -224,50 +204,50 @@
     width: 100%;
     font-size: 13.5px;
     font-family: inherit;
-    color: #1e1b2e;
+    color: #201a2c;
 }
 
 .search-box input::placeholder {
-    color: #9690ab;
+    color: #9b8cb0;
 }
 
 .filter-tabs {
     display: flex;
+    flex-wrap: wrap;
     gap: 8px;
-    margin-bottom: 22px;
-    /* เผื่อระยะเพิ่มอีกเล็กน้อยหากยังไม่ห่างพอ */
-    padding-left: 20px;
+    padding: 0 18px 18px;
+    margin-top: 14px;
+    /* เว้นระยะด้านบนจากกล่อง "ประวัติการสนทนา" */
 }
 
 .tab-btn {
-    border: 1px solid rgba(255, 255, 255, 0.9);
-    background: rgba(255, 255, 255, 0.75);
-    color: #555069;
-    padding: 8px 18px;
-    border-radius: 99px;
-    font-size: 13.5px;
-    font-weight: 500;
+    border: 1px solid #e6dcf7;
+    background: #f6f1fc;
+    color: #8152C7;
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
     font-family: inherit;
     cursor: pointer;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
-    transition: all 0.22s ease;
+    transition: all 0.16s ease;
 }
 
 .tab-btn:hover {
-    background: #ffffff;
-    color: #7c3aed;
+    background: #efe7fa;
+    border-color: #d6c5f2;
 }
 
 .tab-btn.active {
-    background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
+    background: linear-gradient(90deg, #8152C7 0%, #AF67C9 100%);
     color: #ffffff;
     border-color: transparent;
-    box-shadow: 0 6px 14px rgba(124, 58, 237, 0.28);
+    box-shadow: 0 6px 16px rgba(129, 82, 199, 0.24);
 }
 
 /* History List */
 .history-list {
-    padding: 0 20px;
+    padding: 0 18px;
     display: flex;
     flex-direction: column;
     gap: 22px;
@@ -276,56 +256,61 @@
 .date-section {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 12px;
+    gap: 14px;
 }
 
 .date-label {
     grid-column: 1 / -1;
-    font-size: 14px;
-    font-weight: 600;
-    color: #6b6482;
+    font-size: 15px;
+    font-weight: 700;
+    color: #8152C7;
     padding-left: 4px;
 }
 
 /* History Card */
 .history-card {
-    background: rgba(255, 255, 255, 0.92);
-    backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.95);
-    border-radius: 20px;
-    padding: 15px 16px;
+    position: relative;
+    background: #ffffff;
+    border: 1px solid #e6dcf7;
+    border-radius: 16px;
+    padding: 16px 18px 16px 22px;
     display: flex;
     align-items: center;
     gap: 14px;
-    box-shadow: 0 6px 18px rgba(30, 27, 46, 0.045);
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(129, 82, 199, 0.06);
     cursor: pointer;
-    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.history-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 5px;
+    background: linear-gradient(180deg, #8152C7 0%, #AF67C9 100%);
+}
+
+.history-card.is-doctor::before {
+    background: linear-gradient(180deg, #AF67C9 0%, #8152C7 100%);
 }
 
 .history-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 12px 24px rgba(124, 58, 237, 0.12);
-    border-color: rgba(167, 139, 250, 0.5);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(129, 82, 199, 0.14);
+    border-color: #d6c5f2;
 }
 
 .card-left-icon {
-    width: 44px;
-    height: 44px;
+    width: 48px;
+    height: 48px;
     border-radius: 14px;
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-}
-
-.history-card.is-ai .card-left-icon {
-    background: linear-gradient(135deg, #f3e8ff 0%, #ede9fe 100%);
-    color: #7c3aed;
-}
-
-.history-card.is-doctor .card-left-icon {
-    background: linear-gradient(135deg, #e0f2fe 0%, #ccfbf1 100%);
-    color: #0d9488;
+    background: linear-gradient(135deg, rgba(129, 82, 199, 0.12) 0%, rgba(175, 103, 201, 0.16) 100%);
+    color: #8152C7;
 }
 
 .card-content {
@@ -333,7 +318,7 @@
     display: flex;
     flex-direction: column;
     gap: 3px;
-    overflow: hidden;
+    min-width: 0;
 }
 
 .card-meta {
@@ -344,30 +329,28 @@
 
 .card-time {
     font-size: 11px;
-    color: #8f8a9f;
+    color: #8b7ca6;
 }
 
 .type-badge {
     font-size: 10.5px;
-    font-weight: 600;
-    padding: 2px 8px;
-    border-radius: 99px;
-}
-
-.type-badge.ai {
-    background: #f3e8ff;
-    color: #7c3aed;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 7px;
+    border: 1px solid #dfd3f5;
+    background: #f6f1fc;
+    color: #8152C7;
 }
 
 .type-badge.doctor {
-    background: #ccfbf1;
-    color: #0f766e;
+    background: #f3e8fc;
+    color: #6b46a3;
 }
 
 .card-title {
     font-size: 15.5px;
-    font-weight: 600;
-    color: #18142b;
+    font-weight: 700;
+    color: #8152C7;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -375,7 +358,7 @@
 
 .card-preview {
     font-size: 12.5px;
-    color: #7c7691;
+    color: #6b627d;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -384,31 +367,34 @@
 .delete-btn {
     width: 36px;
     height: 36px;
-    background: #f7f5fa;
-    border: none;
-    border-radius: 12px;
-    color: #a39cb5;
+    background: #f6f1fc;
+    border: 1px solid #e6dcf7;
+    border-radius: 10px;
+    color: #8b7ca6;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: all 0.2s ease;
+    transition: all 0.16s ease;
     flex-shrink: 0;
 }
 
 .delete-btn:hover {
-    background: #fee2e2;
+    background: #fef2f2;
+    border-color: #fecaca;
     color: #ef4444;
-    transform: scale(1.06);
+    transform: scale(1.04);
 }
 
 .empty-state {
     text-align: center;
     padding: 50px 20px;
-    background: rgba(255, 255, 255, 0.7);
-    border-radius: 20px;
-    color: #7c7691;
+    background: #ffffff;
+    border: 1px solid #e6dcf7;
+    border-radius: 16px;
+    color: #6b627d;
     font-size: 14px;
+    box-shadow: 0 4px 15px rgba(129, 82, 199, 0.06);
 }
 
 .empty-icon {
@@ -419,32 +405,34 @@
 /* =========================================
    Responsive สำหรับ Desktop / Tablet
    ========================================= */
-@media (min-width: 768px) {
-    .mobile-container {
-        max-width: 980px;
-        padding: 0 28px 60px;
-    }
+@media (max-width: 767px) {
 
-    .history-header {
-        padding: 26px 0 18px;
-    }
-
-    .brand-name {
-        font-size: 21px;
+    .history-header,
+    .controls-bar,
+    .filter-tabs,
+    .history-list {
+        padding-left: 14px;
+        padding-right: 14px;
     }
 
     .history-hero {
-        padding: 28px 36px;
-        margin-bottom: 20px;
-        background: linear-gradient(135deg, rgba(255, 255, 255, 0.75) 0%, rgba(243, 232, 255, 0.55) 100%);
-        backdrop-filter: blur(16px);
-        border: 1px solid rgba(255, 255, 255, 0.9);
-        border-radius: 28px;
-        box-shadow: 0 12px 32px rgba(124, 58, 237, 0.08);
+        margin: 10px 14px 0;
+        padding: 18px;
     }
 
     .hero-text h1 {
-        font-size: 38px;
+        font-size: 24px;
+    }
+}
+
+@media (min-width: 768px) {
+    .mobile-container {
+        padding: 0 18px 60px;
+    }
+
+    .history-hero {
+        margin: 10px 0 0;
+        padding: 22px 26px;
     }
 
     .hero-text h1 br,
@@ -452,24 +440,21 @@
         display: none;
     }
 
-    .hero-text p {
-        font-size: 15.5px;
-    }
-
-    .hero-mascot img {
-        width: 155px;
-        height: 155px;
-    }
-
     .controls-bar {
         flex-direction: row;
         justify-content: space-between;
         align-items: center;
-        padding: 0 0 24px;
+        padding: 22px 0 12px;
+        gap: 16px;
     }
 
     .search-box {
         width: 340px;
+    }
+
+    .filter-tabs {
+        padding: 0 0 18px;
+        margin-bottom: 0;
     }
 
     .history-list {
@@ -480,15 +465,11 @@
         grid-template-columns: repeat(2, 1fr);
         gap: 16px;
     }
-
-    .history-card {
-        padding: 18px 20px;
-    }
 }
 
-@media (min-width: 1200px) {
-    .mobile-container {
-        max-width: 1120px;
+@media (min-width: 1024px) {
+    .history-header {
+        display: none;
     }
 }
 
@@ -499,32 +480,31 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 12px 16px 6px;
+    padding: 14px 18px 8px;
     background: transparent;
 }
 
 .topbar-brand {
     display: inline-flex;
     align-items: center;
-    gap: 9px;
+    gap: 10px;
 }
 
 .topbar-brand-badge {
-    width: 38px;
-    height: 38px;
+    width: 36px;
+    height: 36px;
     border-radius: 50%;
-    background: #FFFFFF;
-    box-shadow: 0 3px 10px rgba(92, 44, 168, 0.14);
+    background: #ffffff;
+    box-shadow: 0 2px 8px rgba(129, 82, 199, 0.18);
     display: grid;
     place-items: center;
     flex-shrink: 0;
 }
 
 .topbar-brand-title {
-    font-size: 18px;
-    font-weight: 800;
-    color: #15121E;
-    letter-spacing: -0.2px;
+    font-size: 17px;
+    font-weight: 700;
+    color: #8152C7;
 }
 
 .header-actions {
@@ -535,12 +515,12 @@
 
 .icon-btn {
     position: relative;
-    width: 36px;
-    height: 36px;
-    border: none;
-    background: transparent;
-    color: #1F1B2B;
-    border-radius: 50%;
+    width: 38px;
+    height: 38px;
+    border: 1px solid #e6dcf7;
+    background: #f8f4fd;
+    color: #8152C7;
+    border-radius: 12px;
     cursor: pointer;
     display: grid;
     place-items: center;
@@ -548,28 +528,27 @@
 
 .notif-dot {
     position: absolute;
-    top: 6px;
-    right: 7px;
+    top: 7px;
+    right: 8px;
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: #EF4444;
+    background: #ef4444;
 }
 
 .avatar-btn {
     width: 38px;
     height: 38px;
     border-radius: 50%;
-    border: 1.5px solid #FFFFFF;
-    background: #1CD4A8;
-    color: #FFFFFF;
+    border: 2px solid #AF67C9;
+    background: #f6f1fc;
+    color: #8152C7;
     display: grid;
     place-items: center;
     cursor: pointer;
-    box-shadow: 0 3px 10px rgba(24, 39, 54, 0.14);
+    box-shadow: 0 2px 8px rgba(129, 82, 199, 0.18);
 }
 
-/* บนเดสก์ท็อป (>= 768px) ซ่อนโลโก้, ปุ่มแจ้งเตือน และโปรไฟล์ด้านบน (เพราะย้ายไปไว้ใน Sidebar แล้ว) */
 @media (min-width: 768px) {
 
     .chat-topbar .topbar-brand,

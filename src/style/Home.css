@@ -661,3 +661,72 @@
         display: none;
     }
 }
+
+/* หมวดหมู่และเลย์เอาต์หน้า "ดูทั้งหมด" แบบอ่านง่าย */
+.category-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 16px 0 14px;
+}
+
+.category-pill {
+    border: 1px solid #e6dcf7;
+    background: #ffffff;
+    color: #6b627d;
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.category-pill:hover {
+    border-color: #c8b2eb;
+    color: #8152C7;
+}
+
+.category-pill.active {
+    background: linear-gradient(90deg, #8152C7 0%, #AF67C9 100%);
+    color: #ffffff;
+    border-color: transparent;
+    box-shadow: 0 4px 12px rgba(129, 82, 199, 0.2);
+}
+
+.articles-grid-compact {
+    margin-top: 4px;
+}
+
+.article-card-row {
+    flex-direction: row;
+    align-items: center;
+    padding: 10px;
+    gap: 14px;
+}
+
+.article-img-thumb {
+    width: 124px;
+    min-width: 124px;
+    height: 96px;
+    border-radius: 12px;
+}
+
+.article-card-row .article-info {
+    padding: 2px 6px 2px 0;
+    flex: 1;
+    min-width: 0;
+}
+
+@media (max-width: 640px) {
+    .article-card-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .article-img-thumb {
+        width: 100%;
+        min-width: 0;
+        height: 150px;
+    }
+}
