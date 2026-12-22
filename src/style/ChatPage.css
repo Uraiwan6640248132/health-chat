@@ -118,24 +118,6 @@
     border: 1.5px solid #ffffff;
 }
 
-.avatar-btn {
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    border: 2px solid var(--purple-secondary);
-    background: linear-gradient(135deg, var(--purple-primary) 0%, var(--purple-secondary) 100%);
-    color: #ffffff;
-    display: grid;
-    place-items: center;
-    cursor: pointer;
-    box-shadow: 0 3px 10px rgba(129, 82, 199, 0.22);
-    transition: transform 0.14s ease;
-}
-
-.avatar-btn:hover {
-    transform: scale(1.04);
-}
-
 /* พื้นที่กลาง (ความกว้างเท่ากับ .main-content ใน Home.css = 1280px) */
 .chat-body {
     flex: 1;
@@ -762,13 +744,15 @@
 }
 
 .chat-hero-block.is-compact .chat-octopus {
-    width: 84px; /* ย่อขนาดลงเล็กน้อยเมื่อเริ่มแชทแล้ว */
+    width: 84px;
+    /* ย่อขนาดลงเล็กน้อยเมื่อเริ่มแชทแล้ว */
 }
 
 @media (max-width: 767px) {
     .chat-octopus {
         width: 96px;
     }
+
     .chat-hero-block.is-compact .chat-octopus {
         width: 64px;
     }
@@ -776,15 +760,14 @@
 
 /* =========================================
    Responsive: หน้าจอเดสก์ท็อป (>= 768px)
-   ซ่อนโลโก้, ปุ่มแจ้งเตือน และโปรไฟล์ด้านบน (ย้ายไปที่ Sidebar แล้ว)
+   ซ่อนโลโก้และปุ่มแจ้งเตือนด้านบน (ย้ายไปที่ Sidebar แล้ว)
    ========================================= */
 @media (min-width: 768px) {
     .chat-topbar .topbar-brand {
         display: none;
     }
 
-    .chat-topbar .header-actions .icon-btn:not(.clear-btn),
-    .chat-topbar .header-actions .avatar-btn {
+    .chat-topbar .header-actions .icon-btn:not(.clear-btn) {
         display: none;
     }
 

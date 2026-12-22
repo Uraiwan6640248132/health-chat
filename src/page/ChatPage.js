@@ -495,14 +495,6 @@ export default function ChatPage({ onNavigate = () => { } }) {
             <Icon name="bell" size={20} />
             {hasUnread && <span className="notif-dot" />}
           </button>
-          <button
-            type="button"
-            className="avatar-btn"
-            aria-label="โปรไฟล์ผู้ใช้"
-            onClick={() => onNavigate("profile")}
-          >
-            <Icon name="user" size={19} />
-          </button>
         </div>
       </header>
 

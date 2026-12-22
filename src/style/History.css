@@ -103,24 +103,6 @@
     border: 1.5px solid #ffffff;
 }
 
-.avatar-btn {
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    border: 2px solid var(--purple-secondary);
-    background: linear-gradient(135deg, var(--purple-primary) 0%, var(--purple-secondary) 100%);
-    color: #ffffff;
-    display: grid;
-    place-items: center;
-    cursor: pointer;
-    box-shadow: 0 3px 10px rgba(129, 82, 199, 0.22);
-    transition: transform 0.14s ease;
-}
-
-.avatar-btn:hover {
-    transform: scale(1.04);
-}
-
 /* Hero Banner (อิงหน้า Chat และ Home) */
 .history-hero {
     display: flex;
@@ -427,6 +409,7 @@
     align-items: center;
     justify-content: center;
 }
+
 /* ปลาหมึกดุ๊กดิ๊กใน Hero */
 .history-octopus {
     width: 140px;
@@ -504,8 +487,7 @@
     }
 
     .chat-topbar .topbar-brand,
-    .chat-topbar .header-actions .icon-btn:not(.clear-btn),
-    .chat-topbar .header-actions .avatar-btn {
+    .chat-topbar .header-actions .icon-btn:not(.clear-btn) {
         display: none;
     }
 

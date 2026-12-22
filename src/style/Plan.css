@@ -108,24 +108,6 @@
     border: 1.5px solid #ffffff;
 }
 
-.plan-page .avatar-btn {
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    border: 2px solid var(--purple-secondary);
-    background: linear-gradient(135deg, var(--purple-primary) 0%, var(--purple-secondary) 100%);
-    color: #ffffff;
-    display: grid;
-    place-items: center;
-    cursor: pointer;
-    box-shadow: 0 3px 10px rgba(129, 82, 199, 0.22);
-    transition: transform 0.14s ease;
-}
-
-.plan-page .avatar-btn:hover {
-    transform: scale(1.04);
-}
-
 /* ---------- Hero (เหมือนหน้า Chat / Home / History) ---------- */
 .plan-hero {
     display: flex;
@@ -748,6 +730,7 @@
     flex: 1;
     text-align: left;
 }
+
 /* ---------- ปลาหมึกดุ๊กดิ๊กใน Hero ---------- */
 .plan-octopus {
     width: 140px;
@@ -765,28 +748,37 @@
 }
 
 @keyframes planOctopusWiggle {
-    0%, 100% {
+
+    0%,
+    100% {
         transform: translateY(0) rotate(0deg) scale(1);
     }
+
     25% {
         transform: translateY(-7px) rotate(-5deg) scale(1.03);
     }
+
     50% {
         transform: translateY(-2px) rotate(0deg) scale(0.99);
     }
+
     75% {
         transform: translateY(-7px) rotate(5deg) scale(1.03);
     }
 }
 
 @keyframes planOctopusBounce {
-    0%, 100% {
+
+    0%,
+    100% {
         transform: translateY(0) rotate(0deg) scale(1.05);
     }
+
     50% {
         transform: translateY(-10px) rotate(6deg) scale(1.08);
     }
 }
+
 /* =========================================
    Responsive
    ========================================= */
@@ -839,11 +831,13 @@
 }
 
 @media (min-width: 768px) {
+
     /* ซ่อน topbar บนหน้าจอเดสก์ท็อป เพื่อให้การ์ดชิดบนเท่าหน้า Home เป๊ะ */
     .plan-page .chat-topbar {
         display: none;
     }
 }
+
 @media (max-width: 767px) {
     /* ... โค้ดเดิม ... */
 

@@ -13,12 +13,12 @@ import {
     ArrowUpRight,
     Stethoscope,
     LayoutDashboard,
+    Bell,
 } from 'lucide-react';
 import logoImg from '../assets/Logo.png';
 import coldCareImg from '../assets/cold-care.jpeg';
 import medicineScheduleImg from '../assets/medicine-schedule.jpeg';
 import '../style/Home.css';
-import '../style/Mobile-Theme.css';
 import octopusImg from '../assets/U_Home.png';
 
 
@@ -149,6 +149,7 @@ export default function Home({ onNavigate }) {
     const [showAllNews, setShowAllNews] = useState(false);
     const [selectedArticle, setSelectedArticle] = useState(null);
     const [selectedCategory, setSelectedCategory] = useState('ทั้งหมด');
+    const [hasUnreadNotif, setHasUnreadNotif] = useState(true);
 
     const categories = ['ทั้งหมด', ...new Set(articles.map((a) => a.category))];
     const previewArticles = articles.slice(0, 2);
@@ -316,6 +317,18 @@ export default function Home({ onNavigate }) {
                         <img src={logoImg} alt="HealthChat AI Logo" className="brand-logo-img" />
                     </div>
                     <span className="brand-name">HealthChat AI</span>
+                </div>
+
+                <div className="header-actions">
+                    <button
+                        type="button"
+                        className="notif-btn"
+                        aria-label="การแจ้งเตือน"
+                        onClick={() => setHasUnreadNotif(false)}
+                    >
+                        <Bell size={20} color="#8152C7" strokeWidth={2.1} />
+                        {hasUnreadNotif && <span className="notif-dot" />}
+                    </button>
                 </div>
             </header>
 
