@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import {
-    Bell,
     MessageCircleMore,
     CalendarCheck,
     AlertTriangle,
@@ -9,11 +8,14 @@ import {
     Clock,
     Sparkles,
     Share,
-    Activity,
+    HeartPulse,
     Newspaper,
     ArrowUpRight,
     Stethoscope,
 } from 'lucide-react';
+import logoImg from '../assets/Logo.png';
+import coldCareImg from '../assets/cold-care.jpeg';
+import medicineScheduleImg from '../assets/medicine-schedule.jpeg';
 import '../style/Home.css';
 
 const articles = [
@@ -24,7 +26,7 @@ const articles = [
         subtitle: 'ดูแลตัวเองง่ายๆ เมื่อมีไข้',
         readTime: 'อ่าน 3 นาที',
         date: '12 ต.ค. 2026',
-        image: 'https://placehold.co/600x400/e9d5ff/6b21a8?text=Cold+Care',
+        image: coldCareImg,
         author: {
             name: 'พญ.นภัสสร แก้วดี',
             role: 'เจ้าหน้าที่ทางการแพทย์',
@@ -56,7 +58,7 @@ const articles = [
         subtitle: 'กินยาตรงเวลา ไม่ลืมอีกต่อไป',
         readTime: 'อ่าน 4 นาที',
         date: '15 ต.ค. 2026',
-        image: 'https://placehold.co/600x400/e0e7ff/4338ca?text=Medicine+Schedule',
+        image: medicineScheduleImg,
         author: {
             name: 'ภก.ธนกร ใจดี',
             role: 'เภสัชกร',
@@ -81,11 +83,75 @@ const articles = [
             'หากลืมทานยาไม่ควรทานเพิ่มเป็น 2 เท่าในมื้อถัดไป ควรปรึกษาแพทย์หรือเภสัชกรหากมีข้อสงสัย',
         aiButtonText: 'ปรึกษาเรื่องการจัดตารางยากับ AI',
     },
+    {
+        id: 3,
+        category: 'โภชนาการ',
+        title: 'ดื่มน้ำให้พอในแต่ละวัน',
+        subtitle: 'ลดอาการอ่อนเพลียและปวดหัว',
+        readTime: 'อ่าน 2 นาที',
+        date: '18 ต.ค. 2026',
+        image: coldCareImg,
+        author: {
+            name: 'พญ.นภัสสร แก้วดี',
+            role: 'เจ้าหน้าที่ทางการแพทย์',
+            avatar: 'https://placehold.co/100x100/a7f3d0/065f46?text=Dr',
+        },
+        sections: [
+            {
+                heading: '1. จิบน้ำตลอดวันแทนการดื่มรวดเดียว',
+                body: 'การจิบน้ำเรื่อยๆ ช่วยให้ร่างกายดูดซึมได้ดีและลดอาการคอแห้ง',
+            },
+            {
+                heading: '2. สังเกตสีปัสสาวะ',
+                body: 'สีเหลืองอ่อนมักแปลว่าร่างกายได้รับน้ำเพียงพอ หากสีเข้มควรเพิ่มปริมาณน้ำ',
+            },
+        ],
+        warningHeading: 'ข้อควรระวัง',
+        warningBody:
+            'ผู้ป่วยโรคหัวใจหรือโรคไตควรปรึกษาแพทย์เรื่องปริมาณน้ำที่เหมาะสมต่อวัน',
+        aiButtonText: 'ปรึกษาเรื่องการดื่มน้ำกับ AI',
+    },
+    {
+        id: 4,
+        category: 'การนอนหลับ',
+        title: 'จัดเวลานอนให้ฟื้นตัวไวขึ้น',
+        subtitle: 'นอนตรงเวลา ช่วยให้ภูมิคุ้มกันดี',
+        readTime: 'อ่าน 3 นาที',
+        date: '20 ต.ค. 2026',
+        image: medicineScheduleImg,
+        author: {
+            name: 'ภก.ธนกร ใจดี',
+            role: 'เภสัชกร',
+            avatar: 'https://placehold.co/100x100/bfdbfe/1e3a8a?text=Ph',
+        },
+        sections: [
+            {
+                heading: '1. งดหน้าจอก่อนนอน 30-60 นาที',
+                body: 'ลดแสงสีฟ้าช่วยให้สมองเตรียมเข้าสู่โหมดพักผ่อนได้ง่ายขึ้น',
+            },
+            {
+                heading: '2. รักษาเวลาตื่นให้สม่ำเสมอ',
+                body: 'ตื่นเวลาเดิมทุกวันช่วยให้นาฬิกาชีวภาพทำงานเป็นระบบ',
+            },
+        ],
+        warningHeading: 'สัญญาณที่ควรปรึกษาแพทย์',
+        warningBody:
+            'หากนอนไม่หลับเรื้อรัง กรนดังผิดปกติ หรืออ่อนเพลียมากตอนกลางวันควรพบแพทย์',
+        aiButtonText: 'ปรึกษาเรื่องการนอนหลับกับ AI',
+    },
 ];
 
 export default function Home({ onNavigate }) {
     const [showAllNews, setShowAllNews] = useState(false);
     const [selectedArticle, setSelectedArticle] = useState(null);
+    const [selectedCategory, setSelectedCategory] = useState('ทั้งหมด');
+
+    const categories = ['ทั้งหมด', ...new Set(articles.map((a) => a.category))];
+    const previewArticles = articles.slice(0, 2);
+    const filteredArticles =
+        selectedCategory === 'ทั้งหมด'
+            ? articles
+            : articles.filter((a) => a.category === selectedCategory);
 
     const handleShare = (article) => {
         if (navigator.share) {
@@ -95,7 +161,6 @@ export default function Home({ onNavigate }) {
         }
     };
 
-    // 1. หน้ารายละเอียดบทความ
     if (selectedArticle) {
         return (
             <div className="home-container detail-view">
@@ -178,7 +243,6 @@ export default function Home({ onNavigate }) {
         );
     }
 
-    // 2. หน้าดูข่าวทั้งหมด
     if (showAllNews) {
         return (
             <div className="home-container all-news-view">
@@ -198,14 +262,27 @@ export default function Home({ onNavigate }) {
                 </header>
 
                 <main className="main-content">
-                    <div className="articles-grid">
-                        {articles.map((article) => (
+                    <div className="category-filter-bar" role="tablist" aria-label="หมวดหมู่ข่าวสาร">
+                        {categories.map((cat) => (
+                            <button
+                                key={cat}
+                                type="button"
+                                className={`category-pill ${selectedCategory === cat ? 'active' : ''}`}
+                                onClick={() => setSelectedCategory(cat)}
+                            >
+                                {cat}
+                            </button>
+                        ))}
+                    </div>
+
+                    <div className="articles-grid articles-grid-compact">
+                        {filteredArticles.map((article) => (
                             <article
                                 key={article.id}
-                                className="article-card clickable"
+                                className="article-card article-card-row clickable"
                                 onClick={() => setSelectedArticle(article)}
                             >
-                                <div className="article-img-box">
+                                <div className="article-img-box article-img-thumb">
                                     <img src={article.image} alt={article.title} />
                                 </div>
                                 <div className="article-info">
@@ -227,54 +304,30 @@ export default function Home({ onNavigate }) {
         );
     }
 
-    // 3. หน้า Home ปกติ
     return (
         <div className="home-container">
-            {/* Header (แสดงบนมือถือ/แท็บเล็ต) */}
             <header className="app-header">
                 <div className="brand">
                     <div className="brand-logo">
-                        <span className="heart-icon">💜</span>
+                        <img src={logoImg} alt="HealthChat AI Logo" className="brand-logo-img" />
                     </div>
                     <span className="brand-name">HealthChat AI</span>
                 </div>
-
-                <div className="header-actions">
-                    <button className="notif-btn" aria-label="การแจ้งเตือน">
-                        <Bell size={22} color="#1f2937" />
-                        <span className="notif-dot" />
-                    </button>
-                    <img
-                        src="https://placehold.co/80x80/ec4899/ffffff?text=U"
-                        alt="Profile"
-                        className="avatar"
-                    />
-                </div>
             </header>
 
-            {/* Main Content */}
             <main className="main-content">
-                {/* Hero / Overview Banner (เอากระดิ่งออกตามที่ขอ) */}
                 <section className="hero-section medtrack-banner">
                     <div className="hero-text">
                         <span className="medtrack-eyebrow">HEALTHCHAT AI / DASHBOARD</span>
                         <h1>ภาพรวมสุขภาพ</h1>
                         <p>สวัสดี! วันนี้มีอะไรให้เราช่วยดูแลสุขภาพของคุณบ้าง</p>
                     </div>
-                    <div className="hero-mascot">
-                        <img
-                            src="https://placehold.co/150x150/d8b4fe/4c1d95?text=Octopus+AI"
-                            alt="AI Mascot"
-                            className="mascot-img"
-                        />
-                    </div>
                 </section>
 
-                {/* บริการสุขภาพ */}
                 <section className="services-section">
                     <div className="section-heading">
                         <div className="section-icon-box">
-                            <Activity size={20} color="#ffffff" />
+                            <HeartPulse size={21} color="#ffffff" strokeWidth={2.2} />
                         </div>
                         <div>
                             <h2>บริการสุขภาพ</h2>
@@ -322,7 +375,6 @@ export default function Home({ onNavigate }) {
                     </div>
                 </section>
 
-                {/* Warning Banner */}
                 <div className="warning-banner">
                     <AlertTriangle size={18} color="#7c3aed" className="warning-icon" />
                     <span>
@@ -330,7 +382,6 @@ export default function Home({ onNavigate }) {
                     </span>
                 </div>
 
-                {/* Health News Section */}
                 <section className="news-section">
                     <div className="section-header">
                         <div className="section-heading">
@@ -345,14 +396,17 @@ export default function Home({ onNavigate }) {
                         <button
                             type="button"
                             className="view-all-btn"
-                            onClick={() => setShowAllNews(true)}
+                            onClick={() => {
+                                setSelectedCategory('ทั้งหมด');
+                                setShowAllNews(true);
+                            }}
                         >
-                            ดูทั้งหมด <ChevronRight size={16} />
+                            ดูทั้งหมด ({articles.length}) <ChevronRight size={16} />
                         </button>
                     </div>
 
                     <div className="articles-grid">
-                        {articles.map((article) => (
+                        {previewArticles.map((article) => (
                             <article
                                 key={article.id}
                                 className="article-card clickable"
