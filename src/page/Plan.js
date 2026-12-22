@@ -1,5 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import '../style/Plan.css';
+import '../style/Mobile-Theme.css';
+
 
 /* ---------- Mock Data ---------- */
 const initialPlanByDate = {
@@ -38,6 +40,7 @@ function Plan({ onNavigate }) {
     const [isCalendarOpen, setIsCalendarOpen] = useState(false);
     const [planByDate, setPlanByDate] = useState(initialPlanByDate);
     const [isSynced, setIsSynced] = useState(false);
+    const [hasUnread, setHasUnread] = useState(true);
 
     const pickerRef = useRef(null);
 
@@ -96,55 +99,35 @@ function Plan({ onNavigate }) {
 
     const renderIcon = (type) => {
         if (type === 'food') {
-            // 🥗 สีเขียว — อาหาร
             return (
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-                    {/* จาน/ชาม */}
                     <path d="M3 12h18c0 4.97-4.03 9-9 9s-9-4.03-9-9z" fill="#2fb872" />
                     <path d="M3 12h18" stroke="#1fa363" strokeWidth="1.6" strokeLinecap="round" />
-                    {/* ใบผักด้านบน */}
                     <path d="M8.5 11c0-3 2-5 4-5s4 2 4 5" fill="#4cd18a" />
                     <path d="M12 6c1.2 0 2.2.8 2.6 2" stroke="#1fa363" strokeWidth="1.4" strokeLinecap="round" />
                     <circle cx="8.2" cy="5.2" r="1.1" fill="#ff8c2e" />
                     <circle cx="15.6" cy="4.6" r="1.1" fill="#ff8c2e" />
-                    {/* ประกาย */}
                     <path d="M6 8.5l.6.6M18 8l-.6.6" stroke="#2fb872" strokeWidth="1.3" strokeLinecap="round" />
                 </svg>
             );
         }
         if (type === 'med') {
-            // 💊 สีฟ้าเทอร์ควอยซ์ — ยา
             return (
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-                    {/* แคปซูล */}
                     <rect x="4" y="9" width="16" height="8" rx="4" transform="rotate(-35 12 13)" fill="#38bdf8" />
-                    <path
-                        d="M9.2 14.2l4.4-3.1"
-                        stroke="#ffffff"
-                        strokeWidth="1.8"
-                        strokeLinecap="round"
-                    />
-                    {/* ครึ่งแคปซูลอีกสี */}
-                    <path
-                        d="M13.6 11.1l2.1-1.5a4 4 0 0 1 2.5 6.9l-2.1 1.5"
-                        fill="#7dd3fc"
-                    />
-                    {/* เม็ดยาเล็ก */}
+                    <path d="M9.2 14.2l4.4-3.1" stroke="#ffffff" strokeWidth="1.8" strokeLinecap="round" />
+                    <path d="M13.6 11.1l2.1-1.5a4 4 0 0 1 2.5 6.9l-2.1 1.5" fill="#7dd3fc" />
                     <circle cx="16.5" cy="17.5" r="2.6" fill="#e0f2fe" stroke="#38bdf8" strokeWidth="1.3" />
                     <path d="M15.2 17.5h2.6" stroke="#38bdf8" strokeWidth="1.2" strokeLinecap="round" />
                 </svg>
             );
         }
         if (type === 'exercise') {
-            // 🏋️ สีชมพู — ออกกำลังกาย
             return (
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-                    {/* ด้าม */}
                     <path d="M7 7l10 10" stroke="#f75a9e" strokeWidth="3" strokeLinecap="round" />
-                    {/* น้ำหนักซ้าย */}
                     <rect x="2.5" y="7.5" width="4.5" height="7" rx="1.6" transform="rotate(-45 4.75 11)" fill="#ff7eb6" />
                     <rect x="4.2" y="6" width="3.2" height="6" rx="1.2" transform="rotate(-45 5.8 9)" fill="#f75a9e" />
-                    {/* น้ำหนักขวา */}
                     <rect x="16.5" y="9.5" width="4.5" height="7" rx="1.6" transform="rotate(-45 18.75 13)" fill="#ff7eb6" />
                     <rect x="17.2" y="11.2" width="3.2" height="6" rx="1.2" transform="rotate(-45 18.8 14.2)" fill="#f75a9e" />
                 </svg>
@@ -161,14 +144,17 @@ function Plan({ onNavigate }) {
                 <header className="chat-topbar">
                     <div
                         className="topbar-brand"
+                        role="button"
+                        tabIndex={0}
                         onClick={() => onNavigate && onNavigate('home')}
+                        onKeyDown={(e) => e.key === 'Enter' && onNavigate && onNavigate('home')}
                     >
                         <span className="topbar-brand-badge" aria-hidden="true">
                             <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
                                 <defs>
                                     <linearGradient id="hcHeartGradPlan" x1="2" y1="3" x2="22" y2="21" gradientUnits="userSpaceOnUse">
-                                        <stop offset="0%" stopColor="#AF67C9" />
-                                        <stop offset="100%" stopColor="#8152C7" />
+                                        <stop offset="0%" stopColor="#9D6BFF" />
+                                        <stop offset="100%" stopColor="#5C2CA8" />
                                     </linearGradient>
                                 </defs>
                                 <path
@@ -180,7 +166,7 @@ function Plan({ onNavigate }) {
                                 />
                                 <path
                                     d="M8.4 10.6c1.5 1.8 3.2 2.4 4.8 1.5 1.5-.8 2.4-2.5 3.8-3.8"
-                                    stroke="#dfd3f5"
+                                    stroke="#C7A6FF"
                                     strokeWidth="1.4"
                                     strokeLinecap="round"
                                 />
@@ -190,12 +176,17 @@ function Plan({ onNavigate }) {
                     </div>
 
                     <div className="header-actions">
-                        <button type="button" className="icon-btn" aria-label="การแจ้งเตือน">
+                        <button
+                            type="button"
+                            className="icon-btn"
+                            aria-label="การแจ้งเตือน"
+                            onClick={() => setHasUnread(false)}
+                        >
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
                                 <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
                                 <path d="M13.73 21a2 2 0 0 1-3.46 0" />
                             </svg>
-                            <span className="notif-dot" />
+                            {hasUnread && <span className="notif-dot" />}
                         </button>
                         <button
                             type="button"
@@ -214,14 +205,17 @@ function Plan({ onNavigate }) {
                 {/* ===== HERO ===== */}
                 <section className="plan-hero">
                     <div className="plan-hero-text">
-                        <span className="hero-eyebrow">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8 5.8 21.3l2.4-7.4L2 9.4h7.6z" />
-                            </svg>
-                            HEALTH PLAN
-                        </span>
-                        <h1>แผนดูแลสุขภาพประจำวัน</h1>
-                        <p>จัดตารางการดูแลสุขภาพ ทั้งการรับประทานอาหารและการออกกำลังกายในแต่ละวัน เพื่อให้คุณมีสุขภาพที่ดีขึ้นในทุกวัน 💜</p>
+                        <span className="hero-eyebrow">HEALTHCHAT AI / PLAN</span>
+                        <h1 className="hero-title-with-icon">
+                            <span className="hero-title-icon" aria-hidden="true">
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+                                    <rect x="3" y="4" width="18" height="18" rx="3" />
+                                    <path d="M8 2v4M16 2v4M3 10h18M9 16l2 2 4-4" />
+                                </svg>
+                            </span>
+                            <span>แผนดูแลสุขภาพประจำวัน</span>
+                        </h1>
+                        <p>จัดตารางการดูแลสุขภาพ ทั้งการรับประทานอาหารและการออกกำลังกายในแต่ละวัน</p>
                     </div>
                 </section>
 
@@ -291,6 +285,7 @@ function Plan({ onNavigate }) {
                     </div>
 
                     <button
+                        type="button"
                         className={`sync-btn ${isSynced ? 'synced' : ''}`}
                         onClick={handleSyncCalendar}
                     >
@@ -396,6 +391,7 @@ function Plan({ onNavigate }) {
 
                 {/* ===== AI ADJUST BUTTON ===== */}
                 <button
+                    type="button"
                     className="ai-adjust-btn"
                     onClick={() => onNavigate && onNavigate('chat')}
                 >

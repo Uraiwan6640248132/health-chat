@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
-import octopusImg from "../assets/octopus-ai.png";
 import "../style/ChatPage.css";
+
+
 
 function Icon({ name, size = 24, className = "" }) {
   const props = {
@@ -36,6 +37,15 @@ function Icon({ name, size = 24, className = "" }) {
           />
         </svg>
       );
+    case "message":
+      return (
+        <svg {...props} fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+          <path d="M8 10h.01" />
+          <path d="M12 10h.01" />
+          <path d="M16 10h.01" />
+        </svg>
+      );
     case "bell":
       return (
         <svg {...props} fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
@@ -48,19 +58,6 @@ function Icon({ name, size = 24, className = "" }) {
         <svg {...props} fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
           <circle cx="12" cy="8" r="4" />
           <path d="M5 20a7 7 0 0 1 14 0" />
-        </svg>
-      );
-    case "wave":
-      return (
-        <svg {...props} fill="none">
-          <path
-            d="M7.2 11.5V6.8a1.4 1.4 0 0 1 2.8 0v4.2M10 10.8V5.4a1.4 1.4 0 0 1 2.8 0v5.4M12.8 10.8V6.2a1.4 1.4 0 0 1 2.8 0v5.3M15.6 11.5V8.4a1.4 1.4 0 0 1 2.8 0v5.8c0 3.7-2.7 6.8-6.4 6.8-3.2 0-5.7-2-7.1-4.8l-1.3-2.6a1.3 1.3 0 0 1 2.2-1.2l1.6 2.1"
-            fill="#FBBF24"
-            stroke="#D97706"
-            strokeWidth="1.4"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
         </svg>
       );
     case "nutrition":
@@ -324,11 +321,11 @@ function buildAiResponse(promptText) {
   if (raw.includes("ลดน้ำหนัก") || q.includes("น้ำหนัก")) {
     return {
       introLines: [
-        "ได้เลย! การลดน้ำหนักแบบสุขภาพดี ควรเน้น 3 เรื่องหลัก คือ การกินที่สมดุล การออกกำลังกายสม่ำเสมอ และการพักผ่อนให้เพียงพอ 💪",
-        "นี่คือตัวอย่างแนวทางที่เหมาะกับวัยรุ่น:",
+        "ได้เลย! การลดน้ำหนักแบบสุขภาพดี ควรเน้น 3 เรื่องหลัก คือ การกินที่สมดุล การออกกำลังกายสม่ำเสมอ และการพักผ่อนให้เพียงพอ",
+        "นี่คือตัวอย่างแนวทางที่เหมาะกับคุณ:",
       ],
       cards: TOPIC_CARD_SETS.weightLoss,
-      outroText: "อยากให้ช่วยวางแผนเมนูหรือท่าออกกำลังกายให้ไหม? 😊",
+      outroText: "อยากให้ช่วยวางแผนเมนูหรือท่าออกกำลังกายเพิ่มเติมไหม?",
     };
   }
 
@@ -339,11 +336,11 @@ function buildAiResponse(promptText) {
   ) {
     return {
       introLines: [
-        `ได้เลย! สำหรับเรื่อง "${raw}" สิ่งสำคัญที่สุดคือความปลอดภัย ความถูกต้องของขนาดยา และสังเกตอาการของร่างกายตัวเองครับ 💊`,
+        `ได้เลย! สำหรับเรื่อง "${raw}" สิ่งสำคัญที่สุดคือความปลอดภัย ความถูกต้องของขนาดยา และสังเกตอาการของร่างกายตัวเองครับ`,
         "นี่คือ 3 จุดหลักที่ควรให้ความสำคัญ:",
       ],
       cards: TOPIC_CARD_SETS.medication,
-      outroText: "กำลังกินยาหรือวิตามินตัวไหนอยู่เป็นพิเศษไหมครับ? 😊",
+      outroText: "กำลังกินยาหรือวิตามินตัวไหนอยู่เป็นพิเศษไหมครับ?",
     };
   }
 
@@ -356,11 +353,11 @@ function buildAiResponse(promptText) {
   ) {
     return {
       introLines: [
-        `ได้เลย! สำหรับเรื่อง "${raw}" ควรเริ่มจากระดับที่พอดีกับร่างกายก่อน แล้วค่อยๆ เพิ่มความต่อเนื่องเพื่อให้ทำได้ยาวๆ ครับ 🏃‍♂️`,
+        `ได้เลย! สำหรับเรื่อง "${raw}" ควรเริ่มจากระดับที่พอดีกับร่างกายก่อน แล้วค่อยๆ เพิ่มความต่อเนื่องเพื่อให้ทำได้ยาวๆ ครับ`,
         "นี่คือ 3 แนวทางหลักที่ช่วยให้เริ่มได้ง่ายและปลอดภัย:",
       ],
       cards: TOPIC_CARD_SETS.fitness,
-      outroText: "อยากให้ช่วยจัดตารางออกกำลังกายตามจำนวนวันที่สะดวกไหมครับ? 😊",
+      outroText: "อยากให้ช่วยจัดตารางออกกำลังกายตามจำนวนวันที่สะดวกไหมครับ?",
     };
   }
 
@@ -372,11 +369,11 @@ function buildAiResponse(promptText) {
   ) {
     return {
       introLines: [
-        `ได้เลย! สำหรับเรื่อง "${raw}" การนอนที่มีคุณภาพขึ้นอยู่กับจังหวะเวลา พฤติกรรมก่อนนอน และสภาพแวดล้อมของห้องครับ 🌙`,
+        `ได้เลย! สำหรับเรื่อง "${raw}" การนอนที่มีคุณภาพขึ้นอยู่กับจังหวะเวลา พฤติกรรมก่อนนอน และสภาพแวดล้อมของห้องครับ`,
         "ลองเริ่มปรับจาก 3 เรื่องนี้ดูก่อนได้เลย:",
       ],
       cards: TOPIC_CARD_SETS.sleep,
-      outroText: "มักจะมีปัญหาช่วงเข้านอนหรือตื่นกลางดึกมากกว่ากันครับ? 😊",
+      outroText: "มักจะมีปัญหาช่วงเข้านอนหรือตื่นกลางดึกมากกว่ากันครับ?",
     };
   }
 
@@ -391,25 +388,25 @@ function buildAiResponse(promptText) {
   ) {
     return {
       introLines: [
-        `ได้เลย! สำหรับเรื่อง "${raw}" แนะนำให้โฟกัสที่ความสมดุลของมื้ออาหาร ปริมาณน้ำดื่ม และนิสัยการกินในแต่ละวันครับ 🥗`,
+        `ได้เลย! สำหรับเรื่อง "${raw}" แนะนำให้โฟกัสที่ความสมดุลของมื้ออาหาร ปริมาณน้ำดื่ม และนิสัยการกินในแต่ละวันครับ`,
         "นี่คือ 3 แนวทางหลักที่ทำตามได้จริง:",
       ],
       cards: TOPIC_CARD_SETS.nutrition,
-      outroText: "อยากให้ช่วยแนะนำเมนูตามงบหรือวัตถุดิบที่มีอยู่ไหมครับ? 😊",
+      outroText: "อยากให้ช่วยแนะนำเมนูตามงบหรือวัตถุดิบที่มีอยู่ไหมครับ?",
     };
   }
 
   return {
     introLines: [
-      `ได้เลย! สำหรับคำถามเรื่อง "${raw}" สามารถเริ่มต้นดูแลได้จาก 3 เรื่องหลักที่ส่งเสริมกันอย่างสมดุล 💪`,
+      `ได้เลย! สำหรับคำถามเรื่อง "${raw}" สามารถเริ่มต้นดูแลได้จาก 3 เรื่องหลักที่ส่งเสริมกันอย่างสมดุล`,
       "นี่คือแนวทางแนะนำที่ทำตามได้ง่ายในชีวิตประจำวัน:",
     ],
     cards: TOPIC_CARD_SETS.weightLoss,
-    outroText: "อยากให้ช่วยเจาะลึกเรื่องไหนหรือวางแผนเพิ่มเติมไหม? 😊",
+    outroText: "อยากให้ช่วยเจาะลึกเรื่องไหนหรือวางแผนเพิ่มเติมไหม?",
   };
 }
 
-export default function ChatPage({ onNavigate = () => {} }) {
+export default function ChatPage({ onNavigate = () => { } }) {
   const [messages, setMessages] = useState([]);
   const [inputText, setInputText] = useState("");
   const [hasUnread, setHasUnread] = useState(true);
@@ -513,20 +510,15 @@ export default function ChatPage({ onNavigate = () => {} }) {
         <section className={`chat-hero-block ${hasMessages ? "is-compact" : ""}`}>
           <div className="welcome-hero-row">
             <div className="welcome-copy">
+              <span className="chat-eyebrow">HEALTHCHAT AI / CHAT</span>
               <h1 className="empty-title">
-                สวัสดี!{" "}
-                <span className="inline-wave" aria-hidden="true">
-                  <Icon name="wave" size={32} />
+                <span className="empty-title-icon" aria-hidden="true">
+                  <Icon name="message" size={28} />
                 </span>
+                ปรึกษาสุขภาพกับ AI
               </h1>
               <p className="empty-subtitle">มีอะไรให้ช่วยเรื่องสุขภาพวันนี้?</p>
             </div>
-
-            <img
-              src={octopusImg}
-              alt="HealthChat AI Mascot"
-              className="empty-mascot-img"
-            />
           </div>
 
           <div className="quick-topics-grid">
@@ -538,7 +530,7 @@ export default function ChatPage({ onNavigate = () => {} }) {
                 onClick={() => handleSend(topic.prompt)}
               >
                 <span className={`topic-icon-plain icon-${topic.variant}`}>
-                  <Icon name={topic.icon} size={28} />
+                  <Icon name={topic.icon} size={26} />
                 </span>
                 <span className="topic-label">{topic.label}</span>
               </button>
@@ -549,7 +541,7 @@ export default function ChatPage({ onNavigate = () => {} }) {
             <div className="suggested-section">
               <div className="suggested-heading">
                 <span className="suggested-sparkle" aria-hidden="true">
-                  <Icon name="sparkle" size={16} />
+                  <Icon name="sparkle" size={15} />
                 </span>
                 <span>คำถามยอดฮิตที่ถามบ่อย</span>
               </div>

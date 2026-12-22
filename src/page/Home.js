@@ -12,11 +12,14 @@ import {
     Newspaper,
     ArrowUpRight,
     Stethoscope,
+    LayoutDashboard,
 } from 'lucide-react';
 import logoImg from '../assets/Logo.png';
 import coldCareImg from '../assets/cold-care.jpeg';
 import medicineScheduleImg from '../assets/medicine-schedule.jpeg';
 import '../style/Home.css';
+import '../style/Mobile-Theme.css';
+
 
 const articles = [
     {
@@ -319,7 +322,12 @@ export default function Home({ onNavigate }) {
                 <section className="hero-section medtrack-banner">
                     <div className="hero-text">
                         <span className="medtrack-eyebrow">HEALTHCHAT AI / DASHBOARD</span>
-                        <h1>ภาพรวมสุขภาพ</h1>
+                        <h1 className="hero-title-with-icon">
+                            <span className="hero-title-icon" aria-hidden="true">
+                                <LayoutDashboard size={28} strokeWidth={2.2} />
+                            </span>
+                            <span>ภาพรวมสุขภาพ</span>
+                        </h1>
                         <p>สวัสดี! วันนี้มีอะไรให้เราช่วยดูแลสุขภาพของคุณบ้าง</p>
                     </div>
                 </section>

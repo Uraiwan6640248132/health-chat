@@ -1,0 +1,187 @@
+/* ==========================================================================
+   mobile-theme.css — Unified Mobile Look for HealthChat AI
+   Import ไฟล์นี้หลัง CSS ของแต่ละหน้า (Home, Chat, History, Plan)
+   ========================================================================== */
+
+:root {
+    --hc-mobile-purple: #8152C7;
+    --hc-mobile-purple-2: #AF67C9;
+    --hc-mobile-purple-soft: #f6f1fc;
+    --hc-mobile-border: #e6dcf7;
+    --hc-mobile-ink: #201a2c;
+    --hc-mobile-muted: #6b627d;
+}
+
+@media (max-width: 767px) {
+
+    /* 1) Topbar ให้เหมือนกันทุกหน้า: โลโก้ซ้าย + กระดิ่ง/อวตารม่วงขวา */
+    .chat-topbar,
+    .history-header,
+    .home-header {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        padding: 12px 16px 8px !important;
+        background: transparent !important;
+        backdrop-filter: none !important;
+        position: relative !important;
+        top: auto !important;
+    }
+
+    .topbar-brand,
+    .brand-section {
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 10px !important;
+    }
+
+    .topbar-brand-badge,
+    .brand-logo {
+        width: 36px !important;
+        height: 36px !important;
+        border-radius: 50% !important;
+        background: #ffffff !important;
+        border: 1px solid var(--hc-mobile-border) !important;
+        box-shadow: 0 2px 8px rgba(129, 82, 199, 0.16) !important;
+        display: grid !important;
+        place-items: center !important;
+    }
+
+    .topbar-brand-title,
+    .brand-name {
+        font-size: 17px !important;
+        font-weight: 700 !important;
+        color: var(--hc-mobile-ink) !important;
+        line-height: 1.2 !important;
+    }
+
+    .header-actions {
+        display: flex !important;
+        align-items: center !important;
+        gap: 10px !important;
+    }
+
+    .icon-btn,
+    .notif-btn {
+        width: 38px !important;
+        height: 38px !important;
+        border-radius: 12px !important;
+        border: 1px solid var(--hc-mobile-border) !important;
+        background: var(--hc-mobile-purple-soft) !important;
+        color: var(--hc-mobile-purple) !important;
+        display: grid !important;
+        place-items: center !important;
+        box-shadow: none !important;
+    }
+
+    .avatar-btn,
+    .header-avatar {
+        width: 38px !important;
+        height: 38px !important;
+        border-radius: 50% !important;
+        border: 2px solid var(--hc-mobile-purple-2) !important;
+        background: linear-gradient(135deg, var(--hc-mobile-purple) 0%, var(--hc-mobile-purple-2) 100%) !important;
+        color: #ffffff !important;
+        display: grid !important;
+        place-items: center !important;
+        box-shadow: 0 3px 10px rgba(129, 82, 199, 0.22) !important;
+    }
+
+    /* 2) Hero Card ให้เหมือนกันทุกหน้า: badge บน -> ไอคอน + H1 แถวเดียวกัน -> คำอธิบายชิดซ้าย */
+    .history-hero,
+    .plan-hero,
+    .medtrack-banner,
+    .chat-hero-card {
+        margin: 8px 16px 0 !important;
+        padding: 18px 18px 18px 20px !important;
+        min-height: auto !important;
+        border-radius: 18px !important;
+        background: #ffffff !important;
+        border: 1px solid var(--hc-mobile-border) !important;
+        border-left: 5px solid var(--hc-mobile-purple) !important;
+        box-shadow: 0 6px 20px rgba(129, 82, 199, 0.08) !important;
+    }
+
+    .hero-badge,
+    .hero-eyebrow {
+        display: inline-flex !important;
+        align-items: center !important;
+        padding: 4px 10px !important;
+        border-radius: 7px !important;
+        background: var(--hc-mobile-purple-soft) !important;
+        border: 1px solid #dfd3f5 !important;
+        color: var(--hc-mobile-purple) !important;
+        font-size: 10px !important;
+        font-weight: 700 !important;
+        letter-spacing: 0.9px !important;
+        margin-bottom: 10px !important;
+    }
+
+    .hero-title-with-icon,
+    .history-hero h1,
+    .plan-hero h1 {
+        display: flex !important;
+        align-items: center !important;
+        gap: 10px !important;
+        margin: 0 0 4px !important;
+        font-size: 22px !important;
+        font-weight: 800 !important;
+        line-height: 1.25 !important;
+        color: var(--hc-mobile-purple) !important;
+    }
+
+    .history-hero p,
+    .plan-hero p {
+        padding-left: 0 !important;
+        margin: 0 !important;
+        font-size: 13px !important;
+        line-height: 1.45 !important;
+        color: var(--hc-mobile-muted) !important;
+        font-weight: 500 !important;
+    }
+
+    /* 3) ระยะขอบซ้าย-ขวาและระยะห่างส่วนต่าง ๆ ให้เท่ากัน */
+    .plan-container,
+    .mobile-container {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        padding-bottom: 92px !important;
+    }
+
+    .controls-bar,
+    .history-list,
+    .plan-toolbar,
+    .plan-title-row {
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+    }
+
+    .plan-card {
+        margin: 0 16px !important;
+        border-radius: 18px !important;
+        border-left: 5px solid var(--hc-mobile-purple) !important;
+    }
+
+    .ai-adjust-btn {
+        width: calc(100% - 32px) !important;
+        margin: 16px 16px 0 !important;
+        border-radius: 16px !important;
+    }
+
+    /* 4) ปุ่ม/แท็บ/การ์ด โทนม่วงเดียวกัน */
+    .tab-btn.active,
+    .sync-btn:not(.synced),
+    .ai-adjust-btn {
+        background: linear-gradient(90deg, var(--hc-mobile-purple) 0%, var(--hc-mobile-purple-2) 100%) !important;
+        color: #ffffff !important;
+    }
+
+    .history-card {
+        border-radius: 16px !important;
+        border-left: 5px solid var(--hc-mobile-purple) !important;
+    }
+
+    .history-card::before {
+        display: none !important;
+    }
+}

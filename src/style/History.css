@@ -5,6 +5,14 @@
 }
 
 .history-page {
+    --purple-primary: #8152C7;
+    --purple-secondary: #AF67C9;
+    --purple-soft: #f6f1fc;
+    --purple-border: #e6dcf7;
+    --text-main: #201a2c;
+    --text-muted: #6b627d;
+    --text-subtle: #8b7ca6;
+
     min-height: 100vh;
     background: transparent;
     display: flex;
@@ -25,88 +33,95 @@
     padding-bottom: 84px;
 }
 
-/* Header (มือถือ/แท็บเล็ต) */
-.history-header {
+/* Header กลาง (เหมือนหน้า ChatPage) */
+.chat-topbar {
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
     padding: 14px 18px 8px;
+    background: transparent;
 }
 
-.brand-section {
-    display: flex;
+.topbar-brand {
+    display: inline-flex;
     align-items: center;
     gap: 10px;
+    cursor: pointer;
 }
 
-.brand-logo {
+.topbar-brand-badge {
     width: 36px;
     height: 36px;
-    background: #ffffff;
     border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    background: #ffffff;
     box-shadow: 0 2px 8px rgba(129, 82, 199, 0.18);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
 }
 
-.brand-name {
+.topbar-brand-title {
     font-size: 17px;
     font-weight: 700;
-    color: #8152C7;
+    color: var(--purple-primary);
 }
 
 .header-actions {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
 }
 
-.notif-btn {
+.icon-btn {
+    position: relative;
     width: 38px;
     height: 38px;
-    background: #f8f4fd;
-    border: 1px solid #e6dcf7;
+    border: 1px solid var(--purple-border);
+    background: #f6f1fc;
+    color: var(--purple-primary);
     border-radius: 12px;
-    position: relative;
     cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: transform 0.16s ease, background 0.16s ease;
+    display: grid;
+    place-items: center;
+    transition: background-color 0.15s ease, transform 0.12s ease, border-color 0.15s ease;
 }
 
-.notif-btn:hover {
-    background: #f6f1fc;
+.icon-btn:hover {
+    background: #ede4fa;
+    border-color: #d6c5f2;
     transform: translateY(-1px);
 }
 
 .notif-dot {
     position: absolute;
-    top: 8px;
-    right: 9px;
+    top: 7px;
+    right: 8px;
     width: 7px;
     height: 7px;
-    background-color: #ef4444;
     border-radius: 50%;
+    background: #ef4444;
     border: 1.5px solid #ffffff;
 }
 
-.header-avatar {
-    width: 36px;
-    height: 36px;
+.avatar-btn {
+    width: 38px;
+    height: 38px;
     border-radius: 50%;
-    object-fit: cover;
-    border: 2px solid #AF67C9;
+    border: 2px solid var(--purple-secondary);
+    background: linear-gradient(135deg, var(--purple-primary) 0%, var(--purple-secondary) 100%);
+    color: #ffffff;
+    display: grid;
+    place-items: center;
     cursor: pointer;
-    transition: transform 0.16s ease;
+    box-shadow: 0 3px 10px rgba(129, 82, 199, 0.22);
+    transition: transform 0.14s ease;
 }
 
-.header-avatar:hover {
+.avatar-btn:hover {
     transform: scale(1.04);
 }
 
-/* Hero Banner (อิง .medtrack-banner + .hero-section) */
+/* Hero Banner (อิงหน้า Chat และ Home) */
 .history-hero {
     display: flex;
     justify-content: space-between;
@@ -116,10 +131,19 @@
     min-height: 144px;
     gap: 16px;
     background: #ffffff;
-    border: 1px solid #e6dcf7;
-    border-left: 5px solid #8152C7;
+    border: 1px solid var(--purple-border);
+    border-left: 5px solid var(--purple-primary);
     border-radius: 18px;
     box-shadow: 0 6px 20px rgba(129, 82, 199, 0.08);
+}
+
+.hero-text {
+    text-align: left;
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
 }
 
 .hero-badge {
@@ -128,48 +152,40 @@
     padding: 5px 11px;
     border-radius: 7px;
     border: 1px solid #dfd3f5;
-    background: #f6f1fc;
-    color: #8152C7;
+    background: var(--purple-soft);
+    color: var(--purple-primary);
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 1px;
-    margin-bottom: 10px;
+    text-transform: uppercase;
 }
 
-.hero-text h1 {
+.hero-title-with-icon {
+    margin: 10px 0 4px;
     font-size: 30px;
     font-weight: 800;
     line-height: 1.25;
-    color: #8152C7;
-    margin-bottom: 4px;
+    color: var(--purple-primary);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.hero-title-icon {
+    color: var(--purple-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
 }
 
 .hero-text p {
+    margin: 0;
+    padding-left: 38px;
     font-size: 14px;
     line-height: 1.5;
-    color: #6b627d;
+    color: var(--text-muted);
     font-weight: 500;
-}
-
-.hero-mascot img {
-    width: 84px;
-    height: 84px;
-    object-fit: cover;
-    border-radius: 16px;
-    border: 1px solid #e6dcf7;
-    animation: floatMascot 3.5s ease-in-out infinite;
-}
-
-@keyframes floatMascot {
-
-    0%,
-    100% {
-        transform: translateY(0px);
-    }
-
-    50% {
-        transform: translateY(-6px);
-    }
 }
 
 /* Controls (Search + Filter Tabs) */
@@ -185,15 +201,22 @@
     align-items: center;
     gap: 10px;
     background: #ffffff;
-    border: 1px solid #e6dcf7;
+    border: 1px solid var(--purple-border);
     border-radius: 14px;
     padding: 10px 16px;
     box-shadow: 0 4px 16px rgba(129, 82, 199, 0.06);
     transition: border-color 0.16s ease, box-shadow 0.16s ease;
 }
 
+.search-icon {
+    color: var(--purple-primary);
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
 .search-box:focus-within {
-    border-color: #AF67C9;
+    border-color: var(--purple-primary);
     box-shadow: 0 0 0 3px rgba(129, 82, 199, 0.14);
 }
 
@@ -204,7 +227,7 @@
     width: 100%;
     font-size: 13.5px;
     font-family: inherit;
-    color: #201a2c;
+    color: var(--text-main);
 }
 
 .search-box input::placeholder {
@@ -215,17 +238,14 @@
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    padding: 0 18px 18px;
-    margin-top: 14px;
-    /* เว้นระยะด้านบนจากกล่อง "ประวัติการสนทนา" */
 }
 
 .tab-btn {
-    border: 1px solid #e6dcf7;
-    background: #f6f1fc;
-    color: #8152C7;
+    border: 1px solid var(--purple-border);
+    background: #ffffff;
+    color: var(--purple-primary);
     padding: 8px 16px;
-    border-radius: 10px;
+    border-radius: 12px;
     font-size: 13px;
     font-weight: 600;
     font-family: inherit;
@@ -234,12 +254,12 @@
 }
 
 .tab-btn:hover {
-    background: #efe7fa;
+    background: var(--purple-soft);
     border-color: #d6c5f2;
 }
 
 .tab-btn.active {
-    background: linear-gradient(90deg, #8152C7 0%, #AF67C9 100%);
+    background: linear-gradient(90deg, var(--purple-primary) 0%, var(--purple-secondary) 100%);
     color: #ffffff;
     border-color: transparent;
     box-shadow: 0 6px 16px rgba(129, 82, 199, 0.24);
@@ -263,7 +283,7 @@
     grid-column: 1 / -1;
     font-size: 15px;
     font-weight: 700;
-    color: #8152C7;
+    color: var(--purple-primary);
     padding-left: 4px;
 }
 
@@ -271,7 +291,7 @@
 .history-card {
     position: relative;
     background: #ffffff;
-    border: 1px solid #e6dcf7;
+    border: 1px solid var(--purple-border);
     border-radius: 16px;
     padding: 16px 18px 16px 22px;
     display: flex;
@@ -288,11 +308,11 @@
     position: absolute;
     inset: 0 auto 0 0;
     width: 5px;
-    background: linear-gradient(180deg, #8152C7 0%, #AF67C9 100%);
+    background: linear-gradient(180deg, var(--purple-primary) 0%, var(--purple-secondary) 100%);
 }
 
 .history-card.is-doctor::before {
-    background: linear-gradient(180deg, #AF67C9 0%, #8152C7 100%);
+    background: linear-gradient(180deg, var(--purple-secondary) 0%, var(--purple-primary) 100%);
 }
 
 .history-card:hover {
@@ -310,7 +330,7 @@
     justify-content: center;
     flex-shrink: 0;
     background: linear-gradient(135deg, rgba(129, 82, 199, 0.12) 0%, rgba(175, 103, 201, 0.16) 100%);
-    color: #8152C7;
+    color: var(--purple-primary);
 }
 
 .card-content {
@@ -329,7 +349,7 @@
 
 .card-time {
     font-size: 11px;
-    color: #8b7ca6;
+    color: var(--text-subtle);
 }
 
 .type-badge {
@@ -338,8 +358,8 @@
     padding: 2px 9px;
     border-radius: 7px;
     border: 1px solid #dfd3f5;
-    background: #f6f1fc;
-    color: #8152C7;
+    background: var(--purple-soft);
+    color: var(--purple-primary);
 }
 
 .type-badge.doctor {
@@ -350,7 +370,7 @@
 .card-title {
     font-size: 15.5px;
     font-weight: 700;
-    color: #8152C7;
+    color: var(--purple-primary);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -358,7 +378,7 @@
 
 .card-preview {
     font-size: 12.5px;
-    color: #6b627d;
+    color: var(--text-muted);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -367,10 +387,10 @@
 .delete-btn {
     width: 36px;
     height: 36px;
-    background: #f6f1fc;
-    border: 1px solid #e6dcf7;
+    background: var(--purple-soft);
+    border: 1px solid var(--purple-border);
     border-radius: 10px;
-    color: #8b7ca6;
+    color: var(--text-subtle);
     cursor: pointer;
     display: flex;
     align-items: center;
@@ -390,16 +410,22 @@
     text-align: center;
     padding: 50px 20px;
     background: #ffffff;
-    border: 1px solid #e6dcf7;
+    border: 1px solid var(--purple-border);
     border-radius: 16px;
-    color: #6b627d;
+    color: var(--text-muted);
     font-size: 14px;
     box-shadow: 0 4px 15px rgba(129, 82, 199, 0.06);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
 }
 
 .empty-icon {
-    font-size: 36px;
-    margin-bottom: 8px;
+    color: var(--purple-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 }
 
 /* =========================================
@@ -407,9 +433,8 @@
    ========================================= */
 @media (max-width: 767px) {
 
-    .history-header,
+    .chat-topbar,
     .controls-bar,
-    .filter-tabs,
     .history-list {
         padding-left: 14px;
         padding-right: 14px;
@@ -418,9 +443,10 @@
     .history-hero {
         margin: 10px 14px 0;
         padding: 18px;
+        min-height: auto;
     }
 
-    .hero-text h1 {
+    .hero-title-with-icon {
         font-size: 24px;
     }
 }
@@ -435,26 +461,16 @@
         padding: 22px 26px;
     }
 
-    .hero-text h1 br,
-    .hero-text p br {
-        display: none;
-    }
-
     .controls-bar {
         flex-direction: row;
         justify-content: space-between;
         align-items: center;
-        padding: 22px 0 12px;
+        padding: 22px 0 14px;
         gap: 16px;
     }
 
     .search-box {
         width: 340px;
-    }
-
-    .filter-tabs {
-        padding: 0 0 18px;
-        margin-bottom: 0;
     }
 
     .history-list {
@@ -465,91 +481,6 @@
         grid-template-columns: repeat(2, 1fr);
         gap: 16px;
     }
-}
-
-@media (min-width: 1024px) {
-    .history-header {
-        display: none;
-    }
-}
-
-/* =========================================
-   Header กลาง (ใช้ร่วมกันทุกหน้า)
-   ========================================= */
-.chat-topbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 14px 18px 8px;
-    background: transparent;
-}
-
-.topbar-brand {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.topbar-brand-badge {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    background: #ffffff;
-    box-shadow: 0 2px 8px rgba(129, 82, 199, 0.18);
-    display: grid;
-    place-items: center;
-    flex-shrink: 0;
-}
-
-.topbar-brand-title {
-    font-size: 17px;
-    font-weight: 700;
-    color: #8152C7;
-}
-
-.header-actions {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.icon-btn {
-    position: relative;
-    width: 38px;
-    height: 38px;
-    border: 1px solid #e6dcf7;
-    background: #f8f4fd;
-    color: #8152C7;
-    border-radius: 12px;
-    cursor: pointer;
-    display: grid;
-    place-items: center;
-}
-
-.notif-dot {
-    position: absolute;
-    top: 7px;
-    right: 8px;
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #ef4444;
-}
-
-.avatar-btn {
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    border: 2px solid #AF67C9;
-    background: #f6f1fc;
-    color: #8152C7;
-    display: grid;
-    place-items: center;
-    cursor: pointer;
-    box-shadow: 0 2px 8px rgba(129, 82, 199, 0.18);
-}
-
-@media (min-width: 768px) {
 
     .chat-topbar .topbar-brand,
     .chat-topbar .header-actions .icon-btn:not(.clear-btn),

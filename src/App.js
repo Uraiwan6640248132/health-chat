@@ -7,6 +7,8 @@ import Profile from "./page/Profile";
 import Nav from "./components/Nav";
 import "./App.css";
 
+
+
 export default function App() {
   const [activePage, setActivePage] = useState("home");
 

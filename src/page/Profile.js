@@ -1,6 +1,8 @@
 import React, { useState } from "react";
 import "../style/Profile.css";
 import octopusImg from "../assets/octopus-ai.png";
+import '../style/Mobile-Theme.css';
+
 
 export default function Profile({ onNavigate }) {
     const [notificationsEnabled, setNotificationsEnabled] = useState(true);
