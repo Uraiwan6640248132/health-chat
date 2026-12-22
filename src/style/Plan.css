@@ -18,7 +18,7 @@
     font-family: "Noto Sans Thai", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
     background: transparent;
     min-height: 100vh;
-    padding: 0 0 72px;
+    padding: 0 0 84px;
     color: var(--text-main);
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
@@ -801,14 +801,8 @@
 }
 
 @media (min-width: 768px) {
-
-    .plan-page .chat-topbar .topbar-brand,
-    .plan-page .chat-topbar .header-actions .icon-btn:not(.clear-btn),
-    .plan-page .chat-topbar .header-actions .avatar-btn {
-        display: none;
-    }
-
+    /* ซ่อน topbar บนหน้าจอเดสก์ท็อป เพื่อให้การ์ดชิดบนเท่าหน้า Home เป๊ะ */
     .plan-page .chat-topbar {
-        justify-content: flex-end;
+        display: none;
     }
 }
