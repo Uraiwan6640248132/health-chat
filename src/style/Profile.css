@@ -286,6 +286,10 @@
     place-items: center;
     flex-shrink: 0;
 }
+.icon-soft-box svg {
+    width: 30px;
+    height: 30px;
+}
 
 .card-kicker,
 .card-kicker-sm {
@@ -958,6 +962,50 @@
     }
 }
 
+
+/* =========================================
+   Custom Icon Colors (โทนพาสเทลเข้มๆ)
+   ========================================= */
+
+/* 1. AGE - สีฟ้าพาสเทลเข้ม */
+.health-grid .health-card:nth-child(1) .icon-soft-box {
+    background: linear-gradient(135deg, rgba(74, 144, 200, 0.22) 0%, rgba(107, 174, 214, 0.16) 100%);
+}
+.health-grid .health-card:nth-child(1) .icon-soft-box svg {
+    fill: #3b82b6;
+}
+
+/* 2. WEIGHT / HEIGHT - สีเขียวพาสเทลเข้ม */
+.health-grid .health-card:nth-child(2) .icon-soft-box {
+    background: linear-gradient(135deg, rgba(61, 153, 112, 0.22) 0%, rgba(102, 187, 146, 0.16) 100%);
+}
+.health-grid .health-card:nth-child(2) .icon-soft-box svg {
+    fill: #2e8b67;
+}
+
+/* 3. DRUG ALLERGY - สีชมพูพาสเทลเข้ม */
+.health-grid .health-card:nth-child(3) .icon-soft-box {
+    background: linear-gradient(135deg, rgba(212, 106, 146, 0.22) 0%, rgba(229, 140, 174, 0.16) 100%);
+}
+.health-grid .health-card:nth-child(3) .icon-soft-box svg {
+    fill: #c4547e;
+}
+
+/* 4. DISEASE - สีเหลืองพาสเทลเข้ม */
+.health-grid .health-card:nth-child(4) .icon-soft-box {
+    background: linear-gradient(135deg, rgba(217, 164, 65, 0.24) 0%, rgba(235, 193, 102, 0.16) 100%);
+}
+.health-grid .health-card:nth-child(4) .icon-soft-box svg {
+    fill: #c48c25;
+}
+
+/* 5. NOTIFICATIONS - สีแดงพาสเทลเข้ม */
+.notify-card .icon-soft-box {
+    background: linear-gradient(135deg, rgba(209, 92, 92, 0.22) 0%, rgba(227, 128, 128, 0.16) 100%);
+}
+.notify-card .icon-soft-box svg {
+    fill: #c24b4b;
+}
 /* =========================================
    Responsive
    ========================================= */
