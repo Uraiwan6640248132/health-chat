@@ -16,8 +16,8 @@ import {
     Bell,
 } from 'lucide-react';
 import logoImg from '../assets/Logo.png';
-import coldCareImg from '../assets/cold-care.jpeg';
-import medicineScheduleImg from '../assets/medicine-schedule.jpeg';
+import coldCareImg from '../assets/Card_1.png';
+import medicineScheduleImg from '../assets/Card_2.png';
 import '../style/Home.css';
 import octopusImg from '../assets/U_Home.png';
 
