@@ -84,6 +84,15 @@
     display: none;
 }
 
+/* บังคับให้ไอคอนในแถบนำทางทั้งหมด (รวมถึงแชท) เป็นรูปแบบเส้นเหมือนหน้าหลัก */
+.health-nav-item.is-active .health-nav-icon svg,
+.health-nav-item.is-active .health-nav-icon svg * {
+    fill: none !important;
+    stroke: #a78bfa !important; /* สีม่วงเดียวกับไอคอนหน้าหลัก */
+    stroke-width: 2 !important;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
 /* Desktop (>= 1024px): แถบนำทางอยู่ด้านข้างซ้าย */
 @media (min-width: 1024px) {
     .health-nav {

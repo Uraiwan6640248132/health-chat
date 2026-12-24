@@ -268,7 +268,138 @@
     margin-top: 14px;
 }
 
+/* Action Grid (การ์ดแนวนอน 2 ใบ แบบเด่นด้วย Gradient) */
+.action-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 14px;
+}
+
 .action-card-ai,
+.action-card-plan {
+    position: relative;
+    width: 100%;
+    min-height: 128px;
+    border: none;
+    border-radius: 18px;
+    padding: 20px 22px;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    text-align: left;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(129, 82, 199, 0.28);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+/* ไล่สีต่างกันเล็กน้อยเพื่อให้แยกปุ่มซ้าย-ขวาได้ชัด */
+.action-card-ai {
+    background: linear-gradient(135deg, #6e3fb5 0%, #9b5ec4 100%);
+}
+
+.action-card-plan {
+    background: linear-gradient(135deg, #8b54c9 0%, #c074d6 100%);
+}
+
+/* เพิ่มวงกลมแสงจาง ๆ มุมขวาบนให้ดูมีมิติ */
+.action-card-ai::before,
+.action-card-plan::before {
+    content: "";
+    position: absolute;
+    top: -35px;
+    right: -35px;
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.14);
+    pointer-events: none;
+}
+
+.action-card-ai:hover,
+.action-card-plan:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px rgba(129, 82, 199, 0.38);
+    filter: brightness(1.04);
+}
+
+.action-icon-tile {
+    position: relative;
+    width: 58px;
+    height: 58px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+
+.sparkle-icon {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    color: #fde68a; /* สีเหลืองทองอ่อนให้วิ้งค์ตัดกับสีม่วง */
+}
+
+.action-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+    z-index: 1;
+}
+
+.action-kicker {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.9px;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.action-copy strong {
+    font-size: 18px;
+    font-weight: 800;
+    color: #ffffff;
+}
+
+.action-copy p {
+    margin: 0;
+    font-size: 12.5px;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.action-arrow {
+    margin-left: auto;
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: #ffffff;
+    color: #8152C7;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    z-index: 1;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+    transition: transform 0.2s ease;
+}
+
+.action-card-ai:hover .action-arrow,
+.action-card-plan:hover .action-arrow {
+    transform: translate(2px, -2px);
+}
+
+/* บังคับให้ไอคอน SVG ภายในกล่องเป็นสีขาวทั้งหมด */
+.action-icon-tile svg,
+.action-icon-tile svg * {
+    stroke: #ffffff !important;
+    color: #ffffff !important;
+}
+/* .action-card-ai,
 .action-card-plan {
     position: relative;
     width: 100%;
@@ -362,7 +493,7 @@
     display: grid;
     place-items: center;
     flex-shrink: 0;
-}
+} */
 
 /* Warning Banner */
 .warning-banner {
