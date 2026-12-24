@@ -1,7 +1,3 @@
-/* =========================================
-   Theme Colors: #AF67C9 -> #8152C7
-   (ระยะห่างอ้างอิงเท่ากับ Home.css)
-   ========================================= */
 .profile-page {
     width: 100%;
     min-height: 100vh;
@@ -9,7 +5,6 @@
     display: flex;
     flex-direction: column;
     padding-bottom: 84px;
-    /* เท่ากับ .home-container */
     font-family: "Noto Sans Thai", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
     color: #1f2937;
     position: relative;
@@ -22,27 +17,20 @@
 .profile-body {
     width: 100%;
     max-width: 1280px;
-    /* เท่ากับ .main-content */
     margin: 0 auto;
     padding: 0 18px;
-    /* เท่ากับ .main-content */
     flex: 1;
     display: flex;
     flex-direction: column;
     gap: 16px;
-    /* เท่ากับ .action-grid / .articles-grid */
 }
 
-/* =========================================
-   Base Card Style
-   ========================================= */
 .dash-card {
     position: relative;
     overflow: hidden;
     background: #ffffff;
     border-radius: 18px;
     padding: 20px 20px 20px 24px;
-    /* เท่ากับ .action-card-ai */
     border: 1px solid #e6dcf7;
     box-shadow: 0 4px 16px rgba(129, 82, 199, 0.06);
 }
@@ -55,9 +43,6 @@
     background: linear-gradient(180deg, #AF67C9 0%, #8152C7 100%);
 }
 
-/* =========================================
-   Hero Banner (เท่ากับ .hero-section)
-   ========================================= */
 .hero-banner {
     display: flex;
     justify-content: space-between;
@@ -93,7 +78,6 @@
 .hero-title {
     margin: 0;
     font-size: 30px;
-    /* เท่ากับ .hero-text h1 */
     font-weight: 800;
     line-height: 1.25;
     background: linear-gradient(90deg, #8152C7 0%, #AF67C9 100%);
@@ -187,7 +171,6 @@
     font-weight: 600;
 }
 
-/* ปรับให้ใหญ่ขึ้นและใส่แอนิเมชันดุ๊กดิ๊ก */
 .profile-octopus {
     width: 140px;
     height: auto;
@@ -235,9 +218,6 @@
     }
 }
 
-/* =========================================
-   Section Headings (เท่ากับ .services-section & .section-heading)
-   ========================================= */
 .section-heading {
     display: flex;
     align-items: center;
@@ -287,6 +267,7 @@
     place-items: center;
     flex-shrink: 0;
 }
+
 .icon-soft-box svg {
     width: 30px;
     height: 30px;
@@ -305,9 +286,6 @@
     margin-bottom: 10px;
 }
 
-/* =========================================
-   Account Card
-   ========================================= */
 .account-row {
     display: flex;
     justify-content: space-between;
@@ -423,9 +401,6 @@
     filter: brightness(1.04);
 }
 
-/* =========================================
-   Health Grid Cards
-   ========================================= */
 .health-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -476,9 +451,6 @@
     border-color: #8152C7;
 }
 
-/* =========================================
-   Notifications Card
-   ========================================= */
 .notify-card {
     display: flex;
     justify-content: space-between;
@@ -536,9 +508,6 @@
     transform: translateX(22px);
 }
 
-/* =========================================
-   Notice Bar
-   ========================================= */
 .notice-bar {
     margin-top: 2px;
     background-color: #faf7fe;
@@ -570,9 +539,6 @@
     line-height: 1.5;
 }
 
-/* =========================================
-   Logout & Version
-   ========================================= */
 .logout-wrapper {
     display: flex;
     justify-content: center;
@@ -606,10 +572,7 @@
     margin: 12px 0 0;
 }
 
-/* =========================================
-   Header กลาง
-   ========================================= */
-.chat-topbar {
+.profile-page .chat-topbar {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -620,61 +583,66 @@
     background: transparent;
 }
 
-.topbar-brand {
+.profile-page .topbar-brand {
     display: inline-flex;
     align-items: center;
     gap: 10px;
 }
 
-.topbar-brand-badge {
+.profile-page .topbar-brand-badge {
     width: 36px;
     height: 36px;
     border-radius: 50%;
-    background: #FFFFFF;
+    background: #ffffff;
     box-shadow: 0 2px 8px rgba(129, 82, 199, 0.18);
     display: grid;
     place-items: center;
     flex-shrink: 0;
 }
 
-.topbar-brand-title {
+.profile-page .topbar-brand-title {
     font-size: 17px;
     font-weight: 700;
     color: #8152C7;
 }
 
-.header-actions {
+.profile-page .header-actions {
     display: flex;
     align-items: center;
     gap: 12px;
 }
 
-.icon-btn {
+.profile-page .icon-btn {
     position: relative;
-    width: 36px;
-    height: 36px;
-    border: none;
-    background: transparent;
-    color: #1F1B2B;
-    border-radius: 50%;
+    width: 38px;
+    height: 38px;
+    border: 1px solid #e6dcf7;
+    background: #f6f1fc;
+    color: #8152C7;
+    border-radius: 12px;
     cursor: pointer;
     display: grid;
     place-items: center;
+    transition: background-color 0.15s ease, transform 0.12s ease, border-color 0.15s ease;
 }
 
-.notif-dot {
+.profile-page .icon-btn:hover {
+    background: #ede4fa;
+    border-color: #d6c5f2;
+    transform: translateY(-1px);
+}
+
+.profile-page .notif-dot {
     position: absolute;
-    top: 6px;
-    right: 7px;
+    top: 7px;
+    right: 8px;
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: #EF4444;
+    background: #ef4444;
+    border: 1.5px solid #ffffff;
 }
 
-/* =========================================
-   Change Password Page (.pw-*)
-   ========================================= */
 .password-page {
     padding-bottom: 48px;
 }
@@ -967,67 +935,18 @@
     }
 }
 
-
-/* =========================================
-   Custom Icon Colors (โทนพาสเทลเข้มๆ)
-   ========================================= */
-
-/* 1. AGE - สีฟ้าพาสเทลเข้ม */
-.health-grid .health-card:nth-child(1) .icon-soft-box {
-    background: linear-gradient(135deg, rgba(74, 144, 200, 0.22) 0%, rgba(107, 174, 214, 0.16) 100%);
-}
-.health-grid .health-card:nth-child(1) .icon-soft-box svg {
-    fill: #3b82b6;
-}
-
-/* 2. WEIGHT / HEIGHT - สีเขียวพาสเทลเข้ม */
-.health-grid .health-card:nth-child(2) .icon-soft-box {
-    background: linear-gradient(135deg, rgba(61, 153, 112, 0.22) 0%, rgba(102, 187, 146, 0.16) 100%);
-}
-.health-grid .health-card:nth-child(2) .icon-soft-box svg {
-    fill: #2e8b67;
-}
-
-/* 3. DRUG ALLERGY - สีชมพูพาสเทลเข้ม */
-.health-grid .health-card:nth-child(3) .icon-soft-box {
-    background: linear-gradient(135deg, rgba(212, 106, 146, 0.22) 0%, rgba(229, 140, 174, 0.16) 100%);
-}
-.health-grid .health-card:nth-child(3) .icon-soft-box svg {
-    fill: #c4547e;
-}
-
-/* 4. DISEASE - สีเหลืองพาสเทลเข้ม */
-.health-grid .health-card:nth-child(4) .icon-soft-box {
-    background: linear-gradient(135deg, rgba(217, 164, 65, 0.24) 0%, rgba(235, 193, 102, 0.16) 100%);
-}
-.health-grid .health-card:nth-child(4) .icon-soft-box svg {
-    fill: #c48c25;
-}
-
-/* 5. NOTIFICATIONS - สีแดงพาสเทลเข้ม */
-.notify-card .icon-soft-box {
-    background: linear-gradient(135deg, rgba(209, 92, 92, 0.22) 0%, rgba(227, 128, 128, 0.16) 100%);
-}
-.notify-card .icon-soft-box svg {
-    fill: #c24b4b;
-}
-
-/* =========================================
-   แบบที่ 1: ขาวคลีน + เส้น Accent ด้านบน + วงกลมแสงมุมขวา
-   ========================================= */
 .health-card,
 .notify-card {
     position: relative;
     overflow: hidden;
     background: #ffffff !important;
     border: 1px solid #e6dcf7 !important;
-    border-top: 3.5px solid #8152C7 !important; /* ลูกเล่นเส้นม่วงด้านบน */
+    border-top: 3.5px solid #8152C7 !important;
     border-radius: 18px;
     box-shadow: 0 6px 18px rgba(129, 82, 199, 0.08);
     transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
-/* ลบแถบซ้ายเดิมออก */
 .health-card::before,
 .notify-card::before {
     display: none !important;
@@ -1041,8 +960,6 @@
     box-shadow: 0 12px 26px rgba(129, 82, 199, 0.16);
 }
 
-
-/* กล่องไอคอน: พื้นม่วงอ่อน + ไอคอนม่วงเข้ม + วงแหวนกรอบซ้อน */
 .health-grid .health-card:nth-child(n) .icon-soft-box,
 .notify-card .icon-soft-box {
     width: 54px;
@@ -1080,12 +997,10 @@
     color: #8152C7;
     opacity: 0.78;
 }
-/* =========================================
-   Responsive
-   ========================================= */
+
 @media (max-width: 767px) {
 
-    .chat-topbar,
+    .profile-page .chat-topbar,
     .profile-body {
         padding-left: 14px;
         padding-right: 14px;
@@ -1110,7 +1025,28 @@
 }
 
 @media (min-width: 1024px) {
-    .chat-topbar {
+    .profile-page .chat-topbar {
         display: none;
     }
+}
+
+.profile-page .topbar-brand-badge {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 2px 8px rgba(129, 82, 199, 0.18);
+    overflow: hidden;
+    padding: 3px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+
+.profile-page .topbar-logo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 50%;
+    display: block;
 }

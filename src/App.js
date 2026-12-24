@@ -10,10 +10,29 @@ import "./App.css";
 
 export default function App() {
   const [activePage, setActivePage] = useState("home");
+  const [pageStack, setPageStack] = useState([]);
 
   const handleNavigate = (pageKey) => {
+    if (pageKey === activePage) return;
+    setPageStack((prev) => [...prev, activePage]);
     setActivePage(pageKey);
   };
+
+  const handleBackFromNotifications = () => {
+    setPageStack((prev) => {
+      if (prev.length === 0) {
+        setActivePage("home");
+        return [];
+      }
+      const nextStack = [...prev];
+      const targetPage = nextStack.pop();
+      setActivePage(targetPage || "home");
+      return nextStack;
+    });
+  };
+
+  const previousPage =
+    pageStack.length > 0 ? pageStack[pageStack.length - 1] : "home";
 
   return (
     <div className="app-shell">
@@ -31,7 +50,11 @@ export default function App() {
         {activePage === "profile" && <Profile onNavigate={handleNavigate} />}
 
         {activePage === "notifications" && (
-          <Notifications onNavigate={handleNavigate} />
+          <Notifications
+            onNavigate={handleNavigate}
+            previousPage={previousPage}
+            onBack={handleBackFromNotifications}
+          />
         )}
 
         {activePage !== "chat" &&

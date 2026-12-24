@@ -3,82 +3,101 @@
     --purple-secondary: #AF67C9;
     --purple-deep: #6b21a8;
     --purple-soft: #f6f1fc;
-    --purple-tint: #faf7fe;
     --purple-border: #e6dcf7;
+    --bg-page: transparent;
     --text-main: #201a2c;
     --text-muted: #6b627d;
     --text-subtle: #8b7ca6;
 
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    width: 100%;
+    max-width: 100%;
     min-height: 100vh;
     background: transparent;
-    display: flex;
-    justify-content: center;
+    color: var(--text-main);
     font-family: "Noto Sans Thai", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    box-sizing: border-box;
     position: relative;
     overflow-x: hidden;
 }
 
-.history-page,
 .history-page * {
     box-sizing: border-box;
     font-family: "Noto Sans Thai", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
-.mobile-container {
-    width: 100%;
-    max-width: 1280px;
-    min-height: 100vh;
-    position: relative;
-    z-index: 1;
-    display: flex;
-    flex-direction: column;
-    padding-bottom: 84px;
+@media (max-width: 1023px) {
+    .history-page {
+        min-height: calc(100dvh - 64px);
+    }
 }
 
-.chat-topbar {
+.history-page .chat-topbar {
     display: flex;
     align-items: center;
     justify-content: space-between;
     padding: 14px 18px 8px;
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
     background: transparent;
 }
 
-.topbar-brand {
+@media (min-width: 1024px) {
+    .history-page .chat-topbar {
+        display: none;
+    }
+}
+
+.history-page .topbar-brand {
     display: inline-flex;
     align-items: center;
     gap: 10px;
     cursor: pointer;
+    user-select: none;
 }
 
-.topbar-brand-badge {
+.history-page .topbar-brand-badge {
     width: 36px;
     height: 36px;
     border-radius: 50%;
     background: #ffffff;
     box-shadow: 0 2px 8px rgba(129, 82, 199, 0.18);
+    overflow: hidden;
+    padding: 3px;
     display: grid;
     place-items: center;
     flex-shrink: 0;
 }
 
-.topbar-brand-title {
+.history-page .topbar-logo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 50%;
+    display: block;
+}
+
+.history-page .topbar-brand-title {
     font-size: 17px;
     font-weight: 700;
     color: var(--purple-primary);
 }
 
-.header-actions {
+.history-page .header-actions {
     display: flex;
     align-items: center;
     gap: 10px;
 }
 
-.icon-btn {
+.history-page .icon-btn {
     position: relative;
     width: 38px;
     height: 38px;
     border: 1px solid var(--purple-border);
-    background: var(--purple-soft);
+    background: #f6f1fc;
     color: var(--purple-primary);
     border-radius: 12px;
     cursor: pointer;
@@ -87,13 +106,13 @@
     transition: background-color 0.15s ease, transform 0.12s ease, border-color 0.15s ease;
 }
 
-.icon-btn:hover {
+.history-page .icon-btn:hover {
     background: #ede4fa;
     border-color: #d6c5f2;
     transform: translateY(-1px);
 }
 
-.notif-dot {
+.history-page .notif-dot {
     position: absolute;
     top: 7px;
     right: 8px;
@@ -104,23 +123,43 @@
     border: 1.5px solid #ffffff;
 }
 
-/* Hero Banner ให้โทนเดียวกับหน้าแชท */
-.history-hero {
+.history-body {
+    flex: 1;
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin: 10px 18px 0;
-    padding: 22px 26px;
-    min-height: 144px;
+    flex-direction: column;
+    padding: 0 18px 84px;
+}
+
+.history-hero-block {
+    display: flex;
+    flex-direction: column;
     gap: 18px;
+    padding: 10px 0 14px;
+}
+
+.history-page .welcome-hero-row {
+    position: relative;
     background: #ffffff;
     border: 1px solid var(--purple-border);
     border-left: 5px solid var(--purple-primary);
     border-radius: 18px;
+    padding: 22px 26px;
+    min-height: 144px;
     box-shadow: 0 6px 20px rgba(129, 82, 199, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
 }
 
-.hero-text {
+.history-page .welcome-hero-row::before {
+    content: none;
+}
+
+.history-page .welcome-copy {
     text-align: left;
     flex: 1;
     min-width: 0;
@@ -129,33 +168,32 @@
     align-items: flex-start;
 }
 
-.hero-badge {
+.history-page .chat-eyebrow {
     display: inline-flex;
     align-items: center;
     gap: 6px;
     padding: 5px 11px;
     border-radius: 7px;
     border: 1px solid #dfd3f5;
-    background: var(--purple-soft);
+    background: #f6f1fc;
     color: var(--purple-primary);
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 700;
-    letter-spacing: 1px;
-    text-transform: uppercase;
+    letter-spacing: 0.2px;
 }
 
-.hero-title-with-icon {
+.history-page .empty-title {
     margin: 10px 0 4px;
     font-size: 30px;
-    font-weight: 800;
     line-height: 1.25;
+    font-weight: 800;
     color: var(--purple-primary);
     display: inline-flex;
     align-items: center;
     gap: 10px;
 }
 
-.hero-title-icon {
+.history-page .empty-title-icon {
     color: var(--purple-primary);
     display: inline-flex;
     align-items: center;
@@ -163,36 +201,13 @@
     flex-shrink: 0;
 }
 
-.hero-text p {
+.history-page .empty-subtitle {
     margin: 0;
+    padding-left: 38px;
     font-size: 14px;
     line-height: 1.5;
-    color: var(--text-muted);
     font-weight: 500;
-}
-
-.hero-stats {
-    margin-top: 12px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-}
-
-.hero-stat-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 4px 12px;
-    border-radius: 999px;
-    background: #ffffff;
-    border: 1px solid var(--purple-border);
     color: var(--text-muted);
-    font-size: 12px;
-    font-weight: 600;
-}
-
-.hero-stat-pill strong {
-    color: var(--purple-primary);
 }
 
 .history-octopus {
@@ -234,9 +249,8 @@
     }
 }
 
-/* Controls ให้เข้ากับช่องพิมพ์และปุ่มของหน้าแชท */
 .controls-bar {
-    padding: 18px 18px 12px;
+    padding: 4px 0 14px;
     display: flex;
     flex-direction: column;
     gap: 12px;
@@ -315,9 +329,7 @@
     box-shadow: 0 6px 16px rgba(129, 82, 199, 0.28);
 }
 
-/* History List (คอลัมน์เดียวเสมอ) */
 .history-list {
-    padding: 0 18px;
     display: flex;
     flex-direction: column;
     gap: 20px;
@@ -346,7 +358,6 @@
     background: var(--purple-border);
 }
 
-/* History Card โทนเดียวกับแถวคำถามในหน้าแชท */
 .history-card {
     position: relative;
     width: 100%;
@@ -492,20 +503,18 @@
 
 @media (max-width: 767px) {
 
-    .chat-topbar,
-    .controls-bar,
-    .history-list {
+    .history-page .chat-topbar,
+    .history-body {
         padding-left: 14px;
         padding-right: 14px;
     }
 
-    .history-hero {
-        margin: 10px 14px 0;
+    .history-page .welcome-hero-row {
         padding: 18px;
         min-height: auto;
     }
 
-    .hero-title-with-icon {
+    .history-page .empty-title {
         font-size: 24px;
     }
 
@@ -519,33 +528,9 @@
 }
 
 @media (min-width: 768px) {
-    .mobile-container {
-        padding: 0 18px 60px;
-    }
-
-    .history-hero {
-        margin: 12px 0 0;
-        padding: 22px 26px;
-    }
-
     .controls-bar {
         flex-direction: row;
         align-items: center;
-        padding: 18px 0 12px;
         gap: 12px;
     }
-
-    .history-list {
-        padding: 0;
-    }
-
-    .chat-topbar .topbar-brand,
-    .chat-topbar .header-actions .icon-btn:not(.clear-btn) {
-        display: none;
-    }
-
-    .chat-topbar {
-        justify-content: flex-end;
-    }
 }
-

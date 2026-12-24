@@ -1,10 +1,11 @@
 import React, { useState } from "react";
 import "../style/Profile.css";
 import octopusImg from "../assets/U_Profile.png";
-
+import logoImg from "../assets/Logo.png";
 
 export default function Profile({ onNavigate }) {
     const [notificationsEnabled, setNotificationsEnabled] = useState(true);
+    const [hasUnread, setHasUnread] = useState(true);
 
     const [account, setAccount] = useState({
         email: "somchai@email.com",
@@ -132,7 +133,6 @@ export default function Profile({ onNavigate }) {
                 <main className="pw-body">
                     <form onSubmit={handleSavePassword}>
                         <section className="dash-card pw-card">
-                            <span className="hero-badge">SECURITY / PASSWORD</span>
                             <div className="pw-title-row">
                                 <div className="icon-soft-box">
                                     <svg viewBox="0 0 24 24" width="20" height="20" fill="#8152C7">
@@ -279,7 +279,6 @@ export default function Profile({ onNavigate }) {
 
     return (
         <div className="profile-page">
-            {/* Header กลาง */}
             <header className="chat-topbar">
                 <div
                     className="topbar-brand"
@@ -287,67 +286,51 @@ export default function Profile({ onNavigate }) {
                     style={{ cursor: "pointer" }}
                 >
                     <span className="topbar-brand-badge" aria-hidden="true">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                            <defs>
-                                <linearGradient id="hcHeartGradProfile" x1="2" y1="3" x2="22" y2="21" gradientUnits="userSpaceOnUse">
-                                    <stop offset="0%" stopColor="#AF67C9" />
-                                    <stop offset="100%" stopColor="#8152C7" />
-                                </linearGradient>
-                            </defs>
-                            <path
-                                d="M12 20.6l-1.35-1.22C5.4 14.65 2 11.55 2 7.85 2 5.1 4.15 3 6.9 3c1.65 0 3.24.77 4.25 1.98L12 6l.85-1.02C13.86 3.77 15.45 3 17.1 3 19.85 3 22 5.1 22 7.85c0 3.7-3.4 6.8-8.65 11.53L12 20.6z"
-                                stroke="url(#hcHeartGradProfile)"
-                                strokeWidth="2.4"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                            />
-                            <path
-                                d="M8.4 10.6c1.5 1.8 3.2 2.4 4.8 1.5 1.5-.8 2.4-2.5 3.8-3.8"
-                                stroke="#AF67C9"
-                                strokeWidth="1.4"
-                                strokeLinecap="round"
-                            />
-                        </svg>
+                        <img src={logoImg} alt="HealthChat AI Logo" className="topbar-logo-img" />
                     </span>
                     <span className="topbar-brand-title">HealthChat AI</span>
                 </div>
 
                 <div className="header-actions">
-                    <button type="button" className="icon-btn" aria-label="การแจ้งเตือน">
+                    <button
+                        type="button"
+                        className="icon-btn"
+                        aria-label="การแจ้งเตือน"
+                        onClick={() => {
+                            setHasUnread(false);
+                            onNavigate && onNavigate('notifications');
+                        }}
+                    >
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
                             <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
                             <path d="M13.73 21a2 2 0 0 1-3.46 0" />
                         </svg>
-                        <span className="notif-dot" />
+                        {hasUnread && <span className="notif-dot" />}
                     </button>
                 </div>
             </header>
 
             <main className="profile-body">
-                {/* 1. Hero Banner แบบเดียวกับภาพ Dashboard */}
                 <section className="dash-card hero-banner">
                     <div className="hero-banner-content">
-                        <span className="hero-badge">HEALTHCHAT AI / PROFILE</span>
                         <h1 className="hero-title">โปรไฟล์ส่วนตัว</h1>
 
                         <div className="profile-user-row">
                             <div className="avatar-wrapper">
                                 <div className="avatar-circle">
-                                    <div className="avatar-circle">
-                                        <svg
-                                            viewBox="0 0 24 24"
-                                            fill="none"
-                                            stroke="#ffffff"
-                                            strokeWidth="2"
-                                            strokeLinecap="round"
-                                            strokeLinejoin="round"
-                                            className="avatar-svg-icon"
-                                            aria-hidden="true"
-                                        >
-                                            <circle cx="12" cy="8.2" r="3.6" fill="#ffffff" fillOpacity="0.22" />
-                                            <path d="M5.2 19.5c0-3.3 3-5.7 6.8-5.7s6.8 2.4 6.8 5.7" />
-                                        </svg>
-                                    </div>
+                                    <svg
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="#ffffff"
+                                        strokeWidth="2"
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                        className="avatar-svg-icon"
+                                        aria-hidden="true"
+                                    >
+                                        <circle cx="12" cy="8.2" r="3.6" fill="#ffffff" fillOpacity="0.22" />
+                                        <path d="M5.2 19.5c0-3.3 3-5.7 6.8-5.7s6.8 2.4 6.8 5.7" />
+                                    </svg>
                                 </div>
                                 <button
                                     type="button"
@@ -380,14 +363,9 @@ export default function Profile({ onNavigate }) {
                         </div>
                     </div>
 
-                    <img
-                        src={octopusImg}
-                        alt="HealthChat AI"
-                        className="profile-octopus"
-                    />
+                    <img src={octopusImg} alt="HealthChat AI" className="profile-octopus" />
                 </section>
 
-                {/* 2. Section Heading: จัดการบัญชี */}
                 <div className="section-heading">
                     <div className="section-icon-box">
                         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
@@ -401,7 +379,6 @@ export default function Profile({ onNavigate }) {
                     </div>
                 </div>
 
-                {/* การ์ดข้อมูลบัญชี */}
                 <section className="dash-card">
                     <span className="card-kicker">ACCOUNT INFORMATION</span>
                     <div className="account-row">
@@ -460,7 +437,6 @@ export default function Profile({ onNavigate }) {
                     </div>
                 </section>
 
-                {/* 3. Section Heading: ข้อมูลสุขภาพ */}
                 <div className="section-heading">
                     <div className="section-icon-box">
                         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
@@ -485,7 +461,6 @@ export default function Profile({ onNavigate }) {
                     </div>
                 </div>
 
-                {/* Grid 4 การ์ดสุขภาพแบบเดียวกับ Service Cards */}
                 <div className="health-grid">
                     <div className="dash-card health-card">
                         <div className="icon-soft-box">
@@ -584,7 +559,6 @@ export default function Profile({ onNavigate }) {
                     </div>
                 </div>
 
-                {/* 4. การแจ้งเตือน */}
                 <section className="dash-card notify-card">
                     <div className="notify-left">
                         <div className="icon-soft-box">
@@ -610,7 +584,6 @@ export default function Profile({ onNavigate }) {
                     </button>
                 </section>
 
-                {/* 5. แถบคำแนะนำ/ข้อกำหนด AI แบบแถบด้านล่างในภาพ */}
                 <section className="dash-card notice-bar">
                     <div className="notice-header">
                         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#8152C7" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
@@ -625,7 +598,6 @@ export default function Profile({ onNavigate }) {
                     </p>
                 </section>
 
-                {/* ปุ่มออกจากระบบ */}
                 <div className="logout-wrapper">
                     <button type="button" className="logout-btn" onClick={handleLogout}>
                         <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">

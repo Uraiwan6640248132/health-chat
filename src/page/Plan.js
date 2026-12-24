@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import '../style/Plan.css';
 import octopusImg from "../assets/U_Plan.png"; // หรือไฟล์ปลาหมึกตัวอื่นใน assets
+import logoImg from "../assets/Logo.png";
 
 /* ---------- Mock Data ---------- */
 const initialPlanByDate = {
@@ -159,27 +160,7 @@ function Plan({ onNavigate }) {
                         onKeyDown={(e) => e.key === 'Enter' && onNavigate && onNavigate('home')}
                     >
                         <span className="topbar-brand-badge" aria-hidden="true">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                                <defs>
-                                    <linearGradient id="hcHeartGradPlan" x1="2" y1="3" x2="22" y2="21" gradientUnits="userSpaceOnUse">
-                                        <stop offset="0%" stopColor="#9D6BFF" />
-                                        <stop offset="100%" stopColor="#5C2CA8" />
-                                    </linearGradient>
-                                </defs>
-                                <path
-                                    d="M12 20.6l-1.35-1.22C5.4 14.65 2 11.55 2 7.85 2 5.1 4.15 3 6.9 3c1.65 0 3.24.77 4.25 1.98L12 6l.85-1.02C13.86 3.77 15.45 3 17.1 3 19.85 3 22 5.1 22 7.85c0 3.7-3.4 6.8-8.65 11.53L12 20.6z"
-                                    stroke="url(#hcHeartGradPlan)"
-                                    strokeWidth="2.4"
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                />
-                                <path
-                                    d="M8.4 10.6c1.5 1.8 3.2 2.4 4.8 1.5 1.5-.8 2.4-2.5 3.8-3.8"
-                                    stroke="#C7A6FF"
-                                    strokeWidth="1.4"
-                                    strokeLinecap="round"
-                                />
-                            </svg>
+                            <img src={logoImg} alt="HealthChat AI Logo" className="topbar-logo-img" />
                         </span>
                         <span className="topbar-brand-title">HealthChat AI</span>
                     </div>
@@ -189,7 +170,10 @@ function Plan({ onNavigate }) {
                             type="button"
                             className="icon-btn"
                             aria-label="การแจ้งเตือน"
-                            onClick={() => setHasUnread(false)}
+                            onClick={() => {
+                                setHasUnread(false);
+                                onNavigate && onNavigate('notifications');
+                            }}
                         >
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
                                 <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
@@ -203,7 +187,7 @@ function Plan({ onNavigate }) {
                 {/* ===== HERO ===== */}
                 <section className="plan-hero">
                     <div className="plan-hero-text">
-                        <span className="hero-eyebrow">HEALTHCHAT AI / PLAN</span>
+                        <span className="hero-eyebrow">สรุปแผนสุขภาพรายวัน ครบในที่เดียว</span>
                         <h1 className="hero-title-with-icon">
                             <span className="hero-title-icon" aria-hidden="true">
                                 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">

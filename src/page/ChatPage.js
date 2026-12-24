@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import "../style/ChatPage.css";
-import octopusImg from '../assets/U_Chat.png';
-
+import octopusImg from "../assets/U_Chat.png";
+import logoImg from "../assets/Logo.png";
 
 function Icon({ name, size = 24, className = "" }) {
   const props = {
@@ -16,23 +16,18 @@ function Icon({ name, size = 24, className = "" }) {
     case "heartRibbon":
       return (
         <svg {...props} fill="none">
-          <defs>
-            <linearGradient id="hcHeartGrad" x1="2" y1="3" x2="22" y2="21" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#9D6BFF" />
-              <stop offset="100%" stopColor="#5C2CA8" />
-            </linearGradient>
-          </defs>
           <path
             d="M12 20.6l-1.35-1.22C5.4 14.65 2 11.55 2 7.85 2 5.1 4.15 3 6.9 3c1.65 0 3.24.77 4.25 1.98L12 6l.85-1.02C13.86 3.77 15.45 3 17.1 3 19.85 3 22 5.1 22 7.85c0 3.7-3.4 6.8-8.65 11.53L12 20.6z"
-            stroke="url(#hcHeartGrad)"
-            strokeWidth="2.4"
+            stroke="#7c3aed"
+            fill="#f3e8ff"
+            strokeWidth="2.3"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
           <path
             d="M8.4 10.6c1.5 1.8 3.2 2.4 4.8 1.5 1.5-.8 2.4-2.5 3.8-3.8"
-            stroke="#C7A6FF"
-            strokeWidth="1.4"
+            stroke="#9d6bff"
+            strokeWidth="1.5"
             strokeLinecap="round"
           />
         </svg>
@@ -470,7 +465,7 @@ export default function ChatPage({ onNavigate = () => { } }) {
           onKeyDown={(e) => e.key === "Enter" && handleClearChat()}
         >
           <span className="topbar-brand-badge" aria-hidden="true">
-            <Icon name="heartRibbon" size={24} />
+            <img src={logoImg} alt="HealthChat AI Logo" className="topbar-logo-img" />
           </span>
           <span className="topbar-brand-title">HealthChat AI</span>
         </div>
@@ -491,7 +486,10 @@ export default function ChatPage({ onNavigate = () => { } }) {
             type="button"
             className="icon-btn"
             aria-label="การแจ้งเตือน"
-            onClick={() => setHasUnread(false)}
+            onClick={() => {
+              setHasUnread(false);
+              onNavigate && onNavigate("notifications");
+            }}
           >
             <Icon name="bell" size={20} />
             {hasUnread && <span className="notif-dot" />}

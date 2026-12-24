@@ -323,7 +323,10 @@ export default function Home({ onNavigate }) {
                         type="button"
                         className="notif-btn"
                         aria-label="การแจ้งเตือน"
-                        onClick={() => setHasUnreadNotif(false)}
+                        onClick={() => {
+                            setHasUnreadNotif(false);
+                            onNavigate && onNavigate('notifications');
+                        }}
                     >
                         <Bell size={20} color="#8152C7" strokeWidth={2.1} />
                         {hasUnreadNotif && <span className="notif-dot" />}

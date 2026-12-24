@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import '../style/Notifications.css';
-import octopusImg from '../assets/U_History.png';
+import octopusImg from '../assets/U_Notifications.png';
+import logoImg from '../assets/Logo.png';
 
 const initialNotifications = [
     {
@@ -55,6 +56,12 @@ function NotificationIcon({ name, size = 20 }) {
     };
 
     switch (name) {
+        case 'back':
+            return (
+                <svg {...props}>
+                    <path d="m15 18-6-6 6-6" />
+                </svg>
+            );
         case 'bell':
             return (
                 <svg {...props}>
@@ -111,13 +118,26 @@ function NotificationIcon({ name, size = 20 }) {
     }
 }
 
-function Notifications({ onNavigate }) {
+function Notifications({ onNavigate, previousPage, onBack }) {
     const [activeTab, setActiveTab] = useState('all'); // 'all' | 'unread' | 'doctor'
     const [searchQuery, setSearchQuery] = useState('');
     const [items, setItems] = useState(initialNotifications);
 
     const unreadCount = items.filter((n) => n.unread).length;
-    const doctorCount = items.filter((n) => n.type === 'doctor').length;
+
+    const handleBack = () => {
+        if (onBack) {
+            onBack();
+            return;
+        }
+        if (onNavigate) {
+            const target =
+                previousPage && previousPage !== 'notifications'
+                    ? previousPage
+                    : 'home';
+            onNavigate(target);
+        }
+    };
 
     const handleMarkAllRead = () => {
         setItems((prev) => prev.map((n) => ({ ...n, unread: false })));
@@ -176,7 +196,7 @@ function Notifications({ onNavigate }) {
                         onKeyDown={(e) => e.key === 'Enter' && onNavigate && onNavigate('home')}
                     >
                         <span className="topbar-brand-badge" aria-hidden="true">
-                            <NotificationIcon name="bell" size={18} />
+                            <img src={logoImg} alt="HealthChat AI Logo" className="topbar-logo-img" />
                         </span>
                         <span className="topbar-brand-title">HealthChat AI</span>
                     </div>
@@ -184,31 +204,25 @@ function Notifications({ onNavigate }) {
                     <div className="header-actions">
                         <button
                             type="button"
-                            className="mark-all-btn"
-                            onClick={handleMarkAllRead}
-                            disabled={unreadCount === 0}
+                            className="back-page-btn"
+                            onClick={handleBack}
                         >
-                            <NotificationIcon name="check" size={16} />
-                            <span>อ่านทั้งหมด</span>
+                            <NotificationIcon name="back" size={16} />
+                            <span>ย้อนกลับ</span>
                         </button>
                     </div>
                 </header>
 
                 <section className="notif-hero">
                     <div className="hero-text">
-                        <span className="hero-badge">HEALTHCHAT AI / NOTIFICATIONS</span>
+                        <span className="hero-badge">เช็กอัปเดตสุขภาพได้ทุกวัน</span>
                         <h1 className="hero-title-with-icon">
                             <span className="hero-title-icon" aria-hidden="true">
                                 <NotificationIcon name="bell" size={28} />
                             </span>
                             <span>การแจ้งเตือน</span>
                         </h1>
-                        <p>ติดตามสถานะการส่งต่อแพทย์ คำแนะนำจาก AI และตารางดูแลสุขภาพ</p>
-                        <div className="hero-stats">
-                            <span className="hero-stat-pill">ทั้งหมด <strong>{items.length}</strong></span>
-                            <span className="hero-stat-pill">ยังไม่อ่าน <strong>{unreadCount}</strong></span>
-                            <span className="hero-stat-pill">ส่งต่อแพทย์ <strong>{doctorCount}</strong></span>
-                        </div>
+                        <p>ติดตามผลแพทย์ คำแนะนำ AI และแผนดูแล</p>
                     </div>
 
                     <img
@@ -225,45 +239,47 @@ function Notifications({ onNavigate }) {
                         </span>
                         <input
                             type="text"
-                            placeholder="ค้นหาการแจ้งเตือนหรือหัวข้อที่เกี่ยวข้อง..."
+                            placeholder="ค้นหาการแจ้งเตือน..."
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
                         />
                     </div>
 
-                    <div className="filter-tabs" role="tablist" aria-label="ตัวกรองการแจ้งเตือน">
+                    <div className="filter-row">
+                        <div className="filter-tabs" role="tablist" aria-label="ตัวกรองการแจ้งเตือน">
+                            <button
+                                type="button"
+                                className={`tab-btn ${activeTab === 'all' ? 'active' : ''}`}
+                                onClick={() => setActiveTab('all')}
+                            >
+                                ทั้งหมด
+                            </button>
+                            <button
+                                type="button"
+                                className={`tab-btn ${activeTab === 'unread' ? 'active' : ''}`}
+                                onClick={() => setActiveTab('unread')}
+                            >
+                                ยังไม่อ่าน
+                            </button>
+                            <button
+                                type="button"
+                                className={`tab-btn ${activeTab === 'doctor' ? 'active' : ''}`}
+                                onClick={() => setActiveTab('doctor')}
+                            >
+                                ส่งต่อแพทย์
+                            </button>
+                        </div>
+
                         <button
                             type="button"
-                            className={`tab-btn ${activeTab === 'all' ? 'active' : ''}`}
-                            onClick={() => setActiveTab('all')}
+                            className="mark-all-btn"
+                            onClick={handleMarkAllRead}
+                            disabled={unreadCount === 0}
                         >
-                            ทั้งหมด
-                        </button>
-                        <button
-                            type="button"
-                            className={`tab-btn ${activeTab === 'unread' ? 'active' : ''}`}
-                            onClick={() => setActiveTab('unread')}
-                        >
-                            ยังไม่อ่าน
-                        </button>
-                        <button
-                            type="button"
-                            className={`tab-btn ${activeTab === 'doctor' ? 'active' : ''}`}
-                            onClick={() => setActiveTab('doctor')}
-                        >
-                            ส่งต่อแพทย์
+                            <NotificationIcon name="check" size={16} />
+                            <span>อ่านทั้งหมด</span>
                         </button>
                     </div>
-
-                    <button
-                        type="button"
-                        className="mark-all-btn desktop-mark-btn"
-                        onClick={handleMarkAllRead}
-                        disabled={unreadCount === 0}
-                    >
-                        <NotificationIcon name="check" size={16} />
-                        <span>อ่านทั้งหมด</span>
-                    </button>
                 </div>
 
                 <main className="notif-list">
@@ -293,7 +309,7 @@ function Notifications({ onNavigate }) {
                                         <div className="card-content">
                                             <div className="card-meta">
                                                 <span className="card-time">{item.time}</span>
-                                                <span className={`type-badge ${item.type}`}>
+                                                <span className={`type-badge ${item.type === 'doctor' ? 'doctor' : ''}`}>
                                                     {getBadgeLabel(item.type)}
                                                 </span>
                                                 {item.unread && <span className="unread-pill">ใหม่</span>}

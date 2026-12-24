@@ -56,9 +56,19 @@
     border-radius: 50%;
     background: #ffffff;
     box-shadow: 0 2px 8px rgba(129, 82, 199, 0.18);
+    overflow: hidden;
+    padding: 3px;
     display: grid;
     place-items: center;
     flex-shrink: 0;
+}
+
+.plan-page .topbar-logo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 50%;
+    display: block;
 }
 
 .plan-page .topbar-brand-title {
