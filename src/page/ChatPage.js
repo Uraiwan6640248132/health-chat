@@ -39,11 +39,9 @@ function Icon({ name, size = 24, className = "" }) {
       );
     case "message":
       return (
-        <svg {...props} fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-          <path d="M8 10h.01" />
-          <path d="M12 10h.01" />
-          <path d="M16 10h.01" />
+        <svg {...props} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+          <path d="M12 14.5s-3-1.8-3-3.6a1.7 1.7 0 0 1 3-1 1.7 1.7 0 0 1 3 1c0 1.8-3 3.6-3 3.6z" fill="currentColor" stroke="none" />
         </svg>
       );
     case "bell":
@@ -154,6 +152,7 @@ const QUICK_TOPICS = [
   {
     id: "nutrition",
     label: "โภชนาการ & การกิน",
+    desc: "ถามเมนู คุมแคล และสารอาหาร",
     icon: "nutrition",
     variant: "mint",
     prompt: "แนะนำการกินอาหารให้เหมาะสมกับสุขภาพหน่อย",
@@ -161,13 +160,15 @@ const QUICK_TOPICS = [
   {
     id: "fitness",
     label: "ออกกำลังกาย & ฟิตเนส",
+    desc: "จัดตารางเวท คาร์ดิโอที่บ้าน",
     icon: "fitness",
     variant: "rose",
     prompt: "ขอแนวทางการออกกำลังกายเริ่มต้นสำหรับผู้หัดเริ่ม",
   },
   {
     id: "medication",
-    label: "ทานยา",
+    label: "ทานยา & วิตามิน",
+    desc: "เช็กวิธีทานและผลข้างเคียง",
     icon: "medication",
     variant: "ice",
     prompt: "มีข้อควรระวังในการทานยาหรือวิตามินอย่างไรบ้าง?",
@@ -502,14 +503,16 @@ export default function ChatPage({ onNavigate = () => { } }) {
         <section className={`chat-hero-block ${hasMessages ? "is-compact" : ""}`}>
           <div className="welcome-hero-row">
             <div className="welcome-copy">
-              <span className="chat-eyebrow">HEALTHCHAT AI / CHAT</span>
+              <span className="chat-eyebrow">ผู้ช่วยสุขภาพส่วนตัว 24 ชม.</span>
               <h1 className="empty-title">
                 <span className="empty-title-icon" aria-hidden="true">
                   <Icon name="message" size={28} />
                 </span>
-                ปรึกษาสุขภาพกับ AI
+                มีเรื่องสุขภาพสงสัย ถามได้เลย!
               </h1>
-              <p className="empty-subtitle">มีอะไรให้ช่วยเรื่องสุขภาพวันนี้?</p>
+              <p className="empty-subtitle">
+                พิมพ์เล่าอาการหรือเลือกหัวข้อด้านล่าง เพื่อรับคำแนะนำเบื้องต้นจาก AI
+              </p>
             </div>
 
             <img
@@ -530,7 +533,13 @@ export default function ChatPage({ onNavigate = () => { } }) {
                 <span className={`topic-icon-plain icon-${topic.variant}`}>
                   <Icon name={topic.icon} size={26} />
                 </span>
-                <span className="topic-label">{topic.label}</span>
+                <span className="topic-copy">
+                  <span className="topic-label">{topic.label}</span>
+                  <span className="topic-desc">{topic.desc}</span>
+                </span>
+                <span className="topic-arrow" aria-hidden="true">
+                  <Icon name="chevronRight" size={18} />
+                </span>
               </button>
             ))}
           </div>

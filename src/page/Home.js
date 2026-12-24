@@ -335,12 +335,12 @@ export default function Home({ onNavigate }) {
             <main className="main-content">
                 <section className="hero-section medtrack-banner">
                     <div className="hero-text">
-                        <span className="medtrack-eyebrow">HEALTHCHAT AI / DASHBOARD</span>
+                        <span className="medtrack-eyebrow">ยินดีต้อนรับสู่ HEALTHCHAT AI</span>
                         <h1 className="hero-title-with-icon">
                             <span className="hero-title-icon" aria-hidden="true">
-                                <LayoutDashboard size={28} strokeWidth={2.2} />
+                                <HeartPulse size={28} strokeWidth={2.2} />
                             </span>
-                            <span>ภาพรวมสุขภาพ</span>
+                            <span>ดูแลสุขภาพกับเรา</span>
                         </h1>
                         <p>สวัสดี! วันนี้มีอะไรให้เราช่วยดูแลสุขภาพของคุณบ้าง</p>
                     </div>
