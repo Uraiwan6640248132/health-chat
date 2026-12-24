@@ -631,14 +631,16 @@
 }
 
 /* Header หน้าย่อย */
+/* Header หน้าย่อย (ปรับความกว้างและขอบให้ตรงกับกล่องรูปด้านล่างเป๊ะ) */
 .news-page-header,
 .detail-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 16px 22px;
-    width: 100%;
-    max-width: 1280px;
+    /* หักลบระยะ padding ซ้าย-ขวา ของ .main-content ออกข้างละ 18px (รวม 36px) */
+    width: calc(100% - 36px);
+    max-width: 1244px; /* 1280px - 36px */
     margin: 12px auto 0;
 }
 
@@ -778,21 +780,28 @@
 
 .detail-ai-btn {
     width: 100%;
-    max-width: 380px;
+    max-width: 100%; /* เอาค่า 380px ออก เพื่อให้กว้างเต็มเท่ากล่องด้านบน */
     margin: 20px auto 0;
-    padding: 13px 18px;
+    padding: 15px 18px;
     border: none;
-    border-radius: 14px;
+    border-radius: 16px;
     background: linear-gradient(90deg, #8152C7 0%, #AF67C9 100%);
     color: #ffffff;
-    font-size: 15px;
-    font-weight: 600;
+    font-size: 16px;
+    font-weight: 700;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
     cursor: pointer;
     box-shadow: 0 6px 16px rgba(129, 82, 199, 0.28);
+    transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+}
+
+.detail-ai-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(129, 82, 199, 0.35);
+    filter: brightness(1.03);
 }
 
 /* ปลาหมึกดุ๊กดิ๊กใน Hero */

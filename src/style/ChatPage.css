@@ -503,8 +503,104 @@
 .ai-outro {
     margin-top: 2px;
 }
-
+/* =========================================
+   การ์ดหัวข้อย่อยในแชท AI (สไตล์เดียวกับปุ่มถามแชท AI)
+   ========================================= */
 .guide-subcards-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 6px 0;
+}
+
+.guide-subcard {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    /* พื้นหลังไล่สีม่วงพาสเทลอ่อน ๆ คุมโทนเดียวกับปุ่มด้านบน */
+    background: linear-gradient(135deg, #faf7fe 0%, #f1e9fc 100%) !important;
+    border: 1.5px solid #decdf6 !important;
+    border-radius: 16px;
+    text-align: left;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(129, 82, 199, 0.07);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.guide-subcard:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(135deg, #f4ecfd 0%, #e7d8fa 100%) !important;
+    border-color: #8152C7 !important;
+    box-shadow: 0 10px 22px rgba(129, 82, 199, 0.15);
+}
+
+/* กล่องไอคอนสีม่วง Gradient ทึบ + ไอคอนสีขาว */
+.guide-subcard .guide-subcard-icon,
+.guide-subcard .subicon-mint,
+.guide-subcard .subicon-rose,
+.guide-subcard .subicon-ice {
+    width: 46px;
+    height: 46px;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #8152C7 0%, #AF67C9 100%) !important;
+    color: #ffffff !important;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    box-shadow: 0 5px 12px rgba(129, 82, 199, 0.24);
+}
+
+/* บังคับให้ไอคอน SVG ข้างในเป็นสีขาวคม ๆ */
+.guide-subcard .guide-subcard-icon svg {
+    color: #ffffff !important;
+}
+
+.guide-subcard-text {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.guide-subcard-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: #5b3296 !important;
+    line-height: 1.25;
+}
+
+.guide-subcard-desc {
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: #6b5d82;
+}
+
+/* ปุ่มลูกศรสีขาวขอบม่วง เปลี่ยนเป็นสีม่วงทึบตอน Hover */
+.guide-subcard-arrow {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    background: #ffffff;
+    border: 1px solid #e0d1f7;
+    color: #8152C7 !important;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    box-shadow: 0 2px 6px rgba(129, 82, 199, 0.08);
+    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.guide-subcard:hover .guide-subcard-arrow {
+    transform: translateX(3px);
+    background: #8152C7;
+    border-color: #8152C7;
+    color: #ffffff !important;
+}
+
+/* .guide-subcards-list {
     display: flex;
     flex-direction: column;
     gap: 10px;
@@ -579,7 +675,7 @@
     display: grid;
     place-items: center;
     flex-shrink: 0;
-}
+} */
 
 .message-time {
     font-size: 11px;
@@ -603,6 +699,150 @@
     padding: 10px 18px 14px;
     background: transparent;
 }
+
+/* =========================================
+   การ์ด 3 หัวข้อ แบบเรียบหรู คุมโทนม่วง แต่ดูเด่นน่ากด
+   ========================================= */
+.quick-topics-grid {
+    gap: 14px;
+}
+
+.topic-card {
+    position: relative;
+    width: 100%;
+    min-height: 98px;
+    border-radius: 18px;
+    padding: 18px 18px 18px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-align: left;
+    overflow: hidden;
+    cursor: pointer;
+    /* พื้นหลังไล่สีม่วงพาสเทลบาง ๆ ให้ต่างจากคำถามยอดฮิตที่เป็นสีขาวล้วน */
+    background: linear-gradient(135deg, #f8f4fe 0%, #efe6fc 100%) !important;
+    border: 1.5px solid #d9c6f5 !important;
+    box-shadow: 0 6px 18px rgba(129, 82, 199, 0.09);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+/* ลบวงกลมแสงมุมขวาบนและแถบซ้ายออก เพื่อให้ดูคลีนและเรียบขึ้น */
+.topic-card::before {
+    display: none !important;
+}
+
+/* ปรับสีพื้นหลังแต่ละใบให้ต่างกันแค่นิดเดียว (ยังคุมโทนม่วงทั้งหมด) */
+.topic-mint {
+    background: linear-gradient(135deg, #ffffff 0%, #f4ecff 100%) !important;
+}
+.topic-rose {
+    background: linear-gradient(135deg, #ffffff 0%, #feeeff 100%) !important;
+}
+.topic-ice {
+    background: linear-gradient(135deg, #ffffff 0%, #ece8fc 100%) !important;
+}
+
+.topic-card:hover {
+    transform: translateY(-3px);
+    background: linear-gradient(135deg, #f1e9fc 0%, #e5d4fa 100%) !important;
+    border-color: #8152C7 !important;
+    box-shadow: 0 12px 26px rgba(129, 82, 199, 0.18);
+}
+
+/* กล่องไอคอนสีม่วง Gradient ทึบ เป็นจุดนำสายตาหลัก */
+.topic-card .topic-icon-plain {
+    width: 50px;
+    height: 50px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #8152C7 0%, #AF67C9 100%) !important;
+    border: none !important;
+    backdrop-filter: none;
+    color: #ffffff !important;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    box-shadow: 0 6px 14px rgba(129, 82, 199, 0.26);
+}
+
+/* ไอคอน SVG ข้างในเป็นสีขาวคม ๆ */
+.topic-card .icon-mint,
+.topic-card .icon-rose,
+.topic-card .icon-ice {
+    color: #ffffff !important;
+}
+
+.topic-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    flex: 1;
+}
+
+.topic-card .topic-label {
+    font-size: 16px;
+    font-weight: 800;
+    color: #5b3296 !important; /* สีม่วงเข้ม อ่านง่ายและคมชัด */
+    line-height: 1.25;
+}
+
+.topic-desc {
+    font-size: 12px;
+    font-weight: 500;
+    color: #6b5d82;
+    line-height: 1.35;
+}
+
+/* ปุ่มลูกศรสีขาวขอบม่วง เรียบ ๆ */
+.topic-arrow {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    background: #ffffff;
+    border: 1px solid #e0d1f7;
+    color: #8152C7 !important;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(129, 82, 199, 0.08);
+    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.topic-card:hover .topic-arrow {
+    transform: translateX(3px);
+    background: #8152C7;
+    border-color: #8152C7;
+    color: #ffffff !important;
+}
+
+/* ตอนเริ่มแชทแล้ว (Compact Mode) */
+.chat-hero-block.is-compact .topic-card {
+    min-height: 66px;
+    padding: 12px 14px;
+    border-radius: 14px;
+}
+
+.chat-hero-block.is-compact .topic-desc {
+    display: none;
+}
+
+.chat-hero-block.is-compact .topic-icon-plain {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+}
+
+.chat-hero-block.is-compact .topic-label {
+    font-size: 14px;
+}
+
+.chat-hero-block.is-compact .topic-arrow {
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+}
+
+
 
 @media (max-width: 1023px) {
     .chat-composer-bar {
