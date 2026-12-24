@@ -4,10 +4,9 @@ import Home from "./page/Home";
 import History from "./page/History";
 import Plan from "./page/Plan";
 import Profile from "./page/Profile";
+import Notifications from "./page/Notifications";
 import Nav from "./components/Nav";
 import "./App.css";
-
-
 
 export default function App() {
   const [activePage, setActivePage] = useState("home");
@@ -31,11 +30,16 @@ export default function App() {
 
         {activePage === "profile" && <Profile onNavigate={handleNavigate} />}
 
+        {activePage === "notifications" && (
+          <Notifications onNavigate={handleNavigate} />
+        )}
+
         {activePage !== "chat" &&
           activePage !== "home" &&
           activePage !== "history" &&
           activePage !== "plan" &&
-          activePage !== "profile" && (
+          activePage !== "profile" &&
+          activePage !== "notifications" && (
             <section className="placeholder-page">
               <div className="placeholder-card">
                 <span className="placeholder-badge">HEALTHCHAT AI</span>

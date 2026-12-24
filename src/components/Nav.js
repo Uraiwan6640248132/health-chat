@@ -69,6 +69,7 @@ export default function Nav({
     avatarUrl = "",
 }) {
     const isProfileActive = activeNav === "profile";
+    const isNotifActive = activeNav === "notifications";
 
     return (
         <nav className="health-nav" aria-label="แถบนำทางหลัก">
@@ -114,8 +115,9 @@ export default function Nav({
             <div className="sidebar-footer-actions">
                 <button
                     type="button"
-                    className="sidebar-notif-row"
+                    className={`sidebar-notif-row ${isNotifActive ? "is-active" : ""}`}
                     aria-label="การแจ้งเตือน"
+                    aria-current={isNotifActive ? "page" : undefined}
                     onClick={() => onNavigate("notifications")}
                 >
                     <span className="notif-btn">
