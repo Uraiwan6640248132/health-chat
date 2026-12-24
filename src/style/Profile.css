@@ -98,6 +98,7 @@
     line-height: 1.25;
     background: linear-gradient(90deg, #8152C7 0%, #AF67C9 100%);
     -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
 }
 
