@@ -130,9 +130,6 @@ function History({ onNavigate }) {
         }
     };
 
-    const aiCount = historyList.filter((item) => item.type === 'ai').length;
-    const doctorCount = historyList.filter((item) => item.type === 'doctor').length;
-
     const filteredList = historyList.filter((item) => {
         const matchesTab = activeTab === 'all' || item.type === activeTab;
         const q = searchQuery.trim().toLowerCase();
@@ -206,10 +203,10 @@ function History({ onNavigate }) {
                     </div>
                 </header>
 
-                {/* ส่วน Hero (หัวข้อแบบเดียวกับหน้า Chat / Home) */}
+                {/* ส่วน Hero (หัวข้อแบบเดียวกับหน้า Chat) */}
                 <section className="history-hero">
                     <div className="hero-text">
-                        <span className="hero-badge">HEALTHCHAT AI / HISTORY</span>
+                        <span className="hero-badge">ประวัติแชตสุขภาพ</span>
                         <h1 className="hero-title-with-icon">
                             <span className="hero-title-icon" aria-hidden="true">
                                 <HistoryIcon name="history" size={28} />
@@ -217,11 +214,6 @@ function History({ onNavigate }) {
                             <span>ประวัติการสนทนา</span>
                         </h1>
                         <p>ย้อนดูคำแนะนำสุขภาพและสถานะการปรึกษาของคุณ</p>
-                        <div className="hero-stats">
-                            <span className="hero-stat-pill">ทั้งหมด <strong>{historyList.length}</strong></span>
-                            <span className="hero-stat-pill">คุยกับ AI <strong>{aiCount}</strong></span>
-                            <span className="hero-stat-pill">ส่งต่อแพทย์ <strong>{doctorCount}</strong></span>
-                        </div>
                     </div>
 
                     <img
