@@ -2,7 +2,6 @@ import React, { useState, useRef, useEffect } from 'react';
 import '../style/Plan.css';
 import octopusImg from "../assets/U_Plan.png"; // หรือไฟล์ปลาหมึกตัวอื่นใน assets
 
-
 /* ---------- Mock Data ---------- */
 const initialPlanByDate = {
     '2026-10-02': [
@@ -20,10 +19,7 @@ const initialPlanByDate = {
     ],
 };
 
-const THAI_MONTHS = [
-    'มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน',
-    'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม',
-];
+const THAI_MONTHS = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม',];
 const DAY_LABELS = ['อา', 'จ', 'อ', 'พ', 'พฤ', 'ศ', 'ส'];
 
 function formatDateKey(year, month, day) {
@@ -236,7 +232,7 @@ function Plan({ onNavigate }) {
                             onClick={() => setIsCalendarOpen((prev) => !prev)}
                         >
                             <span className="date-trigger-icon">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8152C7" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                                     <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
                                     <line x1="16" y1="2" x2="16" y2="6"></line>
                                     <line x1="8" y1="2" x2="8" y2="6"></line>
@@ -363,7 +359,7 @@ function Plan({ onNavigate }) {
                                     onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') toggleComplete(item.id); }}
                                 >
                                     <div className="timeline-left">
-                                        <div className={`timeline-icon icon-type-${item.iconType}`}>
+                                        <div className={item.showMeta ? `timeline-icon icon-type-${item.iconType}` : 'timeline-icon no-icon'}>
                                             {item.showMeta ? renderIcon(item.iconType) : null}
                                         </div>
                                         <span className="timeline-time">{item.time || '—'}</span>

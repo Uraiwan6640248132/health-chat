@@ -218,10 +218,12 @@
 .date-trigger-icon {
     display: grid;
     place-items: center;
-    width: 32px;
-    height: 32px;
-    border-radius: 10px;
-    background: var(--purple-soft);
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #8152C7 0%, #AF67C9 100%) !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 10px rgba(129, 82, 199, 0.22);
     flex-shrink: 0;
 }
 
@@ -471,11 +473,12 @@
 }
 
 .plan-card-icon {
-    width: 36px;
-    height: 36px;
-    border-radius: 10px;
-    background: var(--purple-soft);
-    color: var(--purple-primary);
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #8152C7 0%, #AF67C9 100%) !important;
+    color: #ffffff !important;
+    box-shadow: 0 5px 12px rgba(129, 82, 199, 0.24);
     display: grid;
     place-items: center;
 }
@@ -511,8 +514,9 @@
     width: 64px;
     height: 64px;
     border-radius: 16px;
-    background: var(--purple-soft);
-    color: var(--purple-primary);
+    background: linear-gradient(135deg, #8152C7 0%, #AF67C9 100%) !important;
+    color: #ffffff !important;
+    box-shadow: 0 6px 14px rgba(129, 82, 199, 0.24);
     display: grid;
     place-items: center;
     margin-bottom: 4px;
@@ -532,17 +536,24 @@
 
 /* ---------- Timeline ---------- */
 .timeline-list {
+    position: relative;
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 0;
+}
+
+.timeline-list::before {
+    display: none;
 }
 
 .timeline-row {
+    position: relative;
     display: grid;
-    grid-template-columns: 88px 24px 1fr auto;
-    align-items: center;
+    grid-template-columns: 96px 24px 1fr auto;
+    align-items: stretch;
     gap: 12px;
-    padding: 12px 10px;
+    padding: 0 10px;
+    min-height: 64px;
     border-radius: 14px;
     cursor: pointer;
     transition: background-color 0.16s ease, opacity 0.16s ease;
@@ -562,7 +573,7 @@
     font-weight: 500;
 }
 
-.timeline-row.is-completed .timeline-icon {
+.timeline-row.is-completed .timeline-icon:not(.no-icon) {
     filter: grayscale(0.35);
     opacity: 0.78;
 }
@@ -571,34 +582,34 @@
     display: flex;
     align-items: center;
     gap: 8px;
+    padding: 12px 0;
     min-width: 0;
 }
 
-.timeline-icon {
-    width: 34px;
-    height: 34px;
-    border-radius: 10px;
-    background: var(--purple-soft);
-    color: var(--purple-primary);
+.timeline-icon,
+.timeline-icon.icon-type-food,
+.timeline-icon.icon-type-exercise,
+.timeline-icon.icon-type-med {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #8152C7 0%, #AF67C9 100%) !important;
+    border: none !important;
+    color: #ffffff !important;
     display: grid;
     place-items: center;
     flex-shrink: 0;
+    box-shadow: 0 5px 12px rgba(129, 82, 199, 0.24);
 }
 
-/* อ้างอิงโทนสีจาก Custom Topic Icon Colors ใน ChatPage.css */
-.timeline-icon.icon-type-food {
-    background: linear-gradient(135deg, rgba(61, 153, 112, 0.22) 0%, rgba(102, 187, 146, 0.16) 100%);
-    color: #2e8b67;
+.timeline-icon.no-icon {
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
 }
 
-.timeline-icon.icon-type-exercise {
-    background: linear-gradient(135deg, rgba(212, 106, 146, 0.22) 0%, rgba(229, 140, 174, 0.16) 100%);
-    color: #c4547e;
-}
-
-.timeline-icon.icon-type-med {
-    background: linear-gradient(135deg, rgba(74, 144, 200, 0.22) 0%, rgba(107, 174, 214, 0.16) 100%);
-    color: #3b82b6;
+.timeline-icon svg {
+    color: #ffffff !important;
 }
 
 .timeline-time {
@@ -610,46 +621,60 @@
 
 .timeline-track {
     position: relative;
-    height: 100%;
-    display: grid;
-    place-items: center;
-    min-height: 40px;
+    width: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .track-line {
+    display: block;
     position: absolute;
     top: 0;
     bottom: 0;
     left: 50%;
     transform: translateX(-50%);
     width: 2px;
-    background: linear-gradient(180deg, var(--purple-secondary), var(--purple-border));
-    border-radius: 99px;
+    background: #dcdbe0;
+    z-index: 0;
+}
+
+.timeline-row:first-child .track-line {
+    top: 50%;
+}
+
+.timeline-row:last-child .track-line {
+    bottom: 50%;
+}
+
+.timeline-row:only-child .track-line {
+    display: none;
 }
 
 .track-dot {
     position: relative;
-    width: 10px;
-    height: 10px;
+    width: 11px;
+    height: 11px;
     border-radius: 50%;
     background: var(--purple-primary);
-    box-shadow: 0 0 0 3px var(--purple-soft);
+    box-shadow: 0 0 0 4px #ffffff;
     z-index: 1;
 }
 
+.timeline-row:hover .track-dot {
+    box-shadow: 0 0 0 4px var(--purple-soft);
+}
+
 .track-dot.dot-green {
-    background: #2fb872;
-    box-shadow: 0 0 0 3px #d5f5e3;
+    background: #22c58b;
 }
 
 .track-dot.dot-blue {
-    background: #38bdf8;
-    box-shadow: 0 0 0 3px #d6f0fd;
+    background: #5cd3e6;
 }
 
 .track-dot.dot-pink {
-    background: var(--pink-main);
-    box-shadow: 0 0 0 3px #ffdcec;
+    background: #f46fa2;
 }
 
 .track-dot.dot-none {
@@ -660,6 +685,7 @@
     display: flex;
     align-items: center;
     gap: 10px;
+    padding: 12px 0;
     flex-wrap: wrap;
 }
 
@@ -681,6 +707,7 @@
 }
 
 .check-circle {
+    align-self: center;
     width: 28px;
     height: 28px;
     border-radius: 50%;
@@ -833,13 +860,21 @@
     }
 
     .timeline-row {
-        grid-template-columns: 68px 18px 1fr auto;
+        grid-template-columns: 84px 20px 1fr auto;
         gap: 8px;
-        padding: 10px 6px;
+        padding: 0 6px;
+    }
+
+    .timeline-track {
+        width: 20px;
     }
 
     .plan-card {
         padding: 16px;
+    }
+
+    .plan-octopus {
+        width: 96px;
     }
 }
 
@@ -848,11 +883,5 @@
     /* ซ่อน topbar บนหน้าจอเดสก์ท็อป เพื่อให้การ์ดชิดบนเท่าหน้า Home เป๊ะ */
     .plan-page .chat-topbar {
         display: none;
-    }
-}
-
-@media (max-width: 767px) {
-    .plan-octopus {
-        width: 96px;
     }
 }
