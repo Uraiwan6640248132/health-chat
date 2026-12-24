@@ -12,7 +12,6 @@ import {
     Newspaper,
     ArrowUpRight,
     Stethoscope,
-    LayoutDashboard,
     Bell,
 } from 'lucide-react';
 import logoImg from '../assets/Logo.png';
