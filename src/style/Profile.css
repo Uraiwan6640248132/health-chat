@@ -399,23 +399,27 @@
 }
 
 .btn-outline-pill {
-    background: #f6f1fc;
-    color: #8152C7;
-    border: 1px solid #e6dcf7;
-    border-radius: 10px;
-    padding: 6px 12px;
+    background: linear-gradient(90deg, #8152C7 0%, #AF67C9 100%);
+    color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    padding: 8px 16px;
     font-family: inherit;
-    font-size: 13px;
-    font-weight: 600;
+    font-size: 13.5px;
+    font-weight: 700;
     display: inline-flex;
     align-items: center;
     gap: 6px;
     cursor: pointer;
     white-space: nowrap;
+    box-shadow: 0 4px 12px rgba(129, 82, 199, 0.28);
+    transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
 }
 
 .btn-outline-pill:hover {
-    background: #ede2f7;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(129, 82, 199, 0.36);
+    filter: brightness(1.04);
 }
 
 /* =========================================
@@ -1005,6 +1009,75 @@
 }
 .notify-card .icon-soft-box svg {
     fill: #c24b4b;
+}
+
+/* =========================================
+   แบบที่ 1: ขาวคลีน + เส้น Accent ด้านบน + วงกลมแสงมุมขวา
+   ========================================= */
+.health-card,
+.notify-card {
+    position: relative;
+    overflow: hidden;
+    background: #ffffff !important;
+    border: 1px solid #e6dcf7 !important;
+    border-top: 3.5px solid #8152C7 !important; /* ลูกเล่นเส้นม่วงด้านบน */
+    border-radius: 18px;
+    box-shadow: 0 6px 18px rgba(129, 82, 199, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+/* ลบแถบซ้ายเดิมออก */
+.health-card::before,
+.notify-card::before {
+    display: none !important;
+}
+
+.health-card:hover,
+.notify-card:hover {
+    transform: translateY(-3px);
+    border-color: #c9b2f0 !important;
+    border-top-color: #6b21a8 !important;
+    box-shadow: 0 12px 26px rgba(129, 82, 199, 0.16);
+}
+
+
+/* กล่องไอคอน: พื้นม่วงอ่อน + ไอคอนม่วงเข้ม + วงแหวนกรอบซ้อน */
+.health-grid .health-card:nth-child(n) .icon-soft-box,
+.notify-card .icon-soft-box {
+    width: 54px;
+    height: 54px;
+    border-radius: 16px;
+    background: #f5effd !important;
+    border: 1.5px solid #dfd0f7 !important;
+    box-shadow: 0 4px 10px rgba(129, 82, 199, 0.1), inset 0 0 0 3px #ffffff;
+    display: grid;
+    place-items: center;
+    z-index: 1;
+}
+
+.health-grid .health-card:nth-child(n) .icon-soft-box svg,
+.notify-card .icon-soft-box svg {
+    fill: #8152C7 !important;
+    color: #8152C7 !important;
+    width: 26px;
+    height: 26px;
+}
+
+.health-value,
+.notify-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: #5b3296 !important;
+}
+
+.health-sub,
+.notify-sub {
+    color: #6b5d82;
+}
+
+.card-kicker-sm {
+    color: #8152C7;
+    opacity: 0.78;
 }
 /* =========================================
    Responsive
