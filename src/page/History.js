@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import '../style/History.css';
 import octopusImg from '../assets/U_History.png';
 
-
 // ข้อมูลจำลอง (Mock Data)
 const initialHistoryData = [
     {
@@ -131,6 +130,9 @@ function History({ onNavigate }) {
         }
     };
 
+    const aiCount = historyList.filter((item) => item.type === 'ai').length;
+    const doctorCount = historyList.filter((item) => item.type === 'doctor').length;
+
     const filteredList = historyList.filter((item) => {
         const matchesTab = activeTab === 'all' || item.type === activeTab;
         const q = searchQuery.trim().toLowerCase();
@@ -215,6 +217,11 @@ function History({ onNavigate }) {
                             <span>ประวัติการสนทนา</span>
                         </h1>
                         <p>ย้อนดูคำแนะนำสุขภาพและสถานะการปรึกษาของคุณ</p>
+                        <div className="hero-stats">
+                            <span className="hero-stat-pill">ทั้งหมด <strong>{historyList.length}</strong></span>
+                            <span className="hero-stat-pill">คุยกับ AI <strong>{aiCount}</strong></span>
+                            <span className="hero-stat-pill">ส่งต่อแพทย์ <strong>{doctorCount}</strong></span>
+                        </div>
                     </div>
 
                     <img
@@ -223,6 +230,7 @@ function History({ onNavigate }) {
                         className="history-octopus"
                     />
                 </section>
+
                 {/* แถบค้นหาและตัวกรอง */}
                 <div className="controls-bar">
                     <div className="search-box">
